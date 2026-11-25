@@ -3,124 +3,91 @@
 <style>
 body{font-family:Arial;margin:0;background:#f8fafc;padding-bottom:80px}
 .top{background:linear-gradient(135deg,#14532d,#16a34a);color:#fff;padding:14px;display:flex;gap:10px;align-items:center}
-.top img{width:52px;height:52px;border-radius:50%;background:#fff;object-fit:cover;border:2px solid #fff;flex-shrink:0}
+.top img{width:52px;height:52px;border-radius:50%;background:#fff;object-fit:cover;border:2px solid #fff}
 .top h1{margin:0;font-size:22px}.top p{margin:4px 0 0;font-size:12px;line-height:1.4;opacity:.95}
 .card{background:#fff;margin:12px;padding:16px;border-radius:16px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
 input,select{width:100%;padding:12px;margin-top:8px;border:1px solid #ddd;border-radius:10px;box-sizing:border-box;background:#f8fafc}
 .btn{width:100%;padding:13px;margin-top:10px;border:none;border-radius:10px;background:#15803d;color:#fff;font-weight:900;cursor:pointer;font-size:15px}
-.b2{background:#2563eb}.b3{background:#0f172a}.b4{background:#d97706}.b5{background:#dc2626}
-.bGrey{background:#64748b}.small{font-size:12px;color:#475569}
+.b2{background:#2563eb}.b3{background:#0f172a}.b4{background:#d97706}.b5{background:#dc2626}.bGrey{background:#64748b}
+.small{font-size:12px;color:#475569}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#dc2626}
+.dot.on{background:#16a34a}
 table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px solid #eee;padding:8px;text-align:left}
 </style></head>
 <body>
-<div class="top"><img src="logo.png" onerror="this.style.display='none'"><div><h1>KIGAMBO COOP</h1><p>Sync Code: <b id="syncCodeTxt">KIGAMBO-2026</b> • Members: <b id="countTxt">0</b><br>FIXED VERSION - No Storage Full Error</p></div></div>
+<div class="top"><img src="logo.png" onerror="this.style.display='none'"><div><h1>KIGAMBO COOP</h1><p><span id="netDot" class="dot"></span> <span id="netTxt">Checking...</span> • Members: <b id="countTxt">0</b><br><span id="syncStatus">Ready - Offline OK</span></p></div></div>
 
 <div class="card"><h3 style="margin:0">➕ Add Member</h3>
-<input id="fName" placeholder="Full Name">
-<input id="fPhone" placeholder="Phone e.g 0745245711">
-<input id="fNin" placeholder="NIN">
+<input id="fName" placeholder="Full Name"><input id="fPhone" placeholder="Phone"><input id="fNin" placeholder="NIN">
 <select id="fCoop"><option>KIGAMBO 1</option><option>KIGAMBO 2</option></select>
 <input id="fSavings" type="number" placeholder="Savings" value="0">
-<button class="btn" onclick="addMember()">Save Member</button>
-<p class="small" id="msg"></p></div>
+<button class="btn" onclick="addMember()">Save Member</button><p class="small" id="msg"></p></div>
 
-<div class="card"><h3 style="margin:0">☁️ Sync & Backup</h3>
-<button class="btn b2" onclick="syncUp()">⬆️ Sync UP - MERGE to Cloud (Safe)</button>
-<button class="btn b3" onclick="syncDown()">⬇️ Sync DOWN - Load from Cloud</button>
+<div class="card"><h3 style="margin:0">☁️ Sync - AUTO</h3>
+<button class="btn b2" onclick="syncUp()">⬆️ Sync UP Now</button>
+<button class="btn b3" onclick="syncDown()">⬇️ Sync DOWN Now</button>
 <button class="btn b4" onclick="downloadBackup()">⬇️ Download Backup CSV</button>
-<label class="btn bGrey" style="display:block;text-align:center">📂 Import CSV (Rescue File)<input type="file" id="csvFile" accept=".csv" hidden onchange="importCSV(event)"></label>
-<p class="small">Sync UP now MERGES by CoopID. It never deletes other phone's members. Members are NOT saved in localStorage anymore - only Sync Code is saved there, so quota can never fill.</p>
-<p class="small">Change Password:</p>
-<input id="newPass" type="password" placeholder="New Password">
-<button class="btn b5" onclick="changePass()">Change My Password</button></div>
+<label class="btn bGrey" style="display:block;text-align:center">📂 Import CSV<input type="file" id="csvFile" accept=".csv" hidden onchange="importCSV(event)"></label>
+<p class="small">AUTO-SYNC is ON. When internet returns, it syncs by itself. Works fully offline - members save on phone and sync later. No need to remember to tap Sync.</p>
+<input id="newPass" type="password" placeholder="New Password"><button class="btn b5" onclick="changePass()">Change My Password</button></div>
 
-<div class="card"><h3 style="margin:0">👥 Members List</h3><input id="search" placeholder="Search name / phone..." oninput="render()">
-<div id="list"></div></div>
+<div class="card"><h3 style="margin:0">👥 Members List</h3><input id="search" placeholder="Search..." oninput="render()"><div id="list"></div></div>
 
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
 <script>
-// === PASTE YOUR FIREBASE CONFIG HERE (same as before) ===
 const firebaseConfig = { apiKey:"PASTE_YOURS", authDomain:"PASTE_YOURS", databaseURL:"PASTE_YOURS", projectId:"PASTE_YOURS" };
-let db=null;
-try{ firebase.initializeApp(firebaseConfig); db=firebase.database(); }catch(e){ console.log('Firebase not configured, using local mode'); }
-
-// === SAFE STORAGE: ONLY tiny keys in localStorage, NEVER members ===
-let members = []; // lives in memory only
+let db=null; try{ firebase.initializeApp(firebaseConfig); db=firebase.database(); }catch(e){}
+let members=[]; let isSyncing=false; let pendingSync=false;
 let SYNC_CODE = localStorage.getItem('kigambo_sync_code') || 'KIGAMBO-2026';
-document.getElementById('syncCodeTxt').innerText = SYNC_CODE;
 
-function saveTiny(key,val){ try{ localStorage.setItem(key,val); }catch(e){} }
-function nextId(){
-  let n = members.length+1;
-  // find max KG1-xxx to avoid duplicate
-  let max=0; members.forEach(m=>{ let x=parseInt((m.CoopID||'').split('-')[1]||0); if(x>max)max=x; });
-  return 'KG1-'+String(max+1).padStart(3,'0');
-}
-function addMember(){
-  let name=document.getElementById('fName').value.trim().toUpperCase();
-  if(!name) return alert('Enter Name');
-  let m={CoopID:nextId(),Name:name,Phone:document.getElementById('fPhone').value.trim(),NIN:document.getElementById('fNin').value.trim(),Coop:document.getElementById('fCoop').value,Savings:document.getElementById('fSavings').value||'0',Shares:'0',Cherry:'0',Clean:'0',LoanTotal:'0',LoanPaid:'0',Remaining:'0'};
-  members.push(m); render();
-  document.getElementById('msg').innerText='Saved '+name+' - Tap Sync UP to send to Cloud';
+// === OFFLINE STORAGE - IndexedDB (Big box, not small localStorage) ===
+let idb=null;
+function openDB(){ return new Promise(res=>{ let r=indexedDB.open('kigambo_db',1); r.onupgradeneeded=e=>{ e.target.result.createObjectStore('members',{keyPath:'CoopID'}); }; r.onsuccess=e=>{ idb=e.target.result; res(); }; r.onerror=()=>res(); }); }
+async function saveOffline(){ if(!idb) return; let tx=idb.transaction('members','readwrite'); let s=tx.objectStore('members'); members.forEach(m=>s.put(m)); }
+async function loadOffline(){ if(!idb) return; return new Promise(res=>{ let tx=idb.transaction('members','readonly'); let req=tx.objectStore('members').getAll(); req.onsuccess=()=>{ members=req.result||[]; render(); res(); }; req.onerror=()=>res(); }); }
+
+function updateNet(){ let on=navigator.onLine; document.getElementById('netDot').className='dot'+(on?' on':''); document.getElementById('netTxt').innerText=on?'ONLINE - Auto-Sync ON':'OFFLINE - Working Offline, will sync later'; if(on) autoSync(); }
+function setStatus(t){ document.getElementById('syncStatus').innerText=t; }
+
+function nextId(){ let max=0; members.forEach(m=>{ let x=parseInt((m.CoopID||'').split('-')[1]||0); if(x>max)max=x; }); return 'KG1-'+String(max+1).padStart(3,'0'); }
+async function addMember(){
+  let name=document.getElementById('fName').value.trim().toUpperCase(); if(!name) return alert('Enter Name');
+  let m={CoopID:nextId(),Name:name,Phone:document.getElementById('fPhone').value.trim(),NIN:document.getElementById('fNin').value.trim(),Coop:document.getElementById('fCoop').value,Savings:document.getElementById('fSavings').value||'0',Shares:'0',Cherry:'0',Clean:'0',LoanTotal:'0',LoanPaid:'0',Remaining:'0',updatedAt:Date.now()};
+  members.push(m); await saveOffline(); render(); pendingSync=true;
+  document.getElementById('msg').innerText='Saved '+name+' offline. '+(navigator.onLine?'Syncing...':'Will sync when internet comes.');
   ['fName','fPhone','fNin'].forEach(id=>document.getElementById(id).value='');
+  if(navigator.onLine) autoSync();
 }
-function render(){
-  let q=(document.getElementById('search').value||'').toLowerCase();
-  document.getElementById('countTxt').innerText=members.length;
-  let html='<table><tr><th>ID</th><th>Name</th><th>Phone</th><th>Savings</th></tr>';
-  members.filter(m=>(m.Name+m.Phone).toLowerCase().includes(q)).forEach(m=>{
-    html+='<tr><td>'+m.CoopID+'</td><td>'+m.Name+'</td><td>'+m.Phone+'</td><td>'+m.Savings+'</td></tr>';
-  });
-  document.getElementById('list').innerHTML=html+'</table>';
-}
-// === SYNC UP - MERGE, NOT OVERWRITE ===
-async function syncUp(){
-  if(!db) return alert('Add Firebase config first, then Sync UP. For now use Download Backup.');
-  // 1. Get cloud members
-  let snap=await db.ref('kigambo_members').once('value');
-  let cloud=snap.val()||{};
-  // 2. Merge: keep cloud + add mine if CoopID not there
-  let merged={...cloud};
-  members.forEach(m=>{ merged[m.CoopID]=m; });
-  // 3. Save merged back
-  await db.ref('kigambo_members').set(merged);
-  alert('Sync UP Done! Cloud now has '+Object.keys(merged).length+' members. Nothing deleted.');
+function render(){ let q=(document.getElementById('search').value||'').toLowerCase(); document.getElementById('countTxt').innerText=members.length; let h='<table><tr><th>ID</th><th>Name</th><th>Phone</th><th>Savings</th></tr>'; members.filter(m=>(m.Name+m.Phone).toLowerCase().includes(q)).forEach(m=>{ h+='<tr><td>'+m.CoopID+'</td><td>'+m.Name+'</td><td>'+m.Phone+'</td><td>'+m.Savings+'</td></tr>'; }); document.getElementById('list').innerHTML=h+'</table>'; }
+
+// === AUTO SYNC - MERGE ===
+async function autoSync(){ if(!db || !navigator.onLine || isSyncing) return; if(!pendingSync && members.length===0) return; await syncUp(true); }
+async function syncUp(silent){
+  if(!db) return; if(isSyncing) return; isSyncing=true; if(!silent) setStatus('Syncing UP...');
+  try{
+    let snap=await db.ref('kigambo_members').once('value'); let cloud=snap.val()||{};
+    let merged={...cloud}; members.forEach(m=>merged[m.CoopID]=m);
+    await db.ref('kigambo_members').set(merged);
+    // Also pull back any new members from other phones
+    members=Object.values(merged); await saveOffline(); render(); pendingSync=false;
+    setStatus('✅ Synced - '+members.length+' members - '+new Date().toLocaleTimeString());
+    if(!silent) alert('Sync UP Done! Cloud now '+Object.keys(merged).length);
+  }catch(e){ setStatus('Sync failed, will retry when online'); pendingSync=true; }
+  isSyncing=false;
 }
 async function syncDown(){
-  if(!db) return alert('Add Firebase config first.');
-  let snap=await db.ref('kigambo_members').once('value');
-  let cloud=snap.val()||{};
-  members=Object.values(cloud);
-  render(); alert('Sync DOWN Done! Loaded '+members.length+' members.');
+  if(!db) return alert('Add Firebase config'); setStatus('Syncing DOWN...');
+  try{ let snap=await db.ref('kigambo_members').once('value'); members=Object.values(snap.val()||{}); await saveOffline(); render(); setStatus('✅ Downloaded '+members.length+' members'); }catch(e){ setStatus('Download failed - using offline copy'); }
 }
-function downloadBackup(){
-  if(!members.length) return alert('No members to backup');
-  let h='CoopID,Name,Phone,NIN,Coop,Savings,Shares,Cherry,Clean,LoanTotal,LoanPaid,Remaining\n';
-  let rows=members.map(m=>[m.CoopID,m.Name,m.Phone,m.NIN,m.Coop,m.Savings,m.Shares,m.Cherry,m.Clean,m.LoanTotal,m.LoanPaid,m.Remaining].join(',')).join('\n');
-  let blob=new Blob([h+rows],{type:'text/csv'}); let a=document.createElement('a');
-  a.href=URL.createObjectURL(blob); a.download='KIGAMBO-BACKUP.csv'; a.click();
-}
-function importCSV(e){
-  let f=e.target.files[0]; if(!f) return;
-  let r=new FileReader(); r.onload=()=>{
-    let lines=r.result.split('\n'); let head=lines[0].split(',');
-    let added=0;
-    for(let i=1;i<lines.length;i++){
-      if(!lines[i].trim()) continue;
-      let c=lines[i].split(',');
-      let m={CoopID:c[0],Name:c[1],Phone:c[2],NIN:c[3],Coop:c[4],Savings:c[5]||'0',Shares:c[6]||'0',Cherry:c[7]||'0',Clean:c[8]||'0',LoanTotal:c[9]||'0',LoanPaid:c[10]||'0',Remaining:c[11]||'0'};
-      if(!members.find(x=>x.CoopID===m.CoopID)){ members.push(m); added++; }
-    }
-    render(); alert('Imported '+added+' new members. Total now '+members.length+'. Now tap Sync UP.');
-  }; r.readAsText(f);
-}
-function changePass(){
-  let p=document.getElementById('newPass').value;
-  if(!p) return alert('Enter new password');
-  saveTiny('kigambo_pass',p); alert('Password Changed (saved safely)');
-}
-// On first open of FIXED version, clear the old huge localStorage key that caused quota error
+function downloadBackup(){ if(!members.length) return alert('No members'); let h='CoopID,Name,Phone,NIN,Coop,Savings,Shares,Cherry,Clean,LoanTotal,LoanPaid,Remaining\n'; let rows=members.map(m=>[m.CoopID,m.Name,m.Phone,m.NIN,m.Coop,m.Savings,m.Shares,m.Cherry,m.Clean,m.LoanTotal,m.LoanPaid,m.Remaining].join(',')).join('\n'); let a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([h+rows],{type:'text/csv'})); a.download='KIGAMBO-BACKUP.csv'; a.click(); }
+function importCSV(e){ let f=e.target.files[0]; if(!f) return; let r=new FileReader(); r.onload=async()=>{ let lines=r.result.split('\n'); let added=0; for(let i=1;i<lines.length;i++){ if(!lines[i].trim()) continue; let c=lines[i].split(','); let m={CoopID:c[0],Name:c[1],Phone:c[2],NIN:c[3],Coop:c[4],Savings:c[5]||'0',Shares:c[6]||'0',Cherry:c[7]||'0',Clean:c[8]||'0',LoanTotal:c[9]||'0',LoanPaid:c[10]||'0',Remaining:c[11]||'0',updatedAt:Date.now()}; if(!members.find(x=>x.CoopID===m.CoopID)){ members.push(m); added++; } } await saveOffline(); render(); pendingSync=true; alert('Imported '+added+' - will auto-sync'); if(navigator.onLine) autoSync(); }; r.readAsText(f); }
+function changePass(){ let p=document.getElementById('newPass').value; if(!p) return alert('Enter password'); try{ localStorage.setItem('kigambo_pass',p); }catch(e){} alert('Password Changed'); }
+
+// === STARTUP + AUTO TRIGGERS ===
+window.addEventListener('online', updateNet); window.addEventListener('offline', updateNet);
+setInterval(()=>{ if(navigator.onLine) autoSync(); }, 120000); // every 2 mins check
+setInterval(()=>{ if(navigator.onLine) syncDown(); }, 300000); // every 5 mins pull other phones
 try{ localStorage.removeItem('kigambo_members'); localStorage.removeItem('members'); }catch(e){}
+openDB().then(async()=>{ await loadOffline(); updateNet(); if(navigator.onLine) syncDown(); });
 render();
 </script></body></html>
