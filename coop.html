@@ -1,156 +1,102 @@
 <!DOCTYPE html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>KIGAMBO COOP</title>
+<html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>KIGAMBO COOP</title>
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#14532d">
 <style>
-*{box-sizing:border-box}body{font-family:Arial;margin:0;background:#f1f5f9;padding-bottom:90px}
-.top{background:linear-gradient(135deg,#14532d,#16a34a);color:#fff;padding:14px;display:flex;gap:10px;align-items:center;position:sticky;top:0;z-index:10}
-.top img{width:52px;height:52px;border-radius:50%;background:#fff;object-fit:cover}
-.top h1{margin:0;font-size:22px}.top p{margin:3px 0 0;font-size:12px;line-height:1.4}
-.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#dc2626}.dot.on{background:#22c55e}
+body{font-family:Arial;margin:0;background:#f8fafc;padding-bottom:80px}
+.top{background:linear-gradient(135deg,#14532d,#16a34a);color:#fff;padding:14px;display:flex;gap:10px;align-items:center}
+.top img{width:52px;height:52px;border-radius:50%;background:#fff;object-fit:cover;border:2px solid #fff}
+.top h1{margin:0;font-size:22px}.top p{margin:4px 0 0;font-size:12px;line-height:1.4;opacity:.95}
 .card{background:#fff;margin:12px;padding:16px;border-radius:16px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
-input,select,textarea{width:100%;padding:12px;margin-top:8px;border:1px solid #ddd;border-radius:10px;background:#f8fafc;font-size:15px}
+input,select{width:100%;padding:12px;margin-top:8px;border:1px solid #ddd;border-radius:10px;box-sizing:border-box;background:#f8fafc}
 .btn{width:100%;padding:13px;margin-top:10px;border:none;border-radius:10px;background:#15803d;color:#fff;font-weight:900;cursor:pointer;font-size:15px}
 .b2{background:#2563eb}.b3{background:#0f172a}.b4{background:#d97706}.b5{background:#dc2626}.bGrey{background:#64748b}
-.tabs{display:flex;gap:8px;margin:12px}.tab{flex:1;padding:12px;border:none;border-radius:10px;background:#e2e8f0;font-weight:900;cursor:pointer}.tab.active{background:#15803d;color:#fff}
-.small{font-size:12px;color:#475569}.row{display:flex;gap:8px}.row>*{flex:1}
+.small{font-size:12px;color:#475569}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#dc2626}
+.dot.on{background:#16a34a}
 table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px solid #eee;padding:8px;text-align:left}
-.badge{padding:3px 8px;border-radius:20px;font-size:11px;font-weight:900;background:#dcfce7;color:#14532d}
-.dateHead{background:#14532d;color:#fff;padding:8px 10px;border-radius:8px;margin-top:14px;font-weight:900;font-size:13px}
-.act{border-bottom:1px solid #eee;padding:10px 2px;font-size:13px}.act b{color:#14532d}
+.dateHead{background:#14532d;color:#fff;padding:8px 10px;border-radius:8px;margin-top:12px;font-weight:900;font-size:13px}
 </style></head>
 <body>
-<div class="top"><img src="logo.png" onerror="this.style.display='none'"><div><h1>KIGAMBO COOP</h1><p><span id="netDot" class="dot"></span> <span id="netTxt">...</span> • <span id="countTxt">0</span> Members<br><span id="syncStatus">Ready</span></p></div></div>
+<div class="top"><img src="logo.png" onerror="this.style.display='none'"><div><h1>KIGAMBO COOP</h1><p><span id="netDot" class="dot"></span> <span id="netTxt">Checking...</span> • Members: <b id="countTxt">0</b><br><span id="syncStatus">Ready - Offline OK</span></p></div></div>
 
-<div class="tabs"><button class="tab active" id="tabM" onclick="showTab('m')">👥 Members</button><button class="tab" id="tabA" onclick="showTab('a')">📒 Activity</button><button class="tab" id="tabS" onclick="showTab('s')">☁️ Sync</button></div>
-
-<!-- MEMBERS -->
-<div id="pageM">
 <div class="card"><h3 style="margin:0">➕ Add Member</h3>
 <input id="fName" placeholder="Full Name"><input id="fPhone" placeholder="Phone"><input id="fNin" placeholder="NIN">
 <select id="fCoop"><option>KIGAMBO 1</option><option>KIGAMBO 2</option></select>
-<input id="fSavings" type="number" placeholder="Opening Savings" value="0">
+<input id="fSavings" type="number" placeholder="Savings" value="0">
 <button class="btn" onclick="addMember()">Save Member</button><p class="small" id="msg"></p></div>
-<div class="card"><h3 style="margin:0">👥 Members List</h3><input id="search" placeholder="Search name / phone..." oninput="render()"><div id="list"></div></div>
-</div>
 
-<!-- ACTIVITY -->
-<div id="pageA" style="display:none">
 <div class="card"><h3 style="margin:0">📒 Record Activity</h3>
 <select id="aMember"></select>
-<select id="aType">
-<option value="Savings">💰 Savings Deposit</option>
-<option value="Savings Withdraw">💸 Savings Withdraw</option>
-<option value="Share Buying">📈 Share Buying</option>
-<option value="Huller">🌽 Huller Activity</option>
-<option value="Cherry">🍒 Cherry Delivery</option>
-<option value="Clean Coffee">☕ Clean Coffee</option>
-<option value="Loan Given">💳 Loan Given</option>
-<option value="Loan Repayment">✅ Loan Repayment</option>
-<option value="Fine">⚠️ Fine</option>
-<option value="Other">📝 Other</option>
-</select>
-<div class="row"><input id="aAmount" type="number" placeholder="Amount / Kgs"><input id="aDate" type="date"></div>
-<input id="aNote" placeholder="Note e.g. 10kg cherry, 2 shares...">
+<select id="aType"><option value="Savings">Savings</option><option value="Share Buying">Share Buying</option><option value="Huller">Huller Activity</option><option value="Cherry">Cherry</option><option value="Clean Coffee">Clean Coffee</option><option value="Loan Given">Loan Given</option><option value="Loan Repayment">Loan Repayment</option></select>
+<input id="aAmount" type="number" placeholder="Amount / Kgs">
+<input id="aDate" type="date">
+<input id="aNote" placeholder="Note">
 <button class="btn" onclick="addActivity()">Save Activity</button><p class="small" id="aMsg"></p></div>
-<div class="card"><h3 style="margin:0">📅 Activity By Date</h3><input id="aSearch" placeholder="Search activity..." oninput="renderActivity()"><input id="filterDate" type="date" onchange="renderActivity()"><div id="activityList"></div></div>
-</div>
 
-<!-- SYNC -->
-<div id="pageS" style="display:none">
 <div class="card"><h3 style="margin:0">☁️ Sync</h3>
 <button class="btn b2" onclick="syncUp()">⬆️ Sync UP Now</button>
 <button class="btn b3" onclick="syncDown()">⬇️ Sync DOWN Now</button>
 <button class="btn b4" onclick="downloadBackup()">⬇️ Download Backup CSV</button>
 <label class="btn bGrey" style="display:block;text-align:center">📂 Import CSV<input type="file" id="csvFile" accept=".csv" hidden onchange="importCSV(event)"></label>
-<input id="newPass" type="password" placeholder="New Password"><button class="btn b5" onclick="changePass()">Change Password</button></div>
-<div class="card"><h3 style="margin:0">📊 Today Summary</h3><div id="todaySum"></div></div>
-</div>
+<input id="newPass" type="password" placeholder="New Password"><button class="btn b5" onclick="changePass()">Change My Password</button></div>
+
+<div class="card"><h3 style="margin:0">👥 Members List</h3><input id="search" placeholder="Search..." oninput="render()"><div id="list"></div></div>
+<div class="card"><h3 style="margin:0">📅 Activity By Date</h3><input id="filterDate" type="date" onchange="renderActivity()"><div id="activityList"></div></div>
 
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
 <script>
-const firebaseConfig={apiKey:"PASTE_YOURS",authDomain:"PASTE_YOURS",databaseURL:"PASTE_YOURS",projectId:"PASTE_YOURS"};
-let db=null; try{firebase.initializeApp(firebaseConfig); db=firebase.database();}catch(e){}
-let members=[], activities=[], isSyncing=false, pendingSync=false, idb=null;
-function showTab(t){ ['m','a','s'].forEach(x=>{ document.getElementById('page'+x.toUpperCase()).style.display=(x===t?'block':'none'); document.getElementById('tab'+x.toUpperCase()).classList.toggle('active',x===t); }); }
+const firebaseConfig = { apiKey:"PASTE_YOURS", authDomain:"PASTE_YOURS", databaseURL:"PASTE_YOURS", projectId:"PASTE_YOURS" };
+let db=null; try{ firebase.initializeApp(firebaseConfig); db=firebase.database(); }catch(e){}
+let members=[]; let activities=[]; let isSyncing=false; let pendingSync=false;
+let idb=null;
 function todayStr(){ return new Date().toISOString().slice(0,10); }
 function fmt(d){ try{ return new Date(d+'T00:00:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'}); }catch(e){ return d; } }
-function setStatus(t){ document.getElementById('syncStatus').innerText=t; }
-
-// OFFLINE DB
-function openDB(){ return new Promise(res=>{ let r=indexedDB.open('kigambo_db',2); r.onupgradeneeded=e=>{ let d=e.target.result; if(!d.objectStoreNames.contains('members')) d.createObjectStore('members',{keyPath:'CoopID'}); if(!d.objectStoreNames.contains('activities')) d.createObjectStore('activities',{keyPath:'id'}); }; r.onsuccess=e=>{ idb=e.target.result; res(); }; r.onerror=()=>res(); }); }
-async function saveOffline(){ if(!idb) return; let tx=idb.transaction(['members','activities'],'readwrite'); let ms=tx.objectStore('members'), as=tx.objectStore('activities'); members.forEach(m=>ms.put(m)); activities.forEach(a=>as.put(a)); }
+function openDB(){ return new Promise(res=>{ let r=indexedDB.open('kigambo_db',1); r.onupgradeneeded=e=>{ let d=e.target.result; if(!d.objectStoreNames.contains('members')) d.createObjectStore('members',{keyPath:'CoopID'}); if(!d.objectStoreNames.contains('activities')) d.createObjectStore('activities',{keyPath:'id'}); }; r.onsuccess=e=>{ idb=e.target.result; res(); }; r.onerror=()=>res(); }); }
+async function saveOffline(){ if(!idb) return; let tx=idb.transaction(['members','activities'],'readwrite'); members.forEach(m=>tx.objectStore('members').put(m)); activities.forEach(a=>tx.objectStore('activities').put(a)); }
 async function loadOffline(){ if(!idb) return; members=await new Promise(r=>{ let q=idb.transaction('members','readonly').objectStore('members').getAll(); q.onsuccess=()=>r(q.result||[]); q.onerror=()=>r([]); }); activities=await new Promise(r=>{ let q=idb.transaction('activities','readonly').objectStore('activities').getAll(); q.onsuccess=()=>r(q.result||[]); q.onerror=()=>r([]); }); render(); renderActivity(); }
-
-function updateNet(){ let on=navigator.onLine; document.getElementById('netDot').className='dot'+(on?' on':''); document.getElementById('netTxt').innerText=on?'ONLINE':'OFFLINE'; if(on) autoSync(); }
-
-// MEMBERS
+function updateNet(){ let on=navigator.onLine; document.getElementById('netDot').className='dot'+(on?' on':''); document.getElementById('netTxt').innerText=on?'ONLINE - Auto-Sync ON':'OFFLINE - Will sync later'; if(on) autoSync(); }
+function setStatus(t){ document.getElementById('syncStatus').innerText=t; }
 function nextId(){ let max=0; members.forEach(m=>{ let x=parseInt((m.CoopID||'').split('-')[1]||0); if(x>max)max=x; }); return 'KG1-'+String(max+1).padStart(3,'0'); }
 async function addMember(){
   let name=document.getElementById('fName').value.trim().toUpperCase(); if(!name) return alert('Enter Name');
-  let m={CoopID:nextId(),Name:name,Phone:document.getElementById('fPhone').value.trim(),NIN:document.getElementById('fNin').value.trim(),Coop:document.getElementById('fCoop').value,Savings:parseFloat(document.getElementById('fSavings').value)||0,Shares:0,Cherry:0,Clean:0,LoanTotal:0,LoanPaid:0,Remaining:0,createdDate:todayStr(),updatedAt:Date.now()};
-  members.push(m); await saveOffline(); render(); pendingSync=true; document.getElementById('msg').innerText='Saved '+name+' - '+fmt(m.createdDate); ['fName','fPhone','fNin'].forEach(i=>document.getElementById(i).value=''); document.getElementById('fSavings').value='0';
+  let m={CoopID:nextId(),Name:name,Phone:document.getElementById('fPhone').value.trim(),NIN:document.getElementById('fNin').value.trim(),Coop:document.getElementById('fCoop').value,Savings:document.getElementById('fSavings').value||'0',Shares:'0',Cherry:'0',Clean:'0',LoanTotal:'0',LoanPaid:'0',Remaining:'0',createdDate:todayStr(),updatedAt:Date.now()};
+  members.push(m); await saveOffline(); render(); pendingSync=true;
+  document.getElementById('msg').innerText='Saved '+name;
+  ['fName','fPhone','fNin'].forEach(id=>document.getElementById(id).value='');
   if(navigator.onLine) autoSync();
 }
-function render(){
-  let q=(document.getElementById('search').value||'').toLowerCase(); document.getElementById('countTxt').innerText=members.length;
-  let sel=document.getElementById('aMember'); sel.innerHTML=members.map(m=>`<option value="${m.CoopID}">${m.Name} (${m.CoopID})</option>`).join('');
-  let h='<table><tr><th>ID</th><th>Name</th><th>Savings</th><th>Shares</th><th></th></tr>';
-  members.filter(m=>(m.Name+' '+m.Phone).toLowerCase().includes(q)).forEach(m=>{ h+=`<tr><td>${m.CoopID}</td><td>${m.Name}<br><span class="small">${m.Phone||''} • ${m.Cooperative||m.Coop||''} • Joined ${m.createdDate||''}</span></td><td>${m.Savings||0}</td><td>${m.Shares||0}</td><td><button onclick="quickAct('${m.CoopID}')">+ Activity</button></td></tr>`; });
-  document.getElementById('list').innerHTML=h+'</table>';
-}
-function quickAct(id){ document.getElementById('aMember').value=id; showTab('a'); window.scrollTo(0,0); }
-
-// ACTIVITY - EVERYTHING RECORDED BY DATE
+function render(){ let q=(document.getElementById('search').value||'').toLowerCase(); document.getElementById('countTxt').innerText=members.length; document.getElementById('aMember').innerHTML=members.map(m=>`<option value="${m.CoopID}">${m.Name} (${m.CoopID})</option>`).join(''); let h='<table><tr><th>ID</th><th>Name</th><th>Phone</th><th>Savings</th></tr>'; members.filter(m=>(m.Name+m.Phone).toLowerCase().includes(q)).forEach(m=>{ h+='<tr><td>'+m.CoopID+'</td><td>'+m.Name+'</td><td>'+m.Phone+'</td><td>'+m.Savings+'</td></tr>'; }); document.getElementById('list').innerHTML=h+'</table>'; }
 async function addActivity(){
   let mid=document.getElementById('aMember').value; if(!mid) return alert('Add a member first');
-  let m=members.find(x=>x.CoopID===mid); let type=document.getElementById('aType').value;
-  let amt=parseFloat(document.getElementById('aAmount').value)||0; let date=document.getElementById('aDate').value||todayStr();
-  let note=document.getElementById('aNote').value.trim();
-  let a={id:'ACT-'+Date.now()+'-'+Math.floor(Math.random()*999),CoopID:mid,Name:m.Name,Type:type,Amount:amt,Date:date,Note:note,createdAt:Date.now()};
+  let m=members.find(x=>x.CoopID===mid); let type=document.getElementById('aType').value; let amt=parseFloat(document.getElementById('aAmount').value)||0; let date=document.getElementById('aDate').value||todayStr(); let note=document.getElementById('aNote').value.trim();
+  let a={id:'ACT-'+Date.now(),CoopID:mid,Name:m.Name,Type:type,Amount:amt,Date:date,Note:note,createdAt:Date.now()};
   activities.unshift(a);
-  // Update member totals
   if(type==='Savings') m.Savings=(parseFloat(m.Savings)||0)+amt;
-  if(type==='Savings Withdraw') m.Savings=(parseFloat(m.Savings)||0)-amt;
   if(type==='Share Buying') m.Shares=(parseFloat(m.Shares)||0)+amt;
   if(type==='Cherry') m.Cherry=(parseFloat(m.Cherry)||0)+amt;
   if(type==='Clean Coffee') m.Clean=(parseFloat(m.Clean)||0)+amt;
   if(type==='Loan Given'){ m.LoanTotal=(parseFloat(m.LoanTotal)||0)+amt; m.Remaining=(parseFloat(m.LoanTotal)||0)-(parseFloat(m.LoanPaid)||0); }
   if(type==='Loan Repayment'){ m.LoanPaid=(parseFloat(m.LoanPaid)||0)+amt; m.Remaining=(parseFloat(m.LoanTotal)||0)-(parseFloat(m.LoanPaid)||0); }
   m.updatedAt=Date.now(); await saveOffline(); render(); renderActivity(); pendingSync=true;
-  document.getElementById('aMsg').innerText='Saved: '+type+' - '+amt+' for '+m.Name+' on '+fmt(date);
+  document.getElementById('aMsg').innerText='Saved: '+type+' - '+amt+' on '+fmt(date);
   document.getElementById('aAmount').value=''; document.getElementById('aNote').value='';
   if(navigator.onLine) autoSync();
 }
 function renderActivity(){
-  let q=(document.getElementById('aSearch').value||'').toLowerCase(); let fd=document.getElementById('filterDate').value;
-  let list=activities.filter(a=>((a.Name+' '+a.Type+' '+a.Note).toLowerCase().includes(q)) && (!fd||a.Date===fd)).sort((a,b)=>b.Date.localeCompare(a.Date)||b.createdAt-a.createdAt);
-  let byDate={}; list.forEach(a=>{ (byDate[a.Date]=byDate[a.Date]||[]).push(a); });
-  let h=''; let sumToday={Savings:0,'Share Buying':0,Huller:0,Cherry:0};
-  activities.filter(a=>a.Date===todayStr()).forEach(a=>{ if(sumToday[a.Type]!==undefined) sumToday[a.Type]+=a.Amount; });
-  document.getElementById('todaySum').innerHTML=`<p>📅 Today ${fmt(todayStr())}</p><p>💰 Savings: <b>${sumToday.Savings}</b> | 📈 Shares: <b>${sumToday['Share Buying']}</b> | 🌽 Huller: <b>${sumToday.Huller}</b> | 🍒 Cherry: <b>${sumToday.Cherry} kg</b></p><p>Total Activities: <b>${activities.length}</b></p>`;
-  Object.keys(byDate).sort().reverse().forEach(d=>{
-    let dayTotal=byDate[d].reduce((s,a)=>s+a.Amount,0);
-    h+=`<div class="dateHead">📅 ${fmt(d)} • ${byDate[d].length} activities • Total: ${dayTotal}</div>`;
-    byDate[d].forEach(a=>{ h+=`<div class="act"><b>${a.Type}</b> — ${a.Name} (${a.CoopID})<br>Amount: <b>${a.Amount}</b> ${a.Note? '• '+a.Note:''}<br><span class="small">${fmt(a.Date)} • ${new Date(a.createdAt).toLocaleTimeString()}</span></div>`; });
-  });
+  let fd=document.getElementById('filterDate').value; let list=activities.filter(a=>!fd||a.Date===fd).sort((a,b)=>b.Date.localeCompare(a.Date)||b.createdAt-a.createdAt);
+  let by={}; list.forEach(a=>{ (by[a.Date]=by[a.Date]||[]).push(a); });
+  let h=''; Object.keys(by).sort().reverse().forEach(d=>{ h+='<div class="dateHead">📅 '+fmt(d)+' • '+by[d].length+' activities</div>'; by[d].forEach(a=>{ h+='<p style="font-size:13px;border-bottom:1px solid #eee;padding:8px 2px;margin:0"><b>'+a.Type+'</b> — '+a.Name+' — '+a.Amount+(a.Note?' • '+a.Note:'')+'</p>'; }); });
   document.getElementById('activityList').innerHTML=h||'<p class="small">No activities yet.</p>';
 }
-
-// SYNC
-async function autoSync(){ if(!db||!navigator.onLine||isSyncing) return; if(!pendingSync && members.length===0 && activities.length===0) return; await syncUp(true); }
+async function autoSync(){ if(!db || !navigator.onLine || isSyncing) return; if(!pendingSync && members.length===0 && activities.length===0) return; await syncUp(true); }
 async function syncUp(silent){
   if(!db) return; if(isSyncing) return; isSyncing=true; if(!silent) setStatus('Syncing UP...');
   try{
-    let s1=await db.ref('kigambo_members').once('value'); let cloudM=s1.val()||{};
-    let mergedM={...cloudM}; members.forEach(m=>mergedM[m.CoopID]=m);
-    let s2=await db.ref('kigambo_activities').once('value'); let cloudA=s2.val()||{};
-    let mergedA={...cloudA}; activities.forEach(a=>mergedA[a.id]=a);
-    await db.ref('kigambo_members').set(mergedM); await db.ref('kigambo_activities').set(mergedA);
-    members=Object.values(mergedM); activities=Object.values(mergedA); await saveOffline(); render(); renderActivity(); pendingSync=false;
-    setStatus('✅ Synced '+members.length+' members, '+activities.length+' activities - '+new Date().toLocaleTimeString());
+    let snap=await db.ref('kigambo_members').once('value'); let cloud=snap.val()||{}; let merged={...cloud}; members.forEach(m=>merged[m.CoopID]=m);
+    let snap2=await db.ref('kigambo_activities').once('value'); let cloudA=snap2.val()||{}; let mergedA={...cloudA}; activities.forEach(a=>mergedA[a.id]=a);
+    await db.ref('kigambo_members').set(merged); await db.ref('kigambo_activities').set(mergedA);
+    members=Object.values(merged); activities=Object.values(mergedA); await saveOffline(); render(); renderActivity(); pendingSync=false;
+    setStatus('✅ Synced - '+members.length+' members - '+new Date().toLocaleTimeString());
     if(!silent) alert('Sync UP Done!');
   }catch(e){ setStatus('Sync failed, will retry'); pendingSync=true; } isSyncing=false;
 }
@@ -158,21 +104,17 @@ async function syncDown(){
   if(!db) return alert('Add Firebase config'); setStatus('Syncing DOWN...');
   try{ let s1=await db.ref('kigambo_members').once('value'); let s2=await db.ref('kigambo_activities').once('value'); members=Object.values(s1.val()||{}); activities=Object.values(s2.val()||{}); await saveOffline(); render(); renderActivity(); setStatus('✅ Downloaded '+members.length+' members'); }catch(e){ setStatus('Download failed - using offline copy'); }
 }
-function downloadBackup(){
-  if(!members.length) return alert('No members'); let h='CoopID,Name,Phone,NIN,Coop,Savings,Shares,Cherry,Clean,LoanTotal,LoanPaid,Remaining,CreatedDate\n';
-  let rows=members.map(m=>[m.CoopID,m.Name,m.Phone,m.NIN,m.Coop,m.Savings,m.Shares,m.Cherry,m.Clean,m.LoanTotal,m.LoanPaid,m.Remaining,m.createdDate].join(',')).join('\n');
-  let h2='\n\nACTIVITIES\nID,CoopID,Name,Type,Amount,Date,Note\n'; let rows2=activities.map(a=>[a.id,a.CoopID,a.Name,a.Type,a.Amount,a.Date,(a.Note||'').replace(/,/g,' ')].join(',')).join('\n');
-  let a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([h+rows+h2+rows2],{type:'text/csv'})); a.download='KIGAMBO-BACKUP-'+todayStr()+'.csv'; a.click();
-}
-function importCSV(e){ let f=e.target.files[0]; if(!f) return; let r=new FileReader(); r.onload=async()=>{ let lines=r.result.split('\n'); let added=0; for(let i=1;i<lines.length;i++){ if(!lines[i].trim())continue; let c=lines[i].split(','); if(!c[0]||c[0].includes('ACT'))continue; let m={CoopID:c[0],Name:c[1],Phone:c[2],NIN:c[3],Coop:c[4],Savings:c[5]||'0',Shares:c[6]||'0',Cherry:c[7]||'0',Clean:c[8]||'0',LoanTotal:c[9]||'0',LoanPaid:c[10]||'0',Remaining:c[11]||'0',createdDate:c[12]||todayStr(),updatedAt:Date.now()}; if(!members.find(x=>x.CoopID===m.CoopID)){ members.push(m); added++; } } await saveOffline(); render(); pendingSync=true; alert('Imported '+added); if(navigator.onLine) autoSync(); }; r.readAsText(f); }
+function downloadBackup(){ if(!members.length) return alert('No members'); let h='CoopID,Name,Phone,NIN,Coop,Savings,Shares,Cherry,Clean,LoanTotal,LoanPaid,Remaining,CreatedDate\n'; let rows=members.map(m=>[m.CoopID,m.Name,m.Phone,m.NIN,m.Coop,m.Savings,m.Shares,m.Cherry,m.Clean,m.LoanTotal,m.LoanPaid,m.Remaining,m.createdDate].join(',')).join('\n'); let h2='\n\nACTIVITIES\nID,CoopID,Name,Type,Amount,Date,Note\n'; let rows2=activities.map(a=>[a.id,a.CoopID,a.Name,a.Type,a.Amount,a.Date,(a.Note||'').replace(/,/g,' ')].join(',')).join('\n'); let a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([h+rows+h2+rows2],{type:'text/csv'})); a.download='KIGAMBO-BACKUP.csv'; a.click(); }
+function importCSV(e){ let f=e.target.files[0]; if(!f) return; let r=new FileReader(); r.onload=async()=>{ let lines=r.result.split('\n'); let added=0; for(let i=1;i<lines.length;i++){ if(!lines[i].trim()) continue; let c=lines[i].split(','); if(!c[0]||c[0].includes('ACT')) continue; let m={CoopID:c[0],Name:c[1],Phone:c[2],NIN:c[3],Coop:c[4],Savings:c[5]||'0',Shares:c[6]||'0',Cherry:c[7]||'0',Clean:c[8]||'0',LoanTotal:c[9]||'0',LoanPaid:c[10]||'0',Remaining:c[11]||'0',createdDate:c[12]||todayStr(),updatedAt:Date.now()}; if(!members.find(x=>x.CoopID===m.CoopID)){ members.push(m); added++; } } await saveOffline(); render(); pendingSync=true; alert('Imported '+added); if(navigator.onLine) autoSync(); }; r.readAsText(f); }
 function changePass(){ let p=document.getElementById('newPass').value; if(!p) return alert('Enter password'); try{ localStorage.setItem('kigambo_pass',p); }catch(e){} alert('Password Changed'); }
-
-window.addEventListener('online',updateNet); window.addEventListener('offline',updateNet);
-setInterval(()=>{ if(navigator.onLine) autoSync(); },120000);
-setInterval(()=>{ if(navigator.onLine) syncDown(); },300000);
+window.addEventListener('online', updateNet); window.addEventListener('offline', updateNet);
+setInterval(()=>{ if(navigator.onLine) autoSync(); }, 120000);
+setInterval(()=>{ if(navigator.onLine) syncDown(); }, 300000);
 if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js'); }
 document.getElementById('aDate').value=todayStr();
 try{ localStorage.removeItem('kigambo_members'); localStorage.removeItem('members'); }catch(e){}
-openDB().then(async()=>{ await loadOffline(); updateNet(); if(navigator.onLine) syncDown(); }); render(); renderActivity();
+openDB().then(async()=>{ await loadOffline(); updateNet(); if(navigator.onLine) syncDown(); });
+render(); renderActivity();
 </script>
+<script>if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js'); }</script>
 </body></html>
