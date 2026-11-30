@@ -60,6 +60,12 @@ label{font-size:13px;font-weight:700;color:#14532d;display:block;margin-top:12px
 </style>
 </head>
 <body>
+<div id="installBox" style="display:none;position:fixed;left:12px;right:12px;bottom:90px;z-index:9999;background:#14532d;color:#fff;padding:16px;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.4);">
+<b>📲 Install KIGAMBO COOP App</b>
+<p style="font-size:13px;margin:8px 0;">Install it for faster access, like a real app.</p>
+<button onclick="doInstall()" style="width:100%;padding:12px;border:none;border-radius:10px;background:#fff;color:#14532d;font-weight:900;">Install Now ✅</button>
+<button onclick="hideInstall()" style="width:100%;padding:10px;margin-top:8px;border:none;background:transparent;color:#fff;">Later</button>
+</div>
 <div class="top">
 <b><img id="topLogo" src="" onerror="this.style.display='none'"> KIGAMBO COOP</b>
 <span id="topUser" style="background:#fff;color:#14532d;padding:6px 10px;border-radius:20px;font-size:12px;font-weight:800;">Admin</span>
@@ -313,6 +319,33 @@ try{const a=initializeApp(c);const d=getDatabase(a);window._fb={db:d,ref,set,get
 </script>
 <script>
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}
+</script>
+<script>
+let deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  document.getElementById('installBox').style.display = 'block';
+});
+function doInstall(){
+  if(deferredPrompt){
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then(()=>{
+      deferredPrompt = null;
+      document.getElementById('installBox').style.display = 'none';
+    });
+  } else {
+    alert('Tap Chrome menu (3 dots) > Install app / Add to Home screen');
+  }
+}
+function hideInstall(){
+  document.getElementById('installBox').style.display = 'none';
+}
+setTimeout(()=>{
+  if(!window.matchMedia('(display-mode: standalone)').matches){
+    document.getElementById('installBox').style.display = 'block';
+  }
+}, 3000);
   </script><script>
 var myAdmin=null,all=[],selectedPhone='',currentUser=null,isSyncing=false,currentDash='KIGAMBO 1',currentMember=null,tempRegisterPhoto='',tempEditPhoto='';
 function getPhoto(m){return m.idPhoto||m.photo||''}
