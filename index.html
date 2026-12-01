@@ -9,6 +9,7 @@ button{background:#facc15;color:#000;font-weight:800;cursor:pointer}
 .top{position:sticky;top:0;background:#0f3d22;padding:10px;display:flex;gap:8px;align-items:center;z-index:10}
 .logoBox{width:70px;height:70px;border-radius:50%;background:#fff;color:#14532d;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px;overflow:hidden}
 .logoBox img{width:100%;height:100%;object-fit:cover}
+.idPic{width:52px;height:52px;border-radius:10px;object-fit:cover;background:#fff}
 .tabs{display:flex;gap:6px;overflow:auto;padding:0 10px}.tabs button{background:#1e6b3a;color:#fff;width:auto;white-space:nowrap}
 .tabs button.on{background:#facc15;color:#000}
 .hide{display:none}.row{display:flex;gap:8px}.row>*{flex:1}
@@ -24,14 +25,12 @@ button{background:#facc15;color:#000;font-weight:800;cursor:pointer}
 <h1>KIGAMBO COOP</h1><p>Cooperative Management System</p>
 <div class="card" style="text-align:left">
 <label>Login As</label>
-<select id="loginRole" onchange="setLoginEmail()"><option value="master">Master Admin / Developer</option><option value="coop">Coop Admin</option><option value="member">Member</option></select>
-<label>Developer Email</label>
-<input id="loginEmail" value="tadeoabooki@gmail.com" readonly style="background:#facc15;color:#000;font-weight:800">
+<select id="loginRole"><option value="master">Master Admin / Developer</option><option value="coop">Coop Admin</option><option value="member">Member</option></select>
+<label>Email</label>
+<input id="loginEmail" value="tadeoabooki@gmail.com">
 <label>Cooperative</label><select id="loginCoop"></select>
-<label>Phone / Username</label><input id="loginUser" value="tadeoabooki@gmail.com">
-<label>Password</label><input id="loginPass" type="password" placeholder="1234" value="1234">
+<label>Password</label><input id="loginPass" type="password" placeholder="Enter your password">
 <button onclick="doLogin()">LOGIN →</button>
-<p style="font-size:12px;opacity:.8">Developer: tadeoabooki@gmail.com / 1234</p>
 </div></div>
 
 <!-- APP -->
@@ -50,30 +49,40 @@ button{background:#facc15;color:#000;font-weight:800;cursor:pointer}
 <button onclick="showPage('cash')" id="t-cash">Cash Book</button>
 <button onclick="showPage('sav')" id="t-sav">Savings</button>
 <button onclick="showPage('loan')" id="t-loan">Loans</button>
+<button onclick="showPage('huller')" id="t-huller">Huller</button>
 <button onclick="showPage('receipt')" id="t-receipt">Receipts</button>
 <button onclick="showPage('dev')" id="t-dev">Developer</button>
 <button onclick="showPage('settings')" id="t-settings">Settings</button>
 </div>
 <div class="wrap">
-<div id="p-dash"><div class="card"><b>Welcome, <span id="dashName">Master</span></b><br><span id="dashCoop">All Cooperatives</span><br><span id="dashEmail" style="font-size:12px">tadeoabooki@gmail.com</span><br><br>
+<div id="p-dash"><div class="card"><b>Welcome, <span id="dashName">Master</span></b><br><span id="dashCoop">All Cooperatives</span><br><br>
 <div class="row"><div class="card" style="margin:0">🏦<br><b id="dCoop">0</b><br>Coops</div><div class="card" style="margin:0">👥<br><b id="dMem">0</b><br>Members</div><div class="card" style="margin:0">💰<br><b id="dSav">0</b><br>Savings</div></div>
-<div class="row" style="margin-top:8px"><div class="card" style="margin:0">📒 Cash: <b id="dCash">0</b></div><div class="card" style="margin:0">💳 Loans: <b id="dLoan">0</b></div></div></div>
-<div class="card"><b>Quick Actions</b><div class="row"><button onclick="showPage('coop')">+ Coop</button><button onclick="showPage('member')">+ Member</button></div><div class="row"><button onclick="showPage('sav')">+ Savings</button><button onclick="showPage('receipt')">🧾 Receipt</button></div></div></div>
+<div class="row" style="margin-top:8px"><div class="card" style="margin:0">📒 Cash: <b id="dCash">0</b></div><div class="card" style="margin:0">🌾 Huller: <b id="dHuller">0</b></div></div>
+<div class="row" style="margin-top:8px"><div class="card" style="margin:0">💳 Loans: <b id="dLoan">0</b></div><div class="card" style="margin:0">🧾 Receipts: <b id="dReceipt">0</b></div></div></div>
+<div class="card"><b>Quick Actions</b><div class="row"><button onclick="showPage('coop')">+ Coop</button><button onclick="showPage('member')">+ Member</button></div><div class="row"><button onclick="showPage('sav')">+ Savings</button><button onclick="showPage('huller')">🌾 Huller</button></div><div class="row"><button onclick="showPage('receipt')">🧾 Receipt</button><button onclick="showPage('loan')">💳 Loan</button></div></div></div>
 <div id="p-coop" class="hide"><div class="card"><b>Add / Edit Cooperative</b>
 <input id="cName" placeholder="Coop Name e.g Kigambo Central"><input id="cCode" placeholder="Code e.g KGC-001"><input id="cLeader" placeholder="Leader Name"><input id="cPhone" placeholder="Phone">
 <label>Coop Logo</label><input type="file" accept="image/*" onchange="uploadLogo(event,'coop')">
 <button onclick="saveCoop()">SAVE COOP</button></div><div id="coopList"></div></div>
 <div id="p-member" class="hide"><div class="card"><b>Add Member</b>
-<input id="mName" placeholder="Full Name"><input id="mPhone" placeholder="Phone"><select id="mCoop"></select><select id="mRole"><option>Member</option><option>Leader</option><option>Treasurer</option></select>
+<input id="mName" placeholder="Full Name"><input id="mPhone" placeholder="Phone"><input id="mNin" placeholder="NIN Number e.g CM12345678"><select id="mCoop"></select><select id="mRole"><option>Member</option><option>Leader</option><option>Treasurer</option></select>
+<label>ID Photo</label><input type="file" accept="image/*" onchange="uploadIdPhoto(event)">
+<div id="idPreview" style="font-size:12px;opacity:.8">No ID photo selected</div>
 <button onclick="saveMember()">SAVE MEMBER</button></div><div id="memList"></div></div>
 <div id="p-cash" class="hide"><div class="card"><b>Cash Book</b><input id="cashDesc" placeholder="Description"><input id="cashAmt" type="number" placeholder="Amount"><select id="cashType"><option value="in">Money In</option><option value="out">Money Out</option></select><button onclick="saveCash()">ADD ENTRY</button></div><div id="cashList"></div></div>
 <div id="p-sav" class="hide"><div class="card"><b>Savings</b><select id="sMem"></select><input id="sAmt" type="number" placeholder="Amount"><button onclick="saveSaving()">ADD SAVING</button></div><div id="savList"></div></div>
 <div id="p-loan" class="hide"><div class="card"><b>Loans</b><select id="lMem"></select><input id="lAmt" type="number" placeholder="Loan Amount"><input id="lNote" placeholder="Purpose"><button onclick="saveLoan()">GIVE LOAN</button></div><div id="loanList"></div></div>
+<div id="p-huller" class="hide"><div class="card"><b>🌾 Huller Service</b>
+<select id="hMem"></select>
+<select id="hCrop"><option>Maize</option><option>Coffee</option><option>Rice</option><option>Groundnuts</option></select>
+<input id="hKg" type="number" placeholder="Kgs e.g 50" oninput="calcHuller()">
+<input id="hPrice" type="number" placeholder="Price per Kg e.g 500" value="500" oninput="calcHuller()">
+<div class="card" style="margin:6px 0;text-align:center">Total: <b id="hTotal">UGX 0</b></div>
+<button onclick="saveHuller()">SAVE HULLER + RECEIPT</button></div><div id="hullerList"></div></div>
 <div id="p-receipt" class="hide"><div class="card"><b>Receipt</b><select id="rMem"></select><input id="rAmt" type="number" placeholder="Amount"><input id="rFor" placeholder="For e.g Savings"><button onclick="makeReceipt()">PREVIEW RECEIPT</button><button onclick="window.print()">PRINT / PDF</button></div><div id="receiptBox" class="card" style="background:#fff;color:#000">Receipt preview will show here.</div></div>
-<div id="p-dev" class="hide"><div class="card" style="border:2px solid red"><b>🔧 DEVELOPER</b><p>Developer Email: <b>tadeoabooki@gmail.com</b></p>
-<label>Developer Email</label><input id="devEmail" value="tadeoabooki@gmail.com" readonly style="background:#facc15;color:#000;font-weight:800">
+<div id="p-dev" class="hide"><div class="card" style="border:2px solid red"><b>🔧 DEVELOPER</b>
 <label>Main Logo</label><input type="file" accept="image/*" onchange="uploadLogo(event,'main')">
-<label>Master Password</label><input id="devPass" value="1234">
+<label>Change Password</label><input id="devPass" type="password" placeholder="Enter new password">
 <button onclick="saveDev()">SAVE DEVELOPER SETTINGS</button>
 <button onclick="if(confirm('Kill app?')){localStorage.setItem('kigambo_killed','1');location.reload()}" style="background:red;color:#fff">⛔ KILL SWITCH ON</button>
 <button onclick="localStorage.removeItem('kigambo_killed');location.reload()" style="background:#22c55e">✅ KILL SWITCH OFF</button>
@@ -81,46 +90,50 @@ button{background:#facc15;color:#000;font-weight:800;cursor:pointer}
 </div></div>
 <div id="p-settings" class="hide"><div class="card"><b>Settings</b>
 <label>Current Role</label><select id="setRole" onchange="changeRole()"><option value="master">Master Admin</option><option value="coop">Coop Admin</option><option value="member">Member</option></select>
-<label>Developer Email</label><input value="tadeoabooki@gmail.com" readonly style="background:#facc15;color:#000;font-weight:800">
 <label>Switch Coop View</label><select id="setCoop" onchange="changeCoop()"></select>
 <button onclick="logout()">LOGOUT</button><button onclick="location.reload()">REFRESH APP</button>
-<p style="font-size:12px">Your data is saved in this phone. Coop and Admin share same data, so change in one shows in other — that is correct.</p>
 </div></div>
 </div>
-<div class="bottom"><button onclick="showPage('dash')" id="b-dash">🏠 Dashboard</button><button onclick="showPage('member')" id="b-member">👥 Members</button><button onclick="showPage('receipt')" id="b-receipt">🧾 Receipts</button><button onclick="showPage('settings')" id="b-settings">⚙️ Settings</button></div>
+<div class="bottom"><button onclick="showPage('dash')" id="b-dash">🏠 Dashboard</button><button onclick="showPage('member')" id="b-member">👥 Members</button><button onclick="showPage('huller')" id="b-huller">🌾 Huller</button><button onclick="showPage('receipt')" id="b-receipt">🧾 Receipts</button><button onclick="showPage('settings')" id="b-settings">⚙️ Settings</button></div>
 </div>
 <script>
-let DB=JSON.parse(localStorage.getItem('kigambo_db')||'{"coops":[],"members":[],"cash":[],"savings":[],"loans":[],"receipts":[]}');
-let cur={role:'master',coop:'All',user:'tadeoabooki@gmail.com'};
+let DB=JSON.parse(localStorage.getItem('kigambo_db')||'{"coops":[],"members":[],"cash":[],"savings":[],"loans":[],"huller":[],"receipts":[]}');
+if(!DB.huller)DB.huller=[];
+let cur={role:'master',coop:'All',user:'Master'};
 let mainLogo=localStorage.getItem('kigambo_mainLogo')||'';
+let _tmpIdPhoto='';
 function save(){localStorage.setItem('kigambo_db',JSON.stringify(DB));render()}
-function setLoginEmail(){let r=document.getElementById('loginRole').value;if(r==='master'){document.getElementById('loginEmail').value='tadeoabooki@gmail.com';document.getElementById('loginUser').value='tadeoabooki@gmail.com'}else{document.getElementById('loginEmail').value='';document.getElementById('loginUser').value='';}}
-function showPage(p){['dash','coop','member','cash','sav','loan','receipt','dev','settings'].forEach(x=>{document.getElementById('p-'+x).classList.toggle('hide',x!==p);let t=document.getElementById('t-'+x);if(t)t.className=t.id==('t-'+p)?'on':''});['dash','member','receipt','settings'].forEach(x=>{let b=document.getElementById('b-'+x);if(b)b.className=x===p?'on':''});}
-function doLogin(){cur.role=document.getElementById('loginRole').value;cur.coop=document.getElementById('loginCoop').value||'All';cur.user=document.getElementById('loginUser').value||'tadeoabooki@gmail.com';document.getElementById('loginPage').classList.add('hide');document.getElementById('app').classList.remove('hide');document.getElementById('setRole').value=cur.role;document.getElementById('dashEmail').textContent=cur.user;updateTop();render();showPage('dash')}
-function logout(){document.getElementById('app').classList.add('hide');document.getElementById('loginPage').classList.remove('hide')}
+function showPage(p){['dash','coop','member','cash','sav','loan','huller','receipt','dev','settings'].forEach(x=>{document.getElementById('p-'+x).classList.toggle('hide',x!==p);let t=document.getElementById('t-'+x);if(t)t.className=t.id==('t-'+p)?'on':''});['dash','member','huller','receipt','settings'].forEach(x=>{let b=document.getElementById('b-'+x);if(b)b.className=x===p?'on':''});}
+function doLogin(){let pass=document.getElementById('loginPass').value;if(!pass)return alert('Enter your password');cur.role=document.getElementById('loginRole').value;cur.coop=document.getElementById('loginCoop').value||'All';cur.user='Master';document.getElementById('loginPage').classList.add('hide');document.getElementById('app').classList.remove('hide');document.getElementById('setRole').value=cur.role;updateTop();render();showPage('dash')}
+function logout(){document.getElementById('loginPass').value='';document.getElementById('app').classList.add('hide');document.getElementById('loginPage').classList.remove('hide')}
 function changeRole(){cur.role=document.getElementById('setRole').value;updateTop();render()}
 function changeCoop(){cur.coop=document.getElementById('setCoop').value;updateTop();render()}
-function updateTop(){document.getElementById('topTitle').textContent=cur.coop==='All'?'KIGAMBO COOP':cur.coop;document.getElementById('topSub').textContent=cur.role==='master'?'Master Admin - tadeoabooki@gmail.com':cur.role==='coop'?'Coop Admin':'Member';document.getElementById('dashName').textContent=cur.user;document.getElementById('dashCoop').textContent=cur.coop;let c=DB.coops.find(x=>x.name===cur.coop);let lt=document.getElementById('topLogoTxt'),li=document.getElementById('topLogoImg');if(c&&c.logo){li.src=c.logo;li.classList.remove('hide');lt.classList.add('hide')}else if(mainLogo){li.src=mainLogo;li.classList.remove('hide');lt.classList.add('hide')}else{li.classList.add('hide');lt.classList.remove('hide')}}
+function updateTop(){document.getElementById('topTitle').textContent=cur.coop==='All'?'KIGAMBO COOP':cur.coop;document.getElementById('topSub').textContent=cur.role==='master'?'Master Admin':cur.role==='coop'?'Coop Admin':'Member';document.getElementById('dashName').textContent='Master';document.getElementById('dashCoop').textContent=cur.coop;let c=DB.coops.find(x=>x.name===cur.coop);let lt=document.getElementById('topLogoTxt'),li=document.getElementById('topLogoImg');if(c&&c.logo){li.src=c.logo;li.classList.remove('hide');lt.classList.add('hide')}else if(mainLogo){li.src=mainLogo;li.classList.remove('hide');lt.classList.add('hide')}else{li.classList.add('hide');lt.classList.remove('hide')}}
 function uploadLogo(e,type){let r=new FileReader();r.onload=()=>{if(type==='main'){mainLogo=r.result;localStorage.setItem('kigambo_mainLogo',mainLogo);document.getElementById('mainLogoImg').src=mainLogo;document.getElementById('mainLogoImg').classList.remove('hide');document.getElementById('mainLogoTxt').classList.add('hide')}else{window._tmpLogo=r.result;alert('Logo selected, now press SAVE COOP')}};r.readAsDataURL(e.target.files[0])}
+function uploadIdPhoto(e){let r=new FileReader();r.onload=()=>{_tmpIdPhoto=r.result;document.getElementById('idPreview').innerHTML='<img src="'+r.result+'" style="width:60px;height:60px;object-fit:cover;border-radius:10px"> ID photo selected'};r.readAsDataURL(e.target.files[0])}
 function saveCoop(){let n=document.getElementById('cName').value.trim();if(!n)return alert('Enter coop name');let obj={name:n,code:document.getElementById('cCode').value,leader:document.getElementById('cLeader').value,phone:document.getElementById('cPhone').value,logo:window._tmpLogo||''};let i=DB.coops.findIndex(x=>x.name===n);if(i>=0){if(!obj.logo)obj.logo=DB.coops[i].logo;DB.coops[i]=obj}else DB.coops.push(obj);['cName','cCode','cLeader','cPhone'].forEach(id=>document.getElementById(id).value='');window._tmpLogo='';save();alert('Coop saved')}
-function saveMember(){let n=document.getElementById('mName').value.trim();if(!n)return alert('Enter name');DB.members.push({name:n,phone:document.getElementById('mPhone').value,coop:document.getElementById('mCoop').value,role:document.getElementById('mRole').value});document.getElementById('mName').value='';save()}
+function makeCoopId(coopName){let coop=DB.coops.find(c=>c.name===coopName);let prefix=(coop&&coop.code?coop.code:'KGC');let count=DB.members.filter(m=>m.coop===coopName).length+1;return prefix+'-M'+String(count).padStart(3,'0')}
+function saveMember(){let n=document.getElementById('mName').value.trim();if(!n)return alert('Enter name');let coop=document.getElementById('mCoop').value;let coopId=makeCoopId(coop);DB.members.push({name:n,phone:document.getElementById('mPhone').value,nin:document.getElementById('mNin').value,coop:coop,coopId:coopId,role:document.getElementById('mRole').value,idPhoto:_tmpIdPhoto||''});document.getElementById('mName').value='';document.getElementById('mNin').value='';_tmpIdPhoto='';document.getElementById('idPreview').textContent='No ID photo selected';save();alert('Member saved - Coop ID: '+coopId)}
 function saveCash(){DB.cash.push({desc:document.getElementById('cashDesc').value,amt:+document.getElementById('cashAmt').value||0,type:document.getElementById('cashType').value,date:new Date().toLocaleDateString()});save()}
 function saveSaving(){let m=document.getElementById('sMem').value;if(!m)return alert('Add member first');DB.savings.push({member:m,amt:+document.getElementById('sAmt').value||0,date:new Date().toLocaleDateString()});save()}
 function saveLoan(){let m=document.getElementById('lMem').value;if(!m)return alert('Add member first');DB.loans.push({member:m,amt:+document.getElementById('lAmt').value||0,note:document.getElementById('lNote').value,status:'Active'});save()}
-function makeReceipt(){let m=document.getElementById('rMem').value,amt=document.getElementById('rAmt').value,fr=document.getElementById('rFor').value;let no='RCPT-'+Math.floor(1000+Math.random()*9000);document.getElementById('receiptBox').innerHTML='<center><h2>KIGAMBO COOP</h2><p>'+cur.coop+'</p><hr><p>Receipt: '+no+'</p><p>Member: '+m+'</p><p>For: '+fr+'</p><h3>Amount: UGX '+amt+'</h3><p>Date: '+new Date().toLocaleDateString()+'</p><p>By: tadeoabooki@gmail.com</p><p>Signature: ___________</p></center>';DB.receipts.push({no,member:m,amt,for:fr});save()}
-function saveDev(){alert('Developer saved - tadeoabooki@gmail.com')}
+function calcHuller(){let kg=+document.getElementById('hKg').value||0,pr=+document.getElementById('hPrice').value||0;document.getElementById('hTotal').textContent='UGX '+(kg*pr).toLocaleString();return kg*pr}
+function saveHuller(){let m=document.getElementById('hMem').value;if(!m)return alert('Add member first');let kg=+document.getElementById('hKg').value||0,pr=+document.getElementById('hPrice').value||0,total=kg*pr;if(!kg)return alert('Enter KGs');let crop=document.getElementById('hCrop').value;DB.huller.push({member:m,crop:crop,kg:kg,price:pr,total:total,date:new Date().toLocaleDateString()});DB.cash.push({desc:'Huller - '+crop+' - '+m,amt:total,type:'in',date:new Date().toLocaleDateString()});let no='RCPT-'+Math.floor(1000+Math.random()*9000);DB.receipts.push({no,no2:no,member:m,amt:total,for:'Huller '+crop+' '+kg+'Kg'});document.getElementById('hKg').value='';save();alert('Huller saved - Total UGX '+total.toLocaleString()+' - Receipt '+no)}
+function makeReceipt(){let m=document.getElementById('rMem').value,amt=document.getElementById('rAmt').value,fr=document.getElementById('rFor').value;let no='RCPT-'+Math.floor(1000+Math.random()*9000);document.getElementById('receiptBox').innerHTML='<center><h2>KIGAMBO COOP</h2><p>'+cur.coop+'</p><hr><p>Receipt: '+no+'</p><p>Member: '+m+'</p><p>For: '+fr+'</p><h3>Amount: UGX '+amt+'</h3><p>Date: '+new Date().toLocaleDateString()+'</p><p>Signature: ___________</p></center>';DB.receipts.push({no,member:m,amt,for:fr});save()}
+function saveDev(){alert('Developer settings saved')}
 function render(){
 let q=(document.getElementById('search').value||'').toLowerCase();
 let coops=DB.coops.filter(c=>cur.coop==='All'||c.name===cur.coop);
-let mems=DB.members.filter(m=>(cur.coop==='All'||m.coop===cur.coop)&&(m.name.toLowerCase().includes(q)||m.coop.toLowerCase().includes(q)));
-document.getElementById('dCoop').textContent=DB.coops.length;document.getElementById('dMem').textContent=mems.length;document.getElementById('dSav').textContent=DB.savings.reduce((a,b)=>a+b.amt,0);document.getElementById('dCash').textContent=DB.cash.reduce((a,b)=>a+(b.type==='in'?b.amt:-b.amt),0);document.getElementById('dLoan').textContent=DB.loans.reduce((a,b)=>a+b.amt,0);
+let mems=DB.members.filter(m=>(cur.coop==='All'||m.coop===cur.coop)&&((m.name||'').toLowerCase().includes(q)||(m.coop||'').toLowerCase().includes(q)||(m.nin||'').toLowerCase().includes(q)||(m.coopId||'').toLowerCase().includes(q)));
+document.getElementById('dCoop').textContent=DB.coops.length;document.getElementById('dMem').textContent=mems.length;document.getElementById('dSav').textContent=DB.savings.reduce((a,b)=>a+b.amt,0);document.getElementById('dCash').textContent=DB.cash.reduce((a,b)=>a+(b.type==='in'?b.amt:-b.amt),0);document.getElementById('dLoan').textContent=DB.loans.reduce((a,b)=>a+b.amt,0);document.getElementById('dHuller').textContent=DB.huller.reduce((a,b)=>a+b.total,0);document.getElementById('dReceipt').textContent=DB.receipts.length;
 let cl=document.getElementById('loginCoop'),mc=document.getElementById('mCoop'),sc=document.getElementById('setCoop');[cl,mc,sc].forEach(s=>{let curV=s.value;s.innerHTML='<option value="All">All Cooperatives</option>'+DB.coops.map(c=>'<option>'+c.name+'</option>').join('');s.value=curV||'All'});
-let sm=document.getElementById('sMem'),lm=document.getElementById('lMem'),rm=document.getElementById('rMem');[sm,lm,rm].forEach(s=>s.innerHTML=DB.members.map(m=>'<option>'+m.name+' ('+m.coop+')</option>').join(''));
+let sm=document.getElementById('sMem'),lm=document.getElementById('lMem'),rm=document.getElementById('rMem'),hm=document.getElementById('hMem');[sm,lm,rm,hm].forEach(s=>s.innerHTML=DB.members.map(m=>'<option>'+m.name+' ('+(m.coopId||m.coop)+')</option>').join(''));
 document.getElementById('coopList').innerHTML=coops.map(c=>'<div class="card"><div class="row"><div class="logoBox">'+(c.logo?'<img src="'+c.logo+'">':c.name[0])+'</div><div><b>'+c.name+'</b><br>'+(c.code||'')+' • '+ (c.leader||'')+'<br>'+(c.phone||'')+'</div></div><button onclick="document.getElementById(\'cName\').value=\''+c.name+'\';showPage(\'coop\')">EDIT</button></div>').join('')||'<div class="card">No coops yet. Add one above.</div>';
-document.getElementById('memList').innerHTML=mems.map(m=>'<div class="card"><b>'+m.name+'</b> • '+m.role+'<br>'+m.coop+' • '+m.phone+'</div>').join('')||'<div class="card">No members yet.</div>';
+document.getElementById('memList').innerHTML=mems.map(m=>'<div class="card"><div class="row"><div>'+(m.idPhoto?'<img class="idPic" src="'+m.idPhoto+'">':'<div class="idPic" style="display:flex;align-items:center;justify-content:center;color:#14532d;font-weight:900">'+m.name[0]+'</div>')+'</div><div><b>'+m.name+'</b> • '+m.role+'<br>ID: <b>'+(m.coopId||'')+'</b><br>'+m.coop+' • '+m.phone+'<br>NIN: '+(m.nin||'-')+'</div></div></div>').join('')||'<div class="card">No members yet.</div>';
 document.getElementById('cashList').innerHTML=DB.cash.slice().reverse().map(c=>'<div class="card">'+c.date+' — '+c.desc+' — <b>'+(c.type==='in'?'+':'-')+c.amt+'</b></div>').join('');
 document.getElementById('savList').innerHTML=DB.savings.slice().reverse().map(s=>'<div class="card">'+s.member+' — <b>'+s.amt+'</b> — '+s.date+'</div>').join('');
 document.getElementById('loanList').innerHTML=DB.loans.map(l=>'<div class="card">'+l.member+' — <b>'+l.amt+'</b> — '+l.note+' — '+l.status+'</div>').join('');
+document.getElementById('hullerList').innerHTML=DB.huller.slice().reverse().map(h=>'<div class="card">🌾 '+h.member+' — '+h.crop+' — '+h.kg+'Kg x '+h.price+' = <b>UGX '+h.total+'</b> — '+h.date+'</div>').join('')||'<div class="card">No huller records yet.</div>';
 if(mainLogo){document.getElementById('mainLogoImg').src=mainLogo;document.getElementById('mainLogoImg').classList.remove('hide');document.getElementById('mainLogoTxt').classList.add('hide')}
 updateTop();
 }
