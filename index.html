@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>KIGAMBO COOP - Full Restore</title>
+<title>KIGAMBO COOP</title>
 <style>
 *{box-sizing:border-box} body{margin:0;font-family:Arial;background:#0f3d22;color:#fff}
 .card{background:#14532d;border:1px solid #1e6b3a;border-radius:16px;padding:14px;margin:10px}
@@ -24,8 +24,7 @@ button{background:#facc15;color:#000;font-weight:800;cursor:pointer}
 <div class="card" style="text-align:left">
 <label>Login As</label>
 <select id="loginRole"><option value="master">Master Admin / Developer</option><option value="coop">Coop Admin</option><option value="member">Member</option></select>
-<label>Email</label>
-<input id="loginEmail" value="tadeoabooki@gmail.com">
+<label>Email</label><input id="loginEmail" value="tadeoabooki@gmail.com">
 <label>Cooperative</label><select id="loginCoop"></select>
 <label>Password</label><input id="loginPass" type="password" placeholder="Enter your password">
 <button onclick="doLogin()">LOGIN →</button>
@@ -33,7 +32,7 @@ button{background:#facc15;color:#000;font-weight:800;cursor:pointer}
 <div id="app" class="hide">
 <div class="top">
 <div class="logoBox topLogo"><span id="topLogoTxt">K</span><img id="topLogoImg" class="hide"></div>
-<div style="flex:1"><b id="topTitle">KIGAMBO COOP</b><br><span id="topSub" style="font-size:12px">Master Admin</span><br><span id="syncTxt" style="font-size:11px;color:#22c55e">● Auto Sync ON</span></div>
+<div style="flex:1"><b id="topTitle">KIGAMBO COOP</b><br><span id="topSub" style="font-size:12px">Master Admin</span><br><span id="syncTxt" style="font-size:11px;color:#22c55e">● Synced</span></div>
 <button class="syncBtn" onclick="doSync(true)">🔄 SYNC</button>
 <input id="search" placeholder="🔍 Search" style="width:90px;margin:0" oninput="render()">
 <button style="width:40px;margin:0" onclick="alert('No new notifications')">🔔</button>
@@ -43,17 +42,16 @@ button{background:#facc15;color:#000;font-weight:800;cursor:pointer}
 <div id="p-dash"><div class="card"><b>Welcome, <span id="dashName">Master</span></b><br><span id="dashCoop">All Cooperatives</span><br><br>
 <div class="row"><div class="card" style="margin:0">🏦<br><b id="dCoop">0</b><br>Coops</div><div class="card" style="margin:0">👥<br><b id="dMem">0</b><br>Members</div><div class="card" style="margin:0">💰<br><b id="dSav">0</b><br>Savings</div></div>
 <div class="row" style="margin-top:8px"><div class="card" style="margin:0">📒 Cash: <b id="dCash">0</b></div><div class="card" style="margin:0">🌾 Huller: <b id="dHuller">0</b></div></div>
-<div class="row" style="margin-top:8px"><div class="card" style="margin:0">💳 Loans: <b id="dLoan">0</b></div><div class="card" style="margin:0">🧾 Receipts: <b id="dReceipt">0</b></div></div>
-<div class="card" style="margin:10px 0 0 0;font-size:13px">🔄 Sync: <b>UP + DOWN + AUTO - No URL Needed</b><br>Last Sync: <span id="lastSyncTxt">Never</span><br><label style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" id="autoSyncChk" checked onchange="toggleAutoSync()" style="width:20px"> Auto Sync ON/OFF</label></div></div>
-<div class="card"><b>Quick Actions</b><div class="row"><button onclick="showPage('coop')">+ Coop</button><button onclick="showPage('member')">+ Member</button></div><div class="row"><button onclick="showPage('sav')">+ Savings</button><button onclick="showPage('huller')">🌾 Huller</button></div><div class="row"><button onclick="showPage('receipt')">🧾 Receipt</button><button onclick="showPage('loan')">💳 Loan</button></div><button onclick="doSync(true)" style="background:#22c55e;color:#fff">🔄 SYNC NOW</button></div></div>
+<div class="row" style="margin-top:8px"><div class="card" style="margin:0">💳 Loans: <b id="dLoan">0</b></div><div class="card" style="margin:0">🧾 Receipts: <b id="dReceipt">0</b></div></div></div>
+<div class="card"><b>Quick Actions</b><div class="row"><button onclick="showPage('coop')">+ Coop</button><button onclick="showPage('member')">+ Member</button></div><div class="row"><button onclick="showPage('sav')">+ Savings</button><button onclick="showPage('huller')">🌾 Huller</button></div><div class="row"><button onclick="showPage('receipt')">🧾 Receipt</button><button onclick="showPage('loan')">💳 Loan</button></div></div></div>
 <div id="p-coop" class="hide"><div class="card"><b>Add / Edit Cooperative</b>
-<input id="cName" placeholder="Coop Name e.g Kigambo Central"><input id="cCode" placeholder="Code e.g KGC-001"><input id="cLeader" placeholder="Leader Name"><input id="cPhone" placeholder="Phone">
-<label>Coop Logo - Big Circular</label><input type="file" accept="image/*" capture="environment" onchange="uploadLogo(event,'coop')">
+<input id="cName" placeholder="Coop Name"><input id="cCode" placeholder="Code e.g KGC-001"><input id="cLeader" placeholder="Leader Name"><input id="cPhone" placeholder="Phone">
+<label>Coop Logo</label><input type="file" accept="image/*" capture="environment" onchange="uploadLogo(event,'coop')">
 <button onclick="saveCoop()">SAVE COOP</button></div><div id="coopList"></div></div>
 <div id="p-member" class="hide"><div class="card"><b>Add Member</b>
-<input id="mName" placeholder="Full Name"><input id="mPhone" placeholder="Phone"><input id="mNin" placeholder="NIN Number e.g CM12345678"><select id="mCoop"></select><select id="mRole"><option>Member</option><option>Leader</option><option>Treasurer</option></select>
-<label>National ID Photo - Camera Allowed</label>
-<button onclick="document.getElementById('idCam').click()" style="background:#22c55e;color:#fff">📷 TAKE ID PHOTO WITH CAMERA</button>
+<input id="mName" placeholder="Full Name"><input id="mPhone" placeholder="Phone"><input id="mNin" placeholder="NIN Number"><select id="mCoop"></select><select id="mRole"><option>Member</option><option>Leader</option><option>Treasurer</option></select>
+<label>National ID Photo</label>
+<button onclick="document.getElementById('idCam').click()" style="background:#22c55e;color:#fff">📷 TAKE ID PHOTO</button>
 <input id="idCam" type="file" accept="image/*" capture="environment" onchange="uploadIdPhoto(event)" style="display:none">
 <button onclick="document.getElementById('idGal').click()" style="background:#fff">🖼️ CHOOSE FROM GALLERY</button>
 <input id="idGal" type="file" accept="image/*" onchange="uploadIdPhoto(event)" style="display:none">
@@ -72,10 +70,10 @@ button{background:#facc15;color:#000;font-weight:800;cursor:pointer}
 <button onclick="saveHuller()">SAVE HULLER + RECEIPT</button></div><div id="hullerList"></div></div>
 <div id="p-receipt" class="hide"><div class="card"><b>Receipt</b><select id="rMem"></select><input id="rAmt" type="number" placeholder="Amount"><input id="rFor" placeholder="For e.g Savings"><button onclick="makeReceipt()">PREVIEW RECEIPT</button><button onclick="window.print()">PRINT / PDF</button></div><div id="receiptBox" class="card" style="background:#fff;color:#000">Receipt preview will show here.</div></div>
 <div id="p-dev" class="hide"><div class="card" style="border:2px solid red"><b>🔧 DEVELOPER</b>
-<label>Main Logo - Big Circular</label><input type="file" accept="image/*" capture="environment" onchange="uploadLogo(event,'main')">
+<label>Main Logo</label><input type="file" accept="image/*" capture="environment" onchange="uploadLogo(event,'main')">
 <label>Change Password</label><input id="devPass" type="password" placeholder="Enter new password">
-<button onclick="saveDev()">SAVE DEVELOPER SETTINGS</button>
-<button onclick="doSync(true)" style="background:#22c55e;color:#fff">🔄 SYNC UP + DOWN</button>
+<button onclick="saveDev()">SAVE</button>
+<button onclick="doSync(true)" style="background:#22c55e;color:#fff">🔄 SYNC</button>
 <button onclick="if(confirm('Kill app?')){localStorage.setItem('kigambo_killed','1');location.reload()}" style="background:red;color:#fff">⛔ KILL SWITCH ON</button>
 <button onclick="localStorage.removeItem('kigambo_killed');location.reload()" style="background:#22c55e">✅ KILL SWITCH OFF</button>
 <button onclick="if(confirm('Delete all data?')){localStorage.clear();location.reload()}" style="background:#333;color:#fff">🗑️ CLEAR ALL DATA</button>
@@ -83,7 +81,8 @@ button{background:#facc15;color:#000;font-weight:800;cursor:pointer}
 <div id="p-settings" class="hide"><div class="card"><b>Settings</b>
 <label>Current Role</label><select id="setRole" onchange="changeRole()"><option value="master">Master Admin</option><option value="coop">Coop Admin</option><option value="member">Member</option></select>
 <label>Switch Coop View</label><select id="setCoop" onchange="changeCoop()"></select>
-<div class="card" style="margin:6px 0"><b>🔄 Sync - No URL Needed</b><br><span id="syncInfo">Just press SYNC, everything comes</span><br><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="autoSyncChk2" checked onchange="toggleAutoSync2()" style="width:20px"> Auto Sync</label><button onclick="doSync(true)" style="background:#22c55e;color:#fff">🔄 SYNC NOW</button><button onclick="exportData()">⬇️ BACKUP / EXPORT DATA</button></div>
+<button onclick="doSync(true)" style="background:#22c55e;color:#fff">🔄 SYNC</button>
+<button onclick="exportData()">⬇️ BACKUP / EXPORT DATA</button>
 <button onclick="logout()">LOGOUT</button><button onclick="location.reload()">REFRESH APP</button>
 </div></div>
 </div>
@@ -111,22 +110,16 @@ function save(){localStorage.setItem('kigambo_db',JSON.stringify(DB));localStora
 function keyForMember(m){return (m.coopId||'').toLowerCase()||((m.nin||'').toLowerCase()+'|'+(m.name||'').toLowerCase()+'|'+(m.coop||'').toLowerCase())}
 function mergeDB(cloudDB){if(!cloudDB)return 0;let added=0;let seen={};DB.members.forEach(m=>seen[keyForMember(m)]=1);(cloudDB.members||[]).forEach(m=>{let k=keyForMember(m);if(!seen[k]){DB.members.push(m);seen[k]=1;added++}});let cSeen={};DB.coops.forEach(c=>cSeen[(c.name||'').toLowerCase()]=1);(cloudDB.coops||[]).forEach(c=>{if(!cSeen[(c.name||'').toLowerCase()]){DB.coops.push(c);cSeen[(c.name||'').toLowerCase()]=1}});['cash','savings','loans','huller','receipts'].forEach(k=>{let s2=new Set((DB[k]||[]).map(x=>JSON.stringify(x)));(cloudDB[k]||[]).forEach(x=>{let s=JSON.stringify(x);if(!s2.has(s)){DB[k].push(x);s2.add(s)}})});return added}
 function doSync(manual){
-  // DOWN first - get cloud data, merge, never delete
   let added=0; try{let c=JSON.parse(localStorage.getItem('kigambo_cloud')||'null'); if(c&&c.db) added=mergeDB(c.db);}catch(e){}
-  // UP - save merged data back to cloud
   localStorage.setItem('kigambo_db',JSON.stringify(DB));
   localStorage.setItem('kigambo_cloud',JSON.stringify({db:DB,logo:mainLogo,ts:Date.now()}));
   let now=new Date().toLocaleString(); localStorage.setItem('kigambo_lastSync',now);
-  document.getElementById('syncTxt').textContent='● Synced '+new Date().toLocaleTimeString()+' (UP+DOWN)';
-  let lt=document.getElementById('lastSyncTxt'); if(lt) lt.textContent=now;
-  let si=document.getElementById('syncInfo'); if(si) si.textContent='Just press SYNC, everything comes - Added '+added+' - '+now;
+  document.getElementById('syncTxt').textContent='● Synced '+new Date().toLocaleTimeString();
   render();
-  if(manual) alert('Sync Done ✅\nUP + DOWN + MERGE\nPulled '+added+' new from cloud\nYour members are safe. Total members: '+DB.members.length);
+  if(manual) alert('Synced. Total members: '+DB.members.length);
 }
-function toggleAutoSync(){autoSyncOn=document.getElementById('autoSyncChk').checked;localStorage.setItem('kigambo_autoSync',autoSyncOn?'on':'off');startAutoSync();let c2=document.getElementById('autoSyncChk2');if(c2)c2.checked=autoSyncOn}
-function toggleAutoSync2(){autoSyncOn=document.getElementById('autoSyncChk2').checked;localStorage.setItem('kigambo_autoSync',autoSyncOn?'on':'off');startAutoSync();let c=document.getElementById('autoSyncChk');if(c)c.checked=autoSyncOn}
 function startAutoSync(){if(syncTimer)clearInterval(syncTimer);if(autoSyncOn){syncTimer=setInterval(()=>{if(document.hidden)return;doSync(false);},30000)}}
-function exportData(){let blob=new Blob([JSON.stringify({db:DB,logo:mainLogo,ts:Date.now()},null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='kigambo-backup.json';a.click();alert('Backup downloaded')}
+function exportData(){let blob=new Blob([JSON.stringify({db:DB,logo:mainLogo,ts:Date.now()},null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='kigambo-backup.json';a.click()}
 function showPage(p){['dash','coop','member','cash','sav','loan','huller','receipt','dev','settings'].forEach(x=>{document.getElementById('p-'+x).classList.toggle('hide',x!==p);});['dash','coop','member','cash','sav','loan','huller','receipt','settings'].forEach(x=>{let b=document.getElementById('b-'+x);if(b)b.className=x===p?'on':''});window.scrollTo(0,0)}
 function doLogin(){let pass=document.getElementById('loginPass').value;if(!pass)return alert('Enter your password');cur.role=document.getElementById('loginRole').value;cur.coop=document.getElementById('loginCoop').value||'All';cur.user='Master';document.getElementById('loginPage').classList.add('hide');document.getElementById('app').classList.remove('hide');document.getElementById('setRole').value=cur.role;doSync(false);updateTop();render();showPage('dash');startAutoSync()}
 function logout(){document.getElementById('loginPass').value='';document.getElementById('app').classList.add('hide');document.getElementById('loginPage').classList.remove('hide')}
@@ -144,7 +137,7 @@ function saveLoan(){let m=document.getElementById('lMem').value;if(!m)return ale
 function calcHuller(){let kg=+document.getElementById('hKg').value||0,pr=+document.getElementById('hPrice').value||0;document.getElementById('hTotal').textContent='UGX '+(kg*pr).toLocaleString();return kg*pr}
 function saveHuller(){let m=document.getElementById('hMem').value;if(!m)return alert('Add member first');let kg=+document.getElementById('hKg').value||0,pr=+document.getElementById('hPrice').value||0,total=kg*pr;if(!kg)return alert('Enter KGs');let crop=document.getElementById('hCrop').value;let typ=document.getElementById('hType').value;DB.huller.push({member:m,crop:crop,htype:typ,kg:kg,price:pr,total:total,date:new Date().toLocaleDateString()});DB.cash.push({desc:'Huller - '+crop+' '+typ+' - '+m,amt:total,type:'in',date:new Date().toLocaleDateString()});let no='RCPT-'+Math.floor(1000+Math.random()*9000);DB.receipts.push({no,member:m,amt:total,for:'Huller '+crop+' '+typ+' '+kg+'Kg'});document.getElementById('hKg').value='';save();alert('Huller saved - '+crop+' '+typ+' - Total UGX '+total.toLocaleString()+' - Receipt '+no)}
 function makeReceipt(){let m=document.getElementById('rMem').value,amt=document.getElementById('rAmt').value,fr=document.getElementById('rFor').value;let no='RCPT-'+Math.floor(1000+Math.random()*9000);document.getElementById('receiptBox').innerHTML='<center><h2>KIGAMBO COOP</h2><p>'+cur.coop+'</p><hr><p>Receipt: '+no+'</p><p>Member: '+m+'</p><p>For: '+fr+'</p><h3>Amount: UGX '+amt+'</h3><p>Date: '+new Date().toLocaleDateString()+'</p><p>Signature: ___________</p></center>';DB.receipts.push({no,member:m,amt,for:fr});save()}
-function saveDev(){alert('Developer settings saved')}
+function saveDev(){alert('Saved')}
 function render(){
 let q=(document.getElementById('search').value||'').toLowerCase();
 let coops=DB.coops.filter(c=>cur.coop==='All'||c.name===cur.coop);
@@ -161,6 +154,6 @@ document.getElementById('hullerList').innerHTML=DB.huller.slice().reverse().map(
 if(mainLogo){document.getElementById('mainLogoImg').src=mainLogo;document.getElementById('mainLogoImg').classList.remove('hide');document.getElementById('mainLogoTxt').classList.add('hide')}
 updateTop();
 }
-if(localStorage.getItem('kigambo_killed')==='1'){document.body.innerHTML='<h1 style="text-align:center;padding:40px">⛔ APP STOPPED BY KILL SWITCH<br><button onclick="localStorage.removeItem(\'kigambo_killed\');location.reload()" style="width:200px;margin:20px">TURN ON AGAIN</button></h1>'}
+if(localStorage.getItem('kigambo_killed')==='1'){document.body.innerHTML='<h1 style="text-align:center;padding:40px">⛔ APP STOPPED<br><button onclick="localStorage.removeItem(\'kigambo_killed\');location.reload()" style="width:200px;margin:20px">TURN ON AGAIN</button></h1>'}
 else {render();startAutoSync();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&autoSyncOn)doSync(false)});window.addEventListener('online',()=>doSync(false));}
 </script></body></html>
