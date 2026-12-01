@@ -81,8 +81,11 @@ button{background:#facc15;color:#000;font-weight:800;cursor:pointer}
 <div id="p-settings" class="hide"><div class="card"><b>Settings</b>
 <label>Current Role</label><select id="setRole" onchange="changeRole()"><option value="master">Master Admin</option><option value="coop">Coop Admin</option><option value="member">Member</option></select>
 <label>Switch Coop View</label><select id="setCoop" onchange="changeCoop()"></select>
+<label>Sync Code</label><input id="syncCodeInput" value="KIGAMBO-2026">
 <button onclick="doSync(true)" style="background:#22c55e;color:#fff">🔄 SYNC</button>
 <button onclick="exportData()">⬇️ BACKUP / EXPORT DATA</button>
+<button onclick="document.getElementById('importFile').click()" style="background:#fff">⬆️ IMPORT BACKUP</button>
+<input id="importFile" type="file" accept=".json" onchange="importData(event)" style="display:none">
 <button onclick="logout()">LOGOUT</button><button onclick="location.reload()">REFRESH APP</button>
 </div></div>
 </div>
@@ -98,39 +101,89 @@ button{background:#facc15;color:#000;font-weight:800;cursor:pointer}
 <button onclick="showPage('settings')" id="b-settings">⚙️ Settings</button>
 </div>
 </div>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getDatabase,ref,set,get} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+const c={apiKey:"AIzaSyDQqWO5diFL03O1GdBa1L_LXI8gK-eSgaQ",authDomain:"kigambo-coopos.firebaseapp.com",databaseURL:"https://kigambo-coopos-default-rtdb.firebaseio.com",projectId:"kigambo-coopos",storageBucket:"kigambo-coopos.firebasestorage.app",messagingSenderId:"711731991766",appId:"1:711731991766:web:2bafe8d4fe922cadc3e577"};
+try{const a=initializeApp(c);const d=getDatabase(a);window._fb={db:d,ref,set,get}}catch(e){}
+</script>
 <script>
 let DB=JSON.parse(localStorage.getItem('kigambo_db')||'{"coops":[],"members":[],"cash":[],"savings":[],"loans":[],"huller":[],"receipts":[]}');
 if(!DB.huller)DB.huller=[];
+if(!DB.coops.length){DB.coops=[{name:"KIGAMBO 1",code:"K1",leader:"",phone:"",logo:""},{name:"KIGAMBO 2",code:"K2",leader:"",phone:"",logo:""}]}
+function loadRealMembers(){
+  try{
+    let real=JSON.parse(localStorage.getItem('kigambo_members')||'[]');
+    if(!real.length) return;
+    let seen={}; DB.members.forEach(m=>seen[(m.coopId||m.nin||m.phone||m.name)]=1);
+    real.forEach(r=>{
+      let coopId=r.memberId||r.id||r.coopId||'';
+      let coop=r.coop||'KIGAMBO 1';
+      let key=coopId||r.phone||r.name;
+      if(!seen[key]){
+        DB.members.push({name:r.name||'',phone:r.phone||'',nin:r.nin||'',coop:coop,coopId:coopId,role:'Member',idPhoto:r.idPhoto||r.photo||'',savings:r.savings||0,shares:r.shares||0,coffee:r.coffee||0,cleanCoffee:r.cleanCoffee||0,loanTotal:r.loanTotal||0,loanPaid:r.loanPaid||0});
+        seen[key]=1;
+      }
+    });
+    // keep savings totals from real members
+    DB.savings = DB.savings || [];
+  }catch(e){}
+}
+loadRealMembers();
 let cur={role:'master',coop:'All',user:'Master'};
-let mainLogo=localStorage.getItem('kigambo_mainLogo')||'';
+let mainLogo=localStorage.getItem('kigambo_mainLogo')||localStorage.getItem('kigambo_logo')||'';
 let _tmpIdPhoto='';
 let autoSyncOn = localStorage.getItem('kigambo_autoSync')!=='off';
 let syncTimer=null;
-function save(){localStorage.setItem('kigambo_db',JSON.stringify(DB));localStorage.setItem('kigambo_lastUp',Date.now().toString());render()}
+let isSyncing=false;
+function save(){localStorage.setItem('kigambo_db',JSON.stringify(DB)); try{let real=DB.members.map(m=>({name:m.name,phone:m.phone,nin:m.nin,coop:m.coop,memberId:m.coopId,id:m.coopId,coopId:(m.coop==='KIGAMBO 2'?'K2':'K1'),savings:m.savings||0,shares:m.shares||0,coffee:m.coffee||0,cleanCoffee:m.cleanCoffee||0,loanTotal:m.loanTotal||0,loanPaid:m.loanPaid||0,idPhoto:m.idPhoto||'',photo:m.idPhoto||'',password:'',updatedAt:Date.now()})); localStorage.setItem('kigambo_members',JSON.stringify(real));}catch(e){} render()}
 function keyForMember(m){return (m.coopId||'').toLowerCase()||((m.nin||'').toLowerCase()+'|'+(m.name||'').toLowerCase()+'|'+(m.coop||'').toLowerCase())}
 function mergeDB(cloudDB){if(!cloudDB)return 0;let added=0;let seen={};DB.members.forEach(m=>seen[keyForMember(m)]=1);(cloudDB.members||[]).forEach(m=>{let k=keyForMember(m);if(!seen[k]){DB.members.push(m);seen[k]=1;added++}});let cSeen={};DB.coops.forEach(c=>cSeen[(c.name||'').toLowerCase()]=1);(cloudDB.coops||[]).forEach(c=>{if(!cSeen[(c.name||'').toLowerCase()]){DB.coops.push(c);cSeen[(c.name||'').toLowerCase()]=1}});['cash','savings','loans','huller','receipts'].forEach(k=>{let s2=new Set((DB[k]||[]).map(x=>JSON.stringify(x)));(cloudDB[k]||[]).forEach(x=>{let s=JSON.stringify(x);if(!s2.has(s)){DB[k].push(x);s2.add(s)}})});return added}
-function doSync(manual){
-  let added=0; try{let c=JSON.parse(localStorage.getItem('kigambo_cloud')||'null'); if(c&&c.db) added=mergeDB(c.db);}catch(e){}
+async function doSync(manual){
+  if(isSyncing) return; isSyncing=true;
+  document.getElementById('syncTxt').textContent='● Syncing...';
+  let added=0;
+  try{
+    let code=(document.getElementById('syncCodeInput')?.value||'KIGAMBO-2026').trim()||'KIGAMBO-2026';
+    if(window._fb){
+      let snap=await window._fb.get(window._fb.ref(window._fb.db,'kigambo/'+code));
+      if(snap.exists()){
+        let remote=snap.val();
+        let fbMembers=(remote.members||[]).map(r=>({name:r.name||'',phone:r.phone||'',nin:r.nin||'',coop:r.coop||'KIGAMBO 1',coopId:r.memberId||r.id||r.coopId||'',role:'Member',idPhoto:r.idPhoto||r.photo||'',savings:r.savings||0,shares:r.shares||0,coffee:r.coffee||0,cleanCoffee:r.cleanCoffee||0,loanTotal:r.loanTotal||r.loan||0,loanPaid:r.loanPaid||0}));
+        let seen={}; DB.members.forEach(m=>seen[keyForMember(m)]=1);
+        fbMembers.forEach(m=>{if(!seen[keyForMember(m)]){DB.members.push(m);seen[keyForMember(m)]=1;added++}});
+        if(remote.admins) localStorage.setItem('kigambo_admins',JSON.stringify(remote.admins));
+        if(remote.activity) localStorage.setItem('kigambo_activity',JSON.stringify(remote.activity));
+        if(remote.prices) localStorage.setItem('kigambo_prices',JSON.stringify(remote.prices));
+      }
+      let realMembers=DB.members.map(m=>({name:m.name,phone:m.phone,nin:m.nin,coop:m.coop,memberId:m.coopId,id:m.coopId,coopId:(m.coop==='KIGAMBO 2'?'K2':'K1'),savings:m.savings||0,shares:m.shares||0,coffee:m.coffee||0,cleanCoffee:m.cleanCoffee||0,loanTotal:m.loanTotal||0,loanPaid:m.loanPaid||0,idPhoto:m.idPhoto||'',photo:m.idPhoto||'',updatedAt:Date.now()}));
+      let admins=[]; try{admins=JSON.parse(localStorage.getItem('kigambo_admins')||'[]')}catch(e){}
+      let activity=[]; try{activity=JSON.parse(localStorage.getItem('kigambo_activity')||'[]')}catch(e){}
+      await window._fb.set(window._fb.ref(window._fb.db,'kigambo/'+code),{members:realMembers,admins:admins,activity:activity,prices:JSON.parse(localStorage.getItem('kigambo_prices')||'{"share":20000,"huller":500}'),updatedAt:new Date().toISOString(),updatedBy:'Master'});
+      localStorage.setItem('kigambo_members',JSON.stringify(realMembers));
+    }
+  }catch(e){}
+  try{let c=JSON.parse(localStorage.getItem('kigambo_cloud')||'null'); if(c&&c.db) added+=mergeDB(c.db);}catch(e){}
   localStorage.setItem('kigambo_db',JSON.stringify(DB));
   localStorage.setItem('kigambo_cloud',JSON.stringify({db:DB,logo:mainLogo,ts:Date.now()}));
-  let now=new Date().toLocaleString(); localStorage.setItem('kigambo_lastSync',now);
   document.getElementById('syncTxt').textContent='● Synced '+new Date().toLocaleTimeString();
-  render();
-  if(manual) alert('Synced. Total members: '+DB.members.length);
+  isSyncing=false; render();
+  if(manual) alert('Synced. KIGAMBO 1 members: '+DB.members.filter(m=>m.coop==='KIGAMBO 1').length+' | Total: '+DB.members.length);
 }
 function startAutoSync(){if(syncTimer)clearInterval(syncTimer);if(autoSyncOn){syncTimer=setInterval(()=>{if(document.hidden)return;doSync(false);},30000)}}
-function exportData(){let blob=new Blob([JSON.stringify({db:DB,logo:mainLogo,ts:Date.now()},null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='kigambo-backup.json';a.click()}
+function exportData(){let blob=new Blob([JSON.stringify({db:DB,logo:mainLogo,members:JSON.parse(localStorage.getItem('kigambo_members')||'[]'),ts:Date.now()},null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='kigambo-backup.json';a.click()}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let j=JSON.parse(r.result);let imp=j.db||j;let added=mergeDB(imp);if(j.members){j.members.forEach(m=>{let mm={name:m.name,phone:m.phone,nin:m.nin,coop:m.coop||'KIGAMBO 1',coopId:m.memberId||m.id||m.coopId,role:'Member',idPhoto:m.idPhoto||m.photo||''}; if(!DB.members.find(x=>keyForMember(x)===keyForMember(mm))) DB.members.push(mm);});} if(j.logo){mainLogo=j.logo;localStorage.setItem('kigambo_mainLogo',mainLogo)} save(); doSync(false); alert('Imported. Total members: '+DB.members.length);}catch(err){alert('Invalid file')}};r.readAsText(f)}
 function showPage(p){['dash','coop','member','cash','sav','loan','huller','receipt','dev','settings'].forEach(x=>{document.getElementById('p-'+x).classList.toggle('hide',x!==p);});['dash','coop','member','cash','sav','loan','huller','receipt','settings'].forEach(x=>{let b=document.getElementById('b-'+x);if(b)b.className=x===p?'on':''});window.scrollTo(0,0)}
-function doLogin(){let pass=document.getElementById('loginPass').value;if(!pass)return alert('Enter your password');cur.role=document.getElementById('loginRole').value;cur.coop=document.getElementById('loginCoop').value||'All';cur.user='Master';document.getElementById('loginPage').classList.add('hide');document.getElementById('app').classList.remove('hide');document.getElementById('setRole').value=cur.role;doSync(false);updateTop();render();showPage('dash');startAutoSync()}
+async function doLogin(){let pass=document.getElementById('loginPass').value;if(!pass)return alert('Enter your password');cur.role=document.getElementById('loginRole').value;cur.coop=document.getElementById('loginCoop').value||'All';cur.user='Master';document.getElementById('loginPage').classList.add('hide');document.getElementById('app').classList.remove('hide');document.getElementById('setRole').value=cur.role;await doSync(false);updateTop();render();showPage('dash');startAutoSync()}
 function logout(){document.getElementById('loginPass').value='';document.getElementById('app').classList.add('hide');document.getElementById('loginPage').classList.remove('hide')}
 function changeRole(){cur.role=document.getElementById('setRole').value;updateTop();render()}
 function changeCoop(){cur.coop=document.getElementById('setCoop').value;updateTop();render()}
 function updateTop(){document.getElementById('topTitle').textContent=cur.coop==='All'?'KIGAMBO COOP':cur.coop;document.getElementById('topSub').textContent=cur.role==='master'?'Master Admin':cur.role==='coop'?'Coop Admin':'Member';document.getElementById('dashName').textContent='Master';document.getElementById('dashCoop').textContent=cur.coop;let c=DB.coops.find(x=>x.name===cur.coop);let lt=document.getElementById('topLogoTxt'),li=document.getElementById('topLogoImg');if(c&&c.logo){li.src=c.logo;li.classList.remove('hide');lt.classList.add('hide')}else if(mainLogo){li.src=mainLogo;li.classList.remove('hide');lt.classList.add('hide')}else{li.classList.add('hide');lt.classList.remove('hide')}}
-function uploadLogo(e,type){let r=new FileReader();r.onload=()=>{if(type==='main'){mainLogo=r.result;localStorage.setItem('kigambo_mainLogo',mainLogo);document.getElementById('mainLogoImg').src=mainLogo;document.getElementById('mainLogoImg').classList.remove('hide');document.getElementById('mainLogoTxt').classList.add('hide')}else{window._tmpLogo=r.result;alert('Logo selected, now press SAVE COOP')}};r.readAsDataURL(e.target.files[0])}
+function uploadLogo(e,type){let r=new FileReader();r.onload=()=>{if(type==='main'){mainLogo=r.result;localStorage.setItem('kigambo_mainLogo',mainLogo);localStorage.setItem('kigambo_logo',mainLogo);document.getElementById('mainLogoImg').src=mainLogo;document.getElementById('mainLogoImg').classList.remove('hide');document.getElementById('mainLogoTxt').classList.add('hide')}else{window._tmpLogo=r.result;alert('Logo selected, now press SAVE COOP')}};r.readAsDataURL(e.target.files[0])}
 function uploadIdPhoto(e){if(!e.target.files[0])return;let r=new FileReader();r.onload=()=>{_tmpIdPhoto=r.result;document.getElementById('idPreview').innerHTML='<img src="'+r.result+'" style="width:80px;height:80px;object-fit:cover;border-radius:50%;border:3px solid #facc15"> ID photo taken'};r.readAsDataURL(e.target.files[0])}
 function saveCoop(){let n=document.getElementById('cName').value.trim();if(!n)return alert('Enter coop name');let obj={name:n,code:document.getElementById('cCode').value,leader:document.getElementById('cLeader').value,phone:document.getElementById('cPhone').value,logo:window._tmpLogo||''};let i=DB.coops.findIndex(x=>x.name===n);if(i>=0){if(!obj.logo)obj.logo=DB.coops[i].logo;DB.coops[i]=obj}else DB.coops.push(obj);['cName','cCode','cLeader','cPhone'].forEach(id=>document.getElementById(id).value='');window._tmpLogo='';save();alert('Coop saved')}
-function makeCoopId(coopName){let coop=DB.coops.find(c=>c.name===coopName);let prefix=(coop&&coop.code?coop.code:'KGC');let count=DB.members.filter(m=>m.coop===coopName).length+1;return prefix+'-M'+String(count).padStart(3,'0')}
-function saveMember(){let n=document.getElementById('mName').value.trim();if(!n)return alert('Enter name');let coop=document.getElementById('mCoop').value;let coopId=makeCoopId(coop);DB.members.push({name:n,phone:document.getElementById('mPhone').value,nin:document.getElementById('mNin').value,coop:coop,coopId:coopId,role:document.getElementById('mRole').value,idPhoto:_tmpIdPhoto||''});document.getElementById('mName').value='';document.getElementById('mNin').value='';_tmpIdPhoto='';document.getElementById('idPreview').textContent='No ID photo selected';save();alert('Member saved - Coop ID: '+coopId)}
+function makeCoopId(coopName){let coop=DB.coops.find(c=>c.name===coopName);let prefix=(coop&&coop.code?coop.code:'KGC');if(coopName==='KIGAMBO 1') prefix='K1'; if(coopName==='KIGAMBO 2') prefix='K2';let count=DB.members.filter(m=>m.coop===coopName).length+1;return prefix+'-'+String(count).padStart(3,'0')}
+function saveMember(){let n=document.getElementById('mName').value.trim();if(!n)return alert('Enter name');let coop=document.getElementById('mCoop').value;if(coop==='All') coop='KIGAMBO 1';let coopId=makeCoopId(coop);DB.members.push({name:n,phone:document.getElementById('mPhone').value,nin:document.getElementById('mNin').value,coop:coop,coopId:coopId,role:document.getElementById('mRole').value,idPhoto:_tmpIdPhoto||''});document.getElementById('mName').value='';document.getElementById('mNin').value='';_tmpIdPhoto='';document.getElementById('idPreview').textContent='No ID photo selected';save();doSync(false);alert('Member saved - Coop ID: '+coopId)}
 function saveCash(){DB.cash.push({desc:document.getElementById('cashDesc').value,amt:+document.getElementById('cashAmt').value||0,type:document.getElementById('cashType').value,date:new Date().toLocaleDateString()});save()}
 function saveSaving(){let m=document.getElementById('sMem').value;if(!m)return alert('Add member first');DB.savings.push({member:m,amt:+document.getElementById('sAmt').value||0,date:new Date().toLocaleDateString()});save()}
 function saveLoan(){let m=document.getElementById('lMem').value;if(!m)return alert('Add member first');DB.loans.push({member:m,amt:+document.getElementById('lAmt').value||0,note:document.getElementById('lNote').value,status:'Active'});save()}
@@ -146,7 +199,7 @@ document.getElementById('dCoop').textContent=DB.coops.length;document.getElement
 let cl=document.getElementById('loginCoop'),mc=document.getElementById('mCoop'),sc=document.getElementById('setCoop');[cl,mc,sc].forEach(s=>{let curV=s.value;s.innerHTML='<option value="All">All Cooperatives</option>'+DB.coops.map(c=>'<option>'+c.name+'</option>').join('');s.value=curV||'All'});
 let sm=document.getElementById('sMem'),lm=document.getElementById('lMem'),rm=document.getElementById('rMem'),hm=document.getElementById('hMem');[sm,lm,rm,hm].forEach(s=>s.innerHTML=DB.members.map(m=>'<option>'+m.name+' ('+(m.coopId||m.coop)+')</option>').join(''));
 document.getElementById('coopList').innerHTML=coops.map(c=>'<div class="card"><div class="row"><div class="logoBox" style="width:70px;height:70px">'+(c.logo?'<img src="'+c.logo+'">':c.name[0])+'</div><div><b>'+c.name+'</b><br>'+(c.code||'')+' • '+ (c.leader||'')+'<br>'+(c.phone||'')+'</div></div><button onclick="document.getElementById(\'cName\').value=\''+c.name+'\';showPage(\'coop\')">EDIT</button></div>').join('')||'<div class="card">No coops yet. Add one above.</div>';
-document.getElementById('memList').innerHTML=mems.map(m=>'<div class="card"><div class="row"><div>'+(m.idPhoto?'<img class="idPic" src="'+m.idPhoto+'">':'<div class="idPic" style="display:flex;align-items:center;justify-content:center;color:#14532d;font-weight:900">'+m.name[0]+'</div>')+'</div><div><b>'+m.name+'</b> • '+m.role+'<br>ID: <b>'+(m.coopId||'')+'</b><br>'+m.coop+' • '+m.phone+'<br>NIN: '+(m.nin||'-')+'</div></div></div>').join('')||'<div class="card">No members yet.</div>';
+document.getElementById('memList').innerHTML=mems.map(m=>'<div class="card"><div class="row"><div>'+(m.idPhoto?'<img class="idPic" src="'+m.idPhoto+'">':'<div class="idPic" style="display:flex;align-items:center;justify-content:center;color:#14532d;font-weight:900">'+(m.name||'?')[0]+'</div>')+'</div><div><b>'+m.name+'</b> • '+m.role+'<br>ID: <b>'+(m.coopId||'')+'</b><br>'+m.coop+' • '+m.phone+'<br>NIN: '+(m.nin||'-')+'</div></div></div>').join('')||'<div class="card">No members yet.</div>';
 document.getElementById('cashList').innerHTML=DB.cash.slice().reverse().map(c=>'<div class="card">'+c.date+' — '+c.desc+' — <b>'+(c.type==='in'?'+':'-')+c.amt+'</b></div>').join('');
 document.getElementById('savList').innerHTML=DB.savings.slice().reverse().map(s=>'<div class="card">'+s.member+' — <b>'+s.amt+'</b> — '+s.date+'</div>').join('');
 document.getElementById('loanList').innerHTML=DB.loans.map(l=>'<div class="card">'+l.member+' — <b>'+l.amt+'</b> — '+l.note+' — '+l.status+'</div>').join('');
