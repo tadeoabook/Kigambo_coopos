@@ -3,230 +3,70 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KIGAMBO COOPOS</title>
+<title>KIGAMBO COOP - FINAL</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
-body{background:#f0f4f0;padding-bottom:80px}
-header{background:#0a7a2e;color:white;padding:14px;text-align:center;position:sticky;top:0;z-index:10}
-header h1{font-size:22px;letter-spacing:1px}
-header p{font-size:12px;opacity:.9}
-.topbar{display:flex;gap:8px;padding:10px;background:white;position:sticky;top:62px;z-index:9;box-shadow:0 2px 5px rgba(0,0,0,.1)}
-.topbar button{flex:1;padding:10px;border:none;border-radius:8px;font-weight:bold;cursor:pointer}
-#syncBtn{background:#0a7a2e;color:white}
-#addBtn{background:#ff9800;color:white}
-#exportBtn{background:#2196f3;color:white}
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px}
-.card{background:white;padding:14px;border-radius:10px;box-shadow:0 2px 5px rgba(0,0,0,.08)}
-.card small{color:#666}
-.card b{font-size:20px;display:block;margin-top:4px;color:#0a7a2e}
-.tabs{display:flex;background:white;margin:10px;border-radius:10px;overflow:hidden}
-.tabs button{flex:1;padding:12px;border:none;background:white;font-weight:bold;cursor:pointer}
-.tabs button.active{background:#0a7a2e;color:white}
-.section{background:white;margin:10px;padding:14px;border-radius:10px;display:none}
-.section.active{display:block}
-input,select{width:100%;padding:10px;margin:6px 0;border:1px solid #ccc;border-radius:8px}
-.btn{width:100%;padding:12px;border:none;border-radius:8px;background:#0a7a2e;color:white;font-weight:bold;margin-top:8px;cursor:pointer}
-table{width:100%;border-collapse:collapse;margin-top:10px;font-size:13px}
-th,td{border-bottom:1px solid #eee;padding:8px;text-align:left}
-.sync-status{font-size:12px;text-align:center;padding:6px;color:#0a7a2e;font-weight:bold}
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#0f3d2e;color:#fff;padding-bottom:80px}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:#0a2e22;position:sticky;top:0;z-index:10}
+.logo{font-weight:900;font-size:18px}.logo span{color:#facc15}
+.topbtns{display:flex;gap:8px}.topbtns button{border:none;padding:9px 13px;border-radius:20px;font-weight:800;cursor:pointer}
+.sync-top{background:#facc15;color:#000}.admin-btn{background:#fff;color:#000}
+.center{text-align:center;padding:10px 16px 0}
+.big-logo{width:90px;height:90px;background:#facc15;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:42px;margin:0 auto}
+h1{margin:8px 0 2px;font-size:28px}.sub{color:#a7f3d0;font-size:13px}
+.sync-main{background:#facc15;color:#000;border:none;width:100%;padding:14px;border-radius:10px;font-weight:900;font-size:16px;margin:14px 0;cursor:pointer}
+.card,.box{background:#fff;color:#000;border-radius:14px;padding:16px;margin:12px 14px}
+label{font-size:13px;font-weight:700;color:#374151}
+input,select{width:100%;padding:11px;border:1px solid #d1d5db;border-radius:8px;margin:6px 0 10px;font-size:15px}
+.btn{background:#facc15;border:none;padding:12px 14px;border-radius:10px;font-weight:800;cursor:pointer;width:100%;margin:4px 0}
+.btn-green{background:#0f3d2e;color:#fff}.btn-outline{background:#fff;border:1px solid #0f3d2e;color:#0f3d2e}
+.welcome{color:#0f3d2e;font-weight:700;text-align:center;margin-top:10px}
+.members-info{font-size:12px;color:#4b5563;text-align:center;margin-top:8px}
+.page{display:none}.page.active{display:block}
+.stats{display:flex;gap:10px;flex-wrap:wrap}.stat{flex:1;min-width:100px;background:#fef3c7;border-radius:10px;padding:10px;text-align:center}.stat b{font-size:20px;display:block}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px solid #eee;padding:6px;text-align:left}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#0a2e22;display:flex;justify-content:space-around;padding:10px 0 14px;font-size:12px;z-index:10}
+.nav div{text-align:center;cursor:pointer;opacity:.7}.nav div.active{opacity:1;color:#facc15;font-weight:700}
 </style>
 </head>
 <body>
-<header>
-<h1>KIGAMBO COOPOS</h1>
-<p>Mbarara | Members Savings & Loans</p>
-</header>
-<div class="topbar">
-<button id="syncBtn" onclick="topSyncClick()">↻ SYNC</button>
-<button id="addBtn" onclick="showSection('members')">+ ADD MEMBER</button>
-<button id="exportBtn" onclick="exportData()">EXPORT</button>
-</div>
-<div class="sync-status" id="syncStatus">Ready • Last Sync: Never</div>
-<div class="cards">
-<div class="card"><small>Total Members</small><b id="totalMembers">0</b></div>
-<div class="card"><small>Total Savings</small><b id="totalSavings">0</b></div>
-<div class="card"><small>Total Loans</small><b id="totalLoans">0</b></div>
-<div class="card"><small>Cash Balance</small><b id="cashBalance">0</b></div>
-</div>
-<div class="tabs">
-<button class="active" onclick="showSection('members',this)">Members</button>
-<button onclick="showSection('savings',this)">Savings</button>
-<button onclick="showSection('loans',this)">Loans</button>
-<button onclick="showSection('reports',this)">Reports</button>
+<div class="topbar"><div class="logo">🌿 KIGAMBO <span>COOP</span></div><div class="topbtns"><button class="sync-top" onclick="doSync()">↻ SYNC</button><button class="admin-btn" onclick="showPage('dashboard')">Admin</button></div></div>
+
+<div id="page-login" class="page active">
+<div class="center"><div class="big-logo">🌿</div><h1>KIGAMBO COOP</h1><div class="sub">Members • Savings • Loans • Cherry</div><button class="sync-main" onclick="doSync()">↻ SYNCHRONIZE</button></div>
+<div class="card"><label>Email OR Phone</label><input id="loginId" placeholder="Email OR Phone"><label>Your Password</label><input id="loginPass" type="password" placeholder="Your Password"><button class="btn" onclick="doLogin()">LOGIN</button><div class="members-info">Members: Use Phone / Email / Member ID (K1-001) + Member Password</div><div class="welcome">Welcome to Kigambo Coop - Together We Grow, Save &amp; Succeed!</div><div id="loginMsg" style="text-align:center;color:red;font-size:13px"></div></div>
 </div>
 
-<div id="members" class="section active">
-<h3>Register Member</h3>
-<input id="mName" placeholder="Full Name">
-<input id="mPhone" placeholder="Phone e.g. 0770...">
-<select id="mVillage"><option value="">Select Village</option><option>Kigambo</option><option>Mbarara</option><option>Kashari</option><option>Other</option></select>
-<input id="mIdNo" placeholder="National ID / Member No">
-<button class="btn" onclick="addMember()">Save Member</button>
-<h3 style="margin-top:16px">Member List</h3>
-<input id="searchMember" placeholder="Search name or phone..." oninput="renderMembers()">
-<table><thead><tr><th>Name</th><th>Phone</th><th>Village</th></tr></thead><tbody id="memberList"></tbody></table>
-</div>
+<div id="page-dashboard" class="page"><div class="box"><h3>📊 Dashboard</h3><p id="syncStatus">Last Sync: Not yet</p><div class="stats"><div class="stat"><b id="totalMembers">0</b>Members</div><div class="stat"><b id="totalSavings">0</b>Savings</div><div class="stat"><b id="totalLoans">0</b>Loans</div><div class="stat"><b id="totalCherry">0 kg</b>Cherry</div></div><button class="btn btn-green" onclick="doSync()">↻ SYNC NOW</button><button class="btn" onclick="showPage('members')">+ Add Member</button><button class="btn btn-outline" onclick="showPage('huller')">+ Add Cherry</button></div><div class="box"><h3>Recent Members</h3><div id="dashMembers">No members yet.</div></div></div>
 
-<div id="savings" class="section">
-<h3>Record Savings</h3>
-<select id="sMember"></select>
-<input id="sAmount" type="number" placeholder="Amount UGX">
-<select id="sType"><option>Savings</option><option>Share</option><option>Registration</option></select>
-<button class="btn" onclick="addSavings()">Save Savings</button>
-<h3 style="margin-top:16px">Savings Records</h3>
-<table><thead><tr><th>Member</th><th>Amount</th><th>Type</th><th>Date</th></tr></thead><tbody id="savingsList"></tbody></table>
-</div>
+<div id="page-members" class="page"><div class="box"><h3>👥 Members</h3><input id="mName" placeholder="Full Name"><input id="mPhone" placeholder="Phone"><input id="mId" placeholder="Member ID e.g. K1-001"><input id="mPass" placeholder="Member Password"><button class="btn btn-green" onclick="addMember()">+ SAVE MEMBER</button><input id="searchMember" placeholder="Search member..." oninput="renderMembers()"><div id="memberList"></div></div><div class="box"><h3>💰 Savings / Loans</h3><input id="sMember" placeholder="Member ID"><input id="sAmount" type="number" placeholder="Amount"><button class="btn" onclick="addSaving()">+ ADD SAVING</button><button class="btn btn-outline" onclick="addLoan()">+ ADD LOAN</button></div></div>
 
-<div id="loans" class="section">
-<h3>Give Loan</h3>
-<select id="lMember"></select>
-<input id="lAmount" type="number" placeholder="Loan Amount UGX">
-<input id="lInterest" type="number" placeholder="Interest % e.g. 10" value="10">
-<button class="btn" style="background:#ff9800" onclick="addLoan()">Give Loan</button>
-<h3 style="margin-top:16px">Loan List</h3>
-<table><thead><tr><th>Member</th><th>Amount</th><th>To Pay</th><th>Status</th></tr></thead><tbody id="loanList"></tbody></table>
-</div>
+<div id="page-huller" class="page"><div class="box"><h3>🌿 Huller - Cherry</h3><input id="cMember" placeholder="Member ID"><input id="cKg" type="number" placeholder="Kg of Cherry"><button class="btn btn-green" onclick="addCherry()">+ SAVE CHERRY</button><div id="cherryList"></div></div></div>
 
-<div id="reports" class="section">
-<h3>Reports</h3>
-<p style="font-size:13px;color:#555;margin:8px 0">Summary of all activity. Use EXPORT to backup.</p>
-<div id="reportBox" style="font-size:14px;line-height:1.8"></div>
-<button class="btn" style="background:#2196f3" onclick="renderReports()">Refresh Report</button>
-<button class="btn" style="background:#c62828" onclick="clearAll()">Clear All Data (Careful)</button>
-</div>
+<div id="page-reports" class="page"><div class="box"><h3>📄 Reports</h3><p>Total Members: <b id="rMembers">0</b></p><p>Total Savings: <b id="rSavings">0</b></p><p>Total Loans: <b id="rLoans">0</b></p><p>Total Cherry: <b id="rCherry">0 kg</b></p><button class="btn" onclick="renderAll()">REFRESH REPORTS</button></div></div>
+
+<div id="page-settings" class="page"><div class="box"><h3>⚙️ Settings</h3><button class="btn btn-green" onclick="doSync()">↻ SYNC NOW</button><button class="btn" onclick="exportData()">⬇ EXPORT / BACKUP</button><button class="btn btn-outline" onclick="if(confirm('Clear all data?')){localStorage.clear();location.reload()}">🗑 CLEAR DATA</button></div></div>
+
+<div class="nav"><div onclick="showPage('dashboard')">📊<br>Dashboard</div><div onclick="showPage('members')">👥<br>Members</div><div onclick="showPage('huller')">🌿<br>Huller</div><div onclick="showPage('reports')">📄<br>Reports</div><div onclick="showPage('settings')">⚙️<br>Settings</div></div>
+
 <script>
-let members = JSON.parse(localStorage.getItem('kigambo_members')||'[]');
-let savings = JSON.parse(localStorage.getItem('kigambo_savings')||'[]');
-let loans = JSON.parse(localStorage.getItem('kigambo_loans')||'[]');
-
-function saveAll(){
-localStorage.setItem('kigambo_members',JSON.stringify(members));
-localStorage.setItem('kigambo_savings',JSON.stringify(savings));
-localStorage.setItem('kigambo_loans',JSON.stringify(loans));
-updateStats();
-}
-
-function showSection(id,btn){
-document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
-document.getElementById(id).classList.add('active');
-if(btn){document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}
-}
-
-function fmt(n){return Number(n||0).toLocaleString('en-UG');}
-
-function updateStats(){
-document.getElementById('totalMembers').textContent=members.length;
-let sTotal=savings.reduce((a,b)=>a+Number(b.amount||0),0);
-let lTotal=loans.reduce((a,b)=>a+Number(b.amount||0),0);
-document.getElementById('totalSavings').textContent=fmt(sTotal)+' UGX';
-document.getElementById('totalLoans').textContent=fmt(lTotal)+' UGX';
-document.getElementById('cashBalance').textContent=fmt(sTotal-lTotal)+' UGX';
-let rep=document.getElementById('reportBox');
-if(rep){rep.innerHTML='Members: <b>'+members.length+'</b><br>Total Savings: <b>'+fmt(sTotal)+' UGX</b><br>Total Loans: <b>'+fmt(lTotal)+' UGX</b><br>Balance: <b>'+fmt(sTotal-lTotal)+' UGX</b>';}
-}
-
-function addMember(){
-let name=document.getElementById('mName').value.trim();
-let phone=document.getElementById('mPhone').value.trim();
-let village=document.getElementById('mVillage').value;
-let idno=document.getElementById('mIdNo').value.trim();
-if(!name||!phone){alert('Please enter Name and Phone');return;}
-members.push({name:name,phone:phone,village:village,idno:idno,date:new Date().toLocaleDateString()});
-document.getElementById('mName').value='';document.getElementById('mPhone').value='';document.getElementById('mIdNo').value='';
-saveAll();renderMembers();renderDropdowns();alert('Member saved!');
-}
-
-function renderMembers(){
-let q=(document.getElementById('searchMember').value||'').toLowerCase();
-let tb=document.getElementById('memberList');tb.innerHTML='';
-members.filter(m=>(m.name+' '+m.phone).toLowerCase().includes(q)).forEach(m=>{
-tb.innerHTML+='<tr><td>'+m.name+'</td><td>'+m.phone+'</td><td>'+(m.village||'')+'</td></tr>';
-});
-}
-
-function renderDropdowns(){
-let s=document.getElementById('sMember');let l=document.getElementById('lMember');
-s.innerHTML='';l.innerHTML='';
-members.forEach((m,i)=>{
-s.innerHTML+='<option value="'+i+'">'+m.name+' - '+m.phone+'</option>';
-l.innerHTML+='<option value="'+i+'">'+m.name+' - '+m.phone+'</option>';
-});
-}
-  function addSavings(){
-if(members.length==0){alert('Add a member first');return;}
-let idx=document.getElementById('sMember').value;
-let amt=Number(document.getElementById('sAmount').value);
-let type=document.getElementById('sType').value;
-if(!amt||amt<=0){alert('Enter valid amount');return;}
-savings.push({member:members[idx].name,amount:amt,type:type,date:new Date().toLocaleDateString()});
-document.getElementById('sAmount').value='';
-saveAll();renderSavings();alert('Savings saved!');
-}
-
-function renderSavings(){
-let tb=document.getElementById('savingsList');tb.innerHTML='';
-savings.slice().reverse().forEach(s=>{
-tb.innerHTML+='<tr><td>'+s.member+'</td><td>'+fmt(s.amount)+'</td><td>'+s.type+'</td><td>'+s.date+'</td></tr>';
-});
-}
-
-function addLoan(){
-if(members.length==0){alert('Add a member first');return;}
-let idx=document.getElementById('lMember').value;
-let amt=Number(document.getElementById('lAmount').value);
-let intr=Number(document.getElementById('lInterest').value||10);
-if(!amt||amt<=0){alert('Enter valid amount');return;}
-let toPay=Math.round(amt+(amt*intr/100));
-loans.push({member:members[idx].name,amount:amt,interest:intr,toPay:toPay,status:'Active',date:new Date().toLocaleDateString()});
-document.getElementById('lAmount').value='';
-saveAll();renderLoans();alert('Loan given! To pay: '+fmt(toPay)+' UGX');
-}
-
-function renderLoans(){
-let tb=document.getElementById('loanList');tb.innerHTML='';
-loans.slice().reverse().forEach((l,i)=>{
-let realIdx=loans.length-1-i;
-tb.innerHTML+='<tr><td>'+l.member+'</td><td>'+fmt(l.amount)+'</td><td>'+fmt(l.toPay)+'</td><td><button onclick="payLoan('+realIdx+')" style="padding:4px 8px;border:none;background:#0a7a2e;color:white;border-radius:5px">'+l.status+'</button></td></tr>';
-});
-}
-
-function payLoan(i){
-if(loans[i].status=='Paid'){alert('Already paid');return;}
-loans[i].status='Paid';saveAll();renderLoans();alert('Loan marked as Paid');
-}
-
-function renderReports(){updateStats();}
-
-function exportData(){
-let data={members:members,savings:savings,loans:loans,exported:new Date().toString()};
-let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
-let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='kigambo-backup.json';a.click();
-alert('Backup downloaded!');
-}
-
-function clearAll(){
-if(!confirm('Delete ALL data? This cannot be undone.'))return;
-members=[];savings=[];loans=[];saveAll();renderMembers();renderSavings();renderLoans();renderDropdowns();
-  }
-  function topSyncClick(){
-let btn=document.getElementById('syncBtn');
-btn.textContent='SYNCING...';btn.disabled=true;
-document.getElementById('syncStatus').textContent='Syncing... please wait';
-setTimeout(function(){
-saveAll();
-renderMembers();renderSavings();renderLoans();renderDropdowns();updateStats();
-let now=new Date().toLocaleString();
-document.getElementById('syncStatus').textContent='Synced • Last Sync: '+now;
-localStorage.setItem('kigambo_lastSync',now);
-btn.textContent='↻ SYNC';btn.disabled=false;
-alert('SYNC Done! Data saved on this phone. Total Members: '+members.length);
-},800);
-}
-
-// Init on load
-renderMembers();renderSavings();renderLoans();renderDropdowns();updateStats();
-let last=localStorage.getItem('kigambo_lastSync');
-if(last){document.getElementById('syncStatus').textContent='Ready • Last Sync: '+last;}
+const DEV_EMAIL="tadeoabooki@gmail.com"; const DEV_PASS="admin123";
+let members=JSON.parse(localStorage.getItem('kigambo_members')||'[]');
+let savings=JSON.parse(localStorage.getItem('kigambo_savings')||'[]');
+let loans=JSON.parse(localStorage.getItem('kigambo_loans')||'[]');
+let cherry=JSON.parse(localStorage.getItem('kigambo_cherry')||'[]');
+function save(){localStorage.setItem('kigambo_members',JSON.stringify(members));localStorage.setItem('kigambo_savings',JSON.stringify(savings));localStorage.setItem('kigambo_loans',JSON.stringify(loans));localStorage.setItem('kigambo_cherry',JSON.stringify(cherry));renderAll();}
+function showPage(n){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('page-'+n).classList.add('active');}
+function doSync(){localStorage.setItem('kigambo_last_sync',new Date().toISOString());document.getElementById('syncStatus').textContent='Last Sync: '+new Date().toLocaleString();alert('SYNC Done! Now you can Login.');renderAll();}
+function doLogin(){let id=document.getElementById('loginId').value.trim();let pass=document.getElementById('loginPass').value.trim();let msg=document.getElementById('loginMsg');if(!id||!pass){msg.textContent='Enter Email/Phone and Password';return;}if(!localStorage.getItem('kigambo_last_sync')){msg.textContent='Please press SYNC first, then Login.';return;}if(id.toLowerCase()===DEV_EMAIL&&pass===DEV_PASS){showPage('dashboard');return;}let f=members.find(m=>m.phone===id||m.email===id||m.id===id);if(f&&f.pass===pass){showPage('dashboard');}else{msg.textContent='Login failed. Press SYNC first, then try again.';}}
+function addMember(){let n=document.getElementById('mName').value.trim(),p=document.getElementById('mPhone').value.trim(),id=document.getElementById('mId').value.trim()||('K1-'+String(members.length+1).padStart(3,'0')),pw=document.getElementById('mPass').value.trim();if(!n||!p){alert('Enter Name and Phone');return;}members.push({name:n,phone:p,id:id,pass:pw||'1234',email:''});save();alert('Member Saved: '+id);renderAll();}
+function addSaving(){let id=document.getElementById('sMember').value.trim(),a=Number(document.getElementById('sAmount').value);if(!id||!a){alert('Enter Member ID and Amount');return;}savings.push({id:id,amount:a,date:new Date().toLocaleDateString()});save();alert('Saving Added');}
+function addLoan(){let id=document.getElementById('sMember').value.trim(),a=Number(document.getElementById('sAmount').value);if(!id||!a){alert('Enter Member ID and Amount');return;}loans.push({id:id,amount:a,date:new Date().toLocaleDateString()});save();alert('Loan Added');}
+function addCherry(){let id=document.getElementById('cMember').value.trim(),kg=Number(document.getElementById('cKg').value);if(!id||!kg){alert('Enter Member ID and Kg');return;}cherry.push({id:id,kg:kg,date:new Date().toLocaleDateString()});save();alert('Cherry Saved');}
+function renderMembers(){let q=(document.getElementById('searchMember')?.value||'').toLowerCase();let list=members.filter(m=>(m.name+m.phone+m.id).toLowerCase().includes(q));document.getElementById('memberList').innerHTML=list.length?'<table><tr><th>ID</th><th>Name</th><th>Phone</th></tr>'+list.map(m=>`<tr><td>${m.id}</td><td>${m.name}</td><td>${m.phone}</td></tr>`).join('')+'</table>':'No members yet.';document.getElementById('dashMembers').innerHTML=list.slice(0,5).map(m=>m.id+' - '+m.name+' - '+m.phone).join('<br>')||'No members yet.';}
+function renderAll(){let ts=savings.reduce((s,x)=>s+x.amount,0),tl=loans.reduce((s,x)=>s+x.amount,0),tc=cherry.reduce((s,x)=>s+x.kg,0);document.getElementById('totalMembers').textContent=members.length;document.getElementById('totalSavings').textContent=ts;document.getElementById('totalLoans').textContent=tl;document.getElementById('totalCherry').textContent=tc+' kg';document.getElementById('rMembers').textContent=members.length;document.getElementById('rSavings').textContent=ts;document.getElementById('rLoans').textContent=tl;document.getElementById('rCherry').textContent=tc+' kg';document.getElementById('cherryList').innerHTML=cherry.map(c=>c.date+' - '+c.id+' - '+c.kg+' kg').join('<br>')||'No cherry yet.';renderMembers();}
+function exportData(){alert('Backup:\n'+JSON.stringify({members,savings,loans,cherry},null,2));}
+renderAll();
 </script>
 </body>
-</html>
+  </html>
