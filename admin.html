@@ -1,277 +1,232 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>KIGAMBO COOP</title>
-<meta name="theme-color" content="#14532d">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KIGAMBO COOPOS</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial;background:#0f3d22;color:#fff;padding-bottom:84px}
-.top{background:#0a2e18;color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
-.top b{font-size:18px}
-.top img{width:28px;height:28px;border-radius:50%;vertical-align:middle;background:#fff;object-fit:cover}
-.wrap{max-width:1100px;margin:auto;padding:12px}
-.card{background:#14532d;color:#fff;padding:16px;border-radius:16px;margin-bottom:12px;box-shadow:0 2px 10px rgba(0,0,0,.3);border:1px solid #1e6b3a}
-input,select{width:100%;padding:12px;margin-top:8px;border:1px solid #1e6b3a;border-radius:10px;font-size:15px;background:#fff;color:#000}
-label{font-size:13px;font-weight:700;color:#facc15;display:block;margin-top:12px}
-.btn{display:block;text-align:center;padding:14px;border-radius:12px;background:#facc15;color:#000;font-weight:800;margin-top:10px;border:none;width:100%;cursor:pointer;font-size:15px}
-.btn2{background:#2563eb;color:#fff}
-.btn3{background:#0f172a;color:#fff}
-.btn-red{background:#dc2626;color:#fff}
-.btn-gold{background:#d97706;color:#fff}
-.btn-purple{background:#7c3aed;color:#fff}
-.btn-teal{background:#0d9488;color:#fff}
-.btn-orange{background:#ea580c;color:#fff}
-.btn-pink{background:#db2777;color:#fff}
-.btn-brown{background:#92400e;color:#fff}
-.grid4{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.box{border-radius:14px;padding:14px;color:#000}
-.box small{font-weight:800}
-.box div{font-size:22px;font-weight:900;margin-top:6px}
-.m-blue{background:#dbeafe;color:#1e40af}
-.m-green{background:#bbf7d0;color:#14532d}
-.m-orange{background:#fed7aa;color:#9a3412}
-.m-red{background:#fecaca;color:#991b1b}
-.member{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #1e6b3a;cursor:pointer;color:#fff}
-.hidden{display:none!important}
-.popup{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:flex-start;justify-content:center;padding:14px;z-index:999;overflow-y:auto}
-.popup-card{background:#14532d;color:#fff;width:100%;max-width:480px;border-radius:16px;padding:18px;margin:auto}
-.row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #1e6b3a;font-size:14px}
-.row span:last-child{font-weight:700}
-.dateHead{background:#facc15;color:#000;padding:8px 10px;border-radius:8px;margin-top:10px;font-weight:900;font-size:13px}
-.sub-panel{display:none}
-.sub-panel.open{display:block}
-.back-btn{background:#f1f5f9;border:none;padding:10px 14px;border-radius:10px;font-weight:700;margin-bottom:10px;cursor:pointer;width:100%;text-align:left;color:#000}
-.bottomnav{display:flex;position:fixed;bottom:0;left:0;right:0;background:#0a2e18;border-top:1px solid #1e6b3a;z-index:20}
-.bottomnav button{flex:1;padding:12px 2px;border:none;background:#0a2e18;color:#fff;font-size:11px;cursor:pointer}
-.bottomnav button.active{color:#facc15;font-weight:900}
-.logo-big{width:120px;height:120px;border-radius:50%;object-fit:cover;background:#fff;display:block;margin:6px auto;border:4px solid #facc15}
-.loan-box{background:#fff7ed;color:#000;border:1px solid #fed7aa;border-radius:12px;padding:12px;margin-top:10px;font-size:13px}
-.dash-tab{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
-.dash-tab button{flex:1;padding:11px;border:none;border-radius:10px;background:#0a2e18;color:#fff;font-weight:800;cursor:pointer;min-width:90px}
-.dash-tab button.active{background:#facc15;color:#000}
-.edit-box{background:#0f3d22;border:1px solid #1e6b3a;border-radius:12px;padding:12px;margin-top:10px;display:none}
-.edit-box.open{display:block}
-.id-photo{width:100px;height:100px;border-radius:50%;object-fit:cover;display:block;margin:8px auto;border:3px solid #facc15;background:#fff}
-.kill-row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #1e6b3a}
-.id-badge{display:inline-block;background:#facc15;color:#000;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:800}
-.topSync{background:#22c55e;color:#fff;border:none;padding:8px 12px;border-radius:20px;font-weight:800;font-size:12px;cursor:pointer}
-@media(min-width:800px){.grid4{grid-template-columns:1fr 1fr 1fr 1fr}}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#f0f4f0;padding-bottom:80px}
+header{background:#0a7a2e;color:white;padding:14px;text-align:center;position:sticky;top:0;z-index:10}
+header h1{font-size:22px;letter-spacing:1px}
+header p{font-size:12px;opacity:.9}
+.topbar{display:flex;gap:8px;padding:10px;background:white;position:sticky;top:62px;z-index:9;box-shadow:0 2px 5px rgba(0,0,0,.1)}
+.topbar button{flex:1;padding:10px;border:none;border-radius:8px;font-weight:bold;cursor:pointer}
+#syncBtn{background:#0a7a2e;color:white}
+#addBtn{background:#ff9800;color:white}
+#exportBtn{background:#2196f3;color:white}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px}
+.card{background:white;padding:14px;border-radius:10px;box-shadow:0 2px 5px rgba(0,0,0,.08)}
+.card small{color:#666}
+.card b{font-size:20px;display:block;margin-top:4px;color:#0a7a2e}
+.tabs{display:flex;background:white;margin:10px;border-radius:10px;overflow:hidden}
+.tabs button{flex:1;padding:12px;border:none;background:white;font-weight:bold;cursor:pointer}
+.tabs button.active{background:#0a7a2e;color:white}
+.section{background:white;margin:10px;padding:14px;border-radius:10px;display:none}
+.section.active{display:block}
+input,select{width:100%;padding:10px;margin:6px 0;border:1px solid #ccc;border-radius:8px}
+.btn{width:100%;padding:12px;border:none;border-radius:8px;background:#0a7a2e;color:white;font-weight:bold;margin-top:8px;cursor:pointer}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:13px}
+th,td{border-bottom:1px solid #eee;padding:8px;text-align:left}
+.sync-status{font-size:12px;text-align:center;padding:6px;color:#0a7a2e;font-weight:bold}
 </style>
 </head>
 <body>
-<div class="top"><b><img id="topLogo" src="" onerror="this.style.display='none'"> KIGAMBO COOP</b><span style="display:flex;gap:6px;align-items:center;"><button class="topSync" onclick="topSyncClick()">🔄 SYNC</button><span id="topUser" style="background:#facc15;color:#000;padding:6px 10px;border-radius:20px;font-size:12px;font-weight:800;">Admin</span></span></div>
-<div id="killBox" class="hidden" style="max-width:420px;margin:30px auto;padding:0 14px;text-align:center;"><div class="card"><h2 style="color:#f87171;">⛔ Disabled</h2><p id="killReason">Contact Developer.</p></div></div>
-<div id="loginBox" style="max-width:420px;margin:20px auto;padding:0 14px;">
-<div class="card" style="text-align:center;padding:14px;background:#0a2e18;border:1px solid #22c55e;"><b>🔄 NEW PHONE? SYNC FIRST</b><p style="font-size:12px;color:#d1fae5;margin:6px 0;">Sync before login to get your members + admins on this phone.</p><input id="syncCodeLogin" value="KIGAMBO-2026" style="text-align:center;"><button class="btn btn-teal" onclick="syncBeforeLogin()">🔥 SYNC NOW BEFORE LOGIN</button><p id="loginSyncMsg" style="font-size:13px;text-align:center;min-height:18px;"></p></div>
-<div class="card" style="text-align:center;padding:22px;">
-<img id="loginLogo" src="" class="logo-big" onerror="this.style.display='none'">
-<h2>KIGAMBO COOP</h2>
-<input id="loginPhone" placeholder="Email OR Phone" style="text-align:center;">
-<div style="position:relative;"><input id="adminPass" type="password" placeholder="Your Password" style="text-align:center;padding-right:48px;"><span onclick="togglePass()" style="position:absolute;right:12px;top:20px;cursor:pointer;font-size:20px;">👁️</span></div>
-<button class="btn" onclick="doLogin()">Login →</button>
-<p id="loginMsg" style="color:#f87171;font-size:13px;min-height:18px;"></p>
-<p style="font-size:12px;color:#d1fae5;">Members: Use Phone / Email / Member ID (K1-001) + Member Password</p>
-</div></div><div id="dashBox" class="hidden"><div class="wrap"><div id="sec-member-dash" class="hidden">
-<div style="text-align:center;"><img id="dashLogoM" src="" class="logo-big" onerror="this.style.display='none'"><h2>KIGAMBO COOP</h2><p><span id="memberNameTop"></span></p><p><span class="id-badge" id="mIdBadge"></span> <span class="id-badge" id="mCoopIdBadge" style="background:#2563eb;color:#fff;"></span></p></div>
-<div class="card" style="text-align:center;"><img id="mIdPhoto" src="" class="id-photo" onerror="this.style.display='none'"><div class="row"><span>Member ID</span><span id="mId"></span></div><div class="row"><span>Coop ID</span><span id="mCoopId"></span></div><div class="row"><span>Name</span><span id="mName"></span></div><div class="row"><span>Phone</span><span id="mPhone"></span></div><div class="row"><span>Coop</span><span id="mCoop"></span></div><div class="row"><span>Village</span><span id="mVillage"></span></div></div>
-<div class="grid4"><div class="box m-green"><small>💰 My Savings</small><div id="mSavings">0</div></div><div class="box m-orange"><small>📈 My Shares</small><div id="mShares">0</div><small>Capital: <span id="mCapital">0</span></small></div><div class="box m-red"><small>🍒 My Cherry</small><div id="mCherry">0 Kg</div></div><div class="box m-blue"><small>☕ My Clean</small><div id="mClean">0 Kg</div></div></div>
-<div class="card"><b>💳 My Loan</b><div id="mLoanDetail" class="loan-box"></div></div>
-<div class="card"><b>🧾 My Receipt</b><button class="btn btn-teal" onclick="showMemberReceipt()">🧾 Show My Receipt</button><div id="mReceiptBox" style="display:none;background:#f8fafc;color:#000;padding:12px;border-radius:10px;margin-top:10px;font-size:13px;white-space:pre-wrap;"></div></div>
-<div class="card"><b>📅 My Activity</b><div id="mActivity"></div></div>
-<button class="btn btn-red" onclick="doLogout()">🚪 Logout</button>
+<header>
+<h1>KIGAMBO COOPOS</h1>
+<p>Mbarara | Members Savings & Loans</p>
+</header>
+<div class="topbar">
+<button id="syncBtn" onclick="topSyncClick()">↻ SYNC</button>
+<button id="addBtn" onclick="showSection('members')">+ ADD MEMBER</button>
+<button id="exportBtn" onclick="exportData()">EXPORT</button>
 </div>
-<div id="sec-dash">
-<div style="text-align:center;"><img id="dashLogo" src="" class="logo-big" onerror="this.style.display='none'"><h2>KIGAMBO COOP</h2><p><span id="roleBadge">Admin</span></p><p id="syncStatus" style="font-size:12px;color:#4ade80;">● Auto Sync: ON</p></div>
-<div id="devExtra" class="card hidden"><b>👨‍💻 Developer</b><p style="font-size:13px;">System: <b id="devKillSystem">OFF</b> • K1: <b id="devKillK1">OFF</b> • K2: <b id="devKillK2">OFF</b> • Admins: <b id="devAdminCount">0</b> • Members: <b id="devMemberCount">0</b></p><button class="btn btn-red" onclick="openPanel('panel-kill')">⛔ Kill Switch</button><button class="btn btn-teal" onclick="openPanel('panel-logo')">🖼️ Logo</button></div>
-<div class="card" id="coopSwitchCard">
-<div class="dash-tab" id="dashTabs"><button id="tab1" class="active" onclick="setDashboard('KIGAMBO 1')">KIGAMBO 1</button><button id="tab2" onclick="setDashboard('KIGAMBO 2')">KIGAMBO 2</button><button id="tabAll" onclick="setDashboard('ALL')">ALL</button></div>
-<label>Or Choose Coop</label><select id="dashCoopSelect" onchange="setDashboard(this.value)"><option>KIGAMBO 1</option><option>KIGAMBO 2</option><option>ALL</option></select>
-<p style="font-size:12px;color:#d1fae5;">Showing: <b id="dashLabel">KIGAMBO 1</b></p>
-<button class="btn btn-teal" onclick="openPanel('panel-create-coop')">🏦 Create Coop</button>
-<div id="panel-create-coop" class="sub-panel"><button class="back-btn" onclick="closePanels()">← Back</button><div class="card"><b>🏦 Create Coop</b><input id="newCoopName" placeholder="New Coop Name e.g KIGAMBO 3"><input id="newCoopCode" placeholder="Code e.g K3 (optional)"><input id="newCoopLeader" placeholder="Leader Name (optional)"><input id="newCoopPhone" placeholder="Phone (optional)"><button class="btn" onclick="doCreateCoop()">Save Coop ✅</button><p id="createCoopMsg" style="font-size:13px;text-align:center;"></p><div id="coopList"></div></div></div>
+<div class="sync-status" id="syncStatus">Ready • Last Sync: Never</div>
+<div class="cards">
+<div class="card"><small>Total Members</small><b id="totalMembers">0</b></div>
+<div class="card"><small>Total Savings</small><b id="totalSavings">0</b></div>
+<div class="card"><small>Total Loans</small><b id="totalLoans">0</b></div>
+<div class="card"><small>Cash Balance</small><b id="cashBalance">0</b></div>
 </div>
-<div class="grid4"><div class="box m-blue"><small>👥 Members</small><div id="tMembers">0</div></div><div class="box m-green"><small>💰 Savings</small><div id="tSavings">0</div></div><div class="box m-orange"><small>📈 Shares</small><div id="tShares">0</div><small>Capital: <span id="tCapital">0</span></small></div><div class="box m-red"><small>🍒 Huller Cherry</small><div id="tCherry">0 Kg</div></div></div>
-<div class="card"><b>🏭 Huller Coffee</b><p><span id="hClean">0</span> Kg processed</p><button class="btn btn-teal" onclick="openPanel('panel-huller-dash')">🏭 Open Huller Coffee</button><div id="panel-huller-dash" class="sub-panel"><button class="back-btn" onclick="closePanels()">← Back</button><div id="hullerList">No coffee yet</div></div></div>
-<div class="card"><b>💳 Loans Out</b><div style="font-size:20px;font-weight:900;color:#facc15;" id="tLoansTotal">0</div><small>Remaining: <b id="tLoansRemain">0</b> • Paid: <b id="tLoansPaid">0</b></small><button class="btn btn-orange" onclick="openPanel('panel-loans-dash')">💳 Open Loans</button><div id="panel-loans-dash" class="sub-panel"><button class="back-btn" onclick="closePanels()">← Back</button><div id="loanList">No loans yet</div></div></div>
-<div class="card"><b>📅 Activity By Date</b><button class="btn btn2" onclick="openPanel('panel-activity-dash')">📜 Open Activity</button><div id="panel-activity-dash" class="sub-panel"><button class="back-btn" onclick="closePanels()">← Back</button><input id="filterDate" type="date" onchange="render()"><div id="activityLog">No activity yet</div></div></div>
-<button class="btn btn-red" onclick="doLogout()">🚪 Logout</button>
+<div class="tabs">
+<button class="active" onclick="showSection('members',this)">Members</button>
+<button onclick="showSection('savings',this)">Savings</button>
+<button onclick="showSection('loans',this)">Loans</button>
+<button onclick="showSection('reports',this)">Reports</button>
 </div>
-<div id="sec-members" class="hidden">
-<div class="card"><b>👥 Members</b><button class="btn" onclick="openPanel('panel-register')">➕ Register New Member</button><button class="btn btn2" onclick="openPanel('panel-search')">🔍 Search Members</button></div>
-<div id="panel-register" class="sub-panel"><button class="back-btn" onclick="closePanels()">← Back</button><div class="card"><b>📝 Register Member</b>
-<input id="rName" placeholder="Full Name"><input id="rEmail" placeholder="Email (optional)"><input id="rPhone" placeholder="Phone 077..."><input id="rVillage" placeholder="Village"><input id="rNin" placeholder="NIN">
-<label>Coop</label><select id="rCoop" onchange="updateNextId()"><option>KIGAMBO 1</option><option>KIGAMBO 2</option></select>
-<p>Next ID: <b id="nextIdLabel">K1-001</b> • Coop ID: <b id="nextCoopIdLabel">K1</b></p>
-<label>🔑 Member Password</label><input id="rPass" type="password" placeholder="Member Password">
-<label>📸 ID Photo</label>
-<button class="btn btn-teal" onclick="document.getElementById('rPhoto').click()">🖼️ CHOOSE FROM GALLERY</button>
-<button class="btn" onclick="document.getElementById('rPhotoCam').click()">📷 TAKE PHOTO</button>
-<input type="file" id="rPhoto" accept="image/*" onchange="handleRegisterPhoto(event)" style="display:none">
-<input type="file" id="rPhotoCam" accept="image/*" capture="camera" onchange="handleRegisterPhoto(event)" style="display:none">
-<img id="rPhotoPreview" src="" class="id-photo" style="display:none;">
-<button class="btn" onclick="doRegister()">Register Member ✅</button><p id="regMsg" style="font-size:13px;text-align:center;"></p>
-</div></div>
-<div id="panel-search" class="sub-panel"><button class="back-btn" onclick="closePanels()">← Back</button><div class="card"><b>🔍 Search Members</b><input id="search" placeholder="Name, Phone, ID, Coop ID..." oninput="render()"><div id="list">No members yet</div><button class="btn btn3" onclick="exportCSV()" style="margin-top:12px;">📥 Download Excel (CSV)</button></div></div>
+
+<div id="members" class="section active">
+<h3>Register Member</h3>
+<input id="mName" placeholder="Full Name">
+<input id="mPhone" placeholder="Phone e.g. 0770...">
+<select id="mVillage"><option value="">Select Village</option><option>Kigambo</option><option>Mbarara</option><option>Kashari</option><option>Other</option></select>
+<input id="mIdNo" placeholder="National ID / Member No">
+<button class="btn" onclick="addMember()">Save Member</button>
+<h3 style="margin-top:16px">Member List</h3>
+<input id="searchMember" placeholder="Search name or phone..." oninput="renderMembers()">
+<table><thead><tr><th>Name</th><th>Phone</th><th>Village</th></tr></thead><tbody id="memberList"></tbody></table>
 </div>
-<div id="sec-huller" class="hidden"><div class="card"><b>🏭 Huller Details</b><div id="hullerList2"></div></div></div>
-<div id="sec-loans" class="hidden"><div class="card"><b>💳 All Loans</b><div id="loanList2">No loans yet</div></div></div>
-<div id="sec-reports" class="hidden"><div class="card"><b>📊 Monthly Report</b><input id="reportMonth" type="month"><button class="btn btn2" onclick="generateMonthlyReport()">Show Report 📊</button><button class="btn btn3" onclick="window.print()">🖨️ Print / PDF</button><div id="monthlyReportDiv">Pick a month</div></div></div><div id="sec-settings" class="hidden">
-<div class="card"><b>⚙️ Settings</b>
-<button class="btn" onclick="openPanel('panel-create-coop2')">🏦 Create Coop</button>
-<button class="btn btn-gold" onclick="openPanel('panel-sync')">🔥 Sync</button>
-<button class="btn btn2" onclick="openPanel('panel-password')">🔑 Change My Password</button>
-<button class="btn btn-purple" id="btnCreateAdmin" onclick="openPanel('panel-admin')">👑 Create Admin</button>
-<button class="btn btn-teal" id="btnLogo" onclick="openPanel('panel-logo')">🖼️ Logo</button>
-<button class="btn btn-brown" id="btnPrice" onclick="openPanel('panel-price')">💲 Share Price / Huller Fee</button>
-<button class="btn btn-red" id="btnKill" onclick="openPanel('panel-kill')">⛔ Kill Switch</button>
+
+<div id="savings" class="section">
+<h3>Record Savings</h3>
+<select id="sMember"></select>
+<input id="sAmount" type="number" placeholder="Amount UGX">
+<select id="sType"><option>Savings</option><option>Share</option><option>Registration</option></select>
+<button class="btn" onclick="addSavings()">Save Savings</button>
+<h3 style="margin-top:16px">Savings Records</h3>
+<table><thead><tr><th>Member</th><th>Amount</th><th>Type</th><th>Date</th></tr></thead><tbody id="savingsList"></tbody></table>
 </div>
-<div id="panel-create-coop2" class="sub-panel"><button class="back-btn" onclick="closePanels()">← Back</button><div class="card"><b>🏦 Create Coop</b><input id="newCoopName2" placeholder="New Coop Name e.g KIGAMBO 3"><input id="newCoopCode2" placeholder="Code e.g K3 (optional)"><input id="newCoopLeader2" placeholder="Leader Name (optional)"><input id="newCoopPhone2" placeholder="Phone (optional)"><button class="btn" onclick="doCreateCoop2()">Save Coop ✅</button><p id="createCoopMsg2" style="font-size:13px;text-align:center;"></p><div id="coopList2"></div></div></div>
-<div id="panel-sync" class="sub-panel"><button class="back-btn" onclick="closePanels()">← Back</button><div class="card"><b>🔥 Sync</b><input id="syncCodeInput" value="KIGAMBO-2026"><button class="btn btn-gold" onclick="syncBoth()">🔥 Sync Now</button><p id="syncMsg" style="font-size:13px;text-align:center;"></p><button class="btn btn-teal" onclick="downloadBackup()">💾 Download Backup (JSON)</button><label>📂 Import Backup JSON</label><input type="file" id="importBackupFile" accept=".json" onchange="importBackup(event)"></div></div>
-<div id="panel-password" class="sub-panel"><button class="back-btn" onclick="closePanels()">← Back</button><div class="card"><b>🔑 Change My Password</b><input id="oldPass" type="password" placeholder="Old Password"><input id="newPass" type="password" placeholder="New Password"><input id="confirmPass" type="password" placeholder="Confirm New Password"><button class="btn btn2" onclick="changeMyPassword()">Change Password ✅</button><p id="changePassMsg" style="font-size:13px;text-align:center;"></p></div></div>
-<div id="panel-admin" class="sub-panel"><button class="back-btn" onclick="closePanels()">← Back</button><div class="card"><b>👑 Create Admin</b><input id="aName" placeholder="Full Name"><input id="aEmail" placeholder="Email"><input id="aPhone" placeholder="Phone 077..."><input id="aPass" type="password" placeholder="Password"><select id="aRole"><option value="coop">🏡 Coop Admin</option><option value="main">👨‍💼 Main Admin</option></select><select id="aCoop"><option>KIGAMBO 1</option><option>KIGAMBO 2</option></select><button class="btn btn-purple" onclick="doCreateAdmin()">Create Admin ✅</button><p id="createMsg" style="font-size:13px;text-align:center;color:#16a34a;"></p><div id="adminList"></div></div></div>
-<div id="panel-logo" class="sub-panel"><button class="back-btn" onclick="closePanels()">← Back</button><div class="card"><b>🖼️ Logo - Upload, Not Camera</b><button class="btn btn-teal" onclick="document.getElementById('logoUpload').click()">🖼️ CHOOSE LOGO FROM GALLERY</button><input type="file" id="logoUpload" accept="image/*" onchange="uploadLogo(event)" style="display:none"><p style="font-size:12px;text-align:center;">This opens Gallery / Files, not Camera.</p><p id="logoMsg" style="font-size:13px;text-align:center;color:#16a34a;"></p><button class="btn btn-red" onclick="removeLogo()">Remove Logo</button></div></div>
-<div id="panel-price" class="sub-panel"><button class="back-btn" onclick="closePanels()">← Back</button><div class="card"><b>💲 Prices</b><label>Share Price (UGX)</label><input id="sharePriceInput" type="number" value="20000"><label>Huller Fee per Kg Clean</label><input id="hullerFeeInput" type="number" value="500"><button class="btn btn-brown" onclick="savePrices()">Save Prices ✅</button><p id="priceMsg" style="font-size:13px;text-align:center;"></p></div></div>
-<div id="panel-kill" class="sub-panel"><button class="back-btn" onclick="closePanels()">← Back</button><div class="card"><b>⛔ Kill Switch</b><div class="kill-row"><b>System</b><span><b id="killSystemStatus">OFF</b> <button class="btn btn-red" style="display:inline-block;width:auto;padding:8px 14px;" onclick="setKill('system',true)">ON</button> <button class="btn" style="display:inline-block;width:auto;padding:8px 14px;" onclick="setKill('system',false)">OFF</button></span></div><div class="kill-row"><b>KIGAMBO 1</b><span><b id="killK1Status">OFF</b> <button class="btn btn-red" style="display:inline-block;width:auto;padding:8px 14px;" onclick="setKill('k1',true)">ON</button> <button class="btn" style="display:inline-block;width:auto;padding:8px 14px;" onclick="setKill('k1',false)">OFF</button></span></div><div class="kill-row"><b>KIGAMBO 2</b><span><b id="killK2Status">OFF</b> <button class="btn btn-red" style="display:inline-block;width:auto;padding:8px 14px;" onclick="setKill('k2',true)">ON</button> <button class="btn" style="display:inline-block;width:auto;padding:8px 14px;" onclick="setKill('k2',false)">OFF</button></span></div><p id="killMsg" style="font-size:13px;text-align:center;"></p></div></div>
+
+<div id="loans" class="section">
+<h3>Give Loan</h3>
+<select id="lMember"></select>
+<input id="lAmount" type="number" placeholder="Loan Amount UGX">
+<input id="lInterest" type="number" placeholder="Interest % e.g. 10" value="10">
+<button class="btn" style="background:#ff9800" onclick="addLoan()">Give Loan</button>
+<h3 style="margin-top:16px">Loan List</h3>
+<table><thead><tr><th>Member</th><th>Amount</th><th>To Pay</th><th>Status</th></tr></thead><tbody id="loanList"></tbody></table>
 </div>
-</div></div>
-<div class="bottomnav" id="bottomNav"><button class="active" onclick="showSection('dash',this)">🏠<br>Dashboard</button><button onclick="showSection('members',this)">👥<br>Members</button><button onclick="showSection('huller',this)">🏭<br>Huller</button><button onclick="showSection('reports',this)">📊<br>Reports</button><button onclick="showSection('settings',this)">⚙️<br>Settings</button></div>
-<div id="popup" class="popup hidden" onclick="if(event.target.id==='popup') forceClose()"><div class="popup-card">
-<div style="display:flex;justify-content:space-between;"><b id="pName" style="font-size:18px;"></b><span onclick="forceClose()" style="cursor:pointer;font-size:26px;">✕</span></div>
-<img id="pIdPhoto" src="" class="id-photo" onerror="this.style.display='none'">
-<p style="text-align:center;"><span class="id-badge" id="pIdBadge"></span> <span class="id-badge" id="pCoopIdBadge" style="background:#2563eb;color:#fff;"></span></p>
-<div class="row"><span>Member ID</span><span id="pId"></span></div><div class="row"><span>Coop ID</span><span id="pCoopId"></span></div><div class="row"><span>Phone</span><span id="pPhone"></span></div><div class="row"><span>Email</span><span id="pEmail"></span></div><div class="row"><span>Village</span><span id="pVillage"></span></div><div class="row"><span>NIN</span><span id="pNin"></span></div><div class="row"><span>Coop</span><span id="pCoop"></span></div><div class="row"><span>🔑 Password</span><span id="pPass"></span></div><div class="row"><span>💰 Savings</span><span id="pSavings"></span></div><div class="row"><span>📈 Shares</span><span id="pShares"></span></div><div class="row"><span>🏦 Capital</span><span id="pCapital"></span></div><div class="row"><span>🍒 Cherry</span><span id="pCoffee"></span></div><div class="row"><span>☕ Clean</span><span id="pClean"></span></div><div class="row"><span>🏭 Huller Fee</span><span id="pFee"></span></div><div class="row"><span>💳 Loan Total</span><span id="pLoan"></span></div><div class="row"><span>✅ Loan Paid</span><span id="pLoanPaid"></span></div><div class="row"><span>⏳ Remaining</span><span id="pLoanRemain"></span></div>
-<div id="loanDetail" class="loan-box"></div>
-<button class="btn btn2" onclick="toggleEdit()">✏️ Edit Member</button>
-<div id="editBox" class="edit-box">
-<label>Full Name</label><input id="eName" placeholder="Full Name"><label>Email</label><input id="eEmail" placeholder="Email"><label>Phone</label><input id="ePhone" placeholder="Phone"><label>Village</label><input id="eVillage" placeholder="Village"><label>NIN</label><input id="eNin" placeholder="NIN"><label>Coop</label><select id="eCoop"><option>KIGAMBO 1</option><option>KIGAMBO 2</option></select>
-<p style="font-size:12px;">ID stays: <b id="eIdLabel"></b> • Coop ID: <b id="eCoopIdLabel"></b></p>
-<label>Member Password</label><input id="ePass" type="password" placeholder="Member Password">
-<label>📸 ID Photo</label>
-<button class="btn btn-teal" onclick="document.getElementById('ePhoto').click()">🖼️ CHOOSE FROM GALLERY</button>
-<button class="btn" onclick="document.getElementById('ePhotoCam').click()">📷 TAKE PHOTO</button>
-<input type="file" id="ePhoto" accept="image/*" onchange="handleEditPhoto(event)" style="display:none">
-<input type="file" id="ePhotoCam" accept="image/*" capture="camera" onchange="handleEditPhoto(event)" style="display:none">
-<img id="ePhotoPreview" src="" class="id-photo" style="display:none;">
-<button class="btn" onclick="saveEdit()">Save Edit ✅</button><p id="editMsg" style="font-size:13px;text-align:center;"></p>
+
+<div id="reports" class="section">
+<h3>Reports</h3>
+<p style="font-size:13px;color:#555;margin:8px 0">Summary of all activity. Use EXPORT to backup.</p>
+<div id="reportBox" style="font-size:14px;line-height:1.8"></div>
+<button class="btn" style="background:#2196f3" onclick="renderReports()">Refresh Report</button>
+<button class="btn" style="background:#c62828" onclick="clearAll()">Clear All Data (Careful)</button>
 </div>
-<label>Amount / Kg</label><input id="editAmt" type="number" placeholder="Amount / Kg"><label>Clean Kg (Huller only)</label><input id="editClean" type="number" placeholder="Clean Kg"><label>Interest %</label><input id="editInterest" type="number" value="10"><label>Total Months</label><input id="editMonths" type="number" value="6">
-<p id="popupMsg" style="font-size:13px;text-align:center;"></p>
-<button class="btn" onclick="editAction('savings')">💰 Add Savings</button><button class="btn btn-gold" onclick="editAction('shares')">📈 Add Shares</button><button class="btn btn2" onclick="editAction('coffee')">🍒 Add Coffee Cherry</button><button class="btn btn-brown" onclick="editAction('huller')">🏭 Process in Huller</button><button class="btn btn-orange" onclick="editAction('loan')">💳 Give Loan</button><button class="btn btn-pink" onclick="editAction('repay')">💵 Repay Loan</button><button class="btn btn-teal" onclick="showReceipt()">🧾 Show Receipt</button>
-<div id="receiptBox" style="display:none;background:#f8fafc;color:#000;padding:12px;border-radius:10px;margin-top:10px;font-size:13px;white-space:pre-wrap;"></div>
-<button class="btn btn-red" onclick="deleteMember()">🗑️ Delete Member</button><button class="btn btn3" onclick="forceClose()">Close</button>
-</div></div><script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import {getDatabase,ref,set,get} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-const c={apiKey:"AIzaSyDQqWO5diFL03O1GdBa1L_LXI8gK-eSgaQ",authDomain:"kigambo-coopos.firebaseapp.com",databaseURL:"https://kigambo-coopos-default-rtdb.firebaseio.com",projectId:"kigambo-coopos",storageBucket:"kigambo-coopos.firebasestorage.app",messagingSenderId:"711731991766",appId:"1:711731991766:web:2bafe8d4fe922cadc3e577"};
-try{const a=initializeApp(c);const d=getDatabase(a);window._fb={db:d,ref,set,get}}catch(e){}
-</script>
 <script>
-var myAdmin=null,all=[],selectedPhone='',currentUser=null,isSyncing=false,currentDash='KIGAMBO 1',currentMember=null,tempRegisterPhoto='',tempEditPhoto='';
-function getCoops(){try{let c=JSON.parse(localStorage.getItem('kigambo_coops')||'null');if(c&&c.length)return c}catch(e){}return [{name:'KIGAMBO 1',code:'K1',leader:'',phone:''},{name:'KIGAMBO 2',code:'K2',leader:'',phone:''}]}
-function saveCoops(list){localStorage.setItem('kigambo_coops',JSON.stringify(list))}
-function getCoopCodeByName(name){let f=getCoops().find(c=>c.name===name);if(f&&f.code)return f.code;if(name==='KIGAMBO 2')return 'K2';if(name&&name.trim().toUpperCase().indexOf('KIGAMBO')>=0){let m=name.match(/(\d+)/);if(m)return 'K'+m[1]}return 'K'+(getCoops().length+1)}
-function renderCoopSelectors(){let coops=getCoops();let opts=coops.map(c=>'<option>'+c.name+'</option>').join('');['rCoop','eCoop','aCoop','dashCoopSelect'].forEach(id=>{let el=document.getElementById(id);if(!el)return;let cur=el.value;if(id==='dashCoopSelect'){el.innerHTML=opts+'<option>ALL</option>';}else{el.innerHTML=opts;}if(cur&&coops.find(c=>c.name===cur))el.value=cur;});let html=coops.map(c=>'<div style="padding:8px 0;border-bottom:1px solid #1e6b3a;font-size:13px;"><b>'+c.name+'</b> • '+(c.code||'')+' • '+(c.leader||'')+' '+(c.phone||'')+'</div>').join('');let a=document.getElementById('coopList');if(a)a.innerHTML=html;let b=document.getElementById('coopList2');if(b)b.innerHTML=html}
-function doCreateCoop(){let n=(document.getElementById('newCoopName').value||'').trim().toUpperCase();let code=(document.getElementById('newCoopCode').value||'').trim().toUpperCase();let leader=document.getElementById('newCoopLeader').value||'';let phone=document.getElementById('newCoopPhone').value||'';if(!n){document.getElementById('createCoopMsg').innerText='Enter Coop Name';return}let list=getCoops();if(list.find(c=>c.name===n)){document.getElementById('createCoopMsg').innerText='Coop already exists';return}if(!code)code=getCoopCodeByName(n);list.push({name:n,code:code,leader:leader,phone:phone});saveCoops(list);document.getElementById('createCoopMsg').innerText='✅ Created: '+n+' ('+code+')';['newCoopName','newCoopCode','newCoopLeader','newCoopPhone'].forEach(id=>document.getElementById(id).value='');renderCoopSelectors();render();autoSync()}
-function doCreateCoop2(){let n=(document.getElementById('newCoopName2').value||'').trim().toUpperCase();let code=(document.getElementById('newCoopCode2').value||'').trim().toUpperCase();let leader=document.getElementById('newCoopLeader2').value||'';let phone=document.getElementById('newCoopPhone2').value||'';if(!n){document.getElementById('createCoopMsg2').innerText='Enter Coop Name';return}let list=getCoops();if(list.find(c=>c.name===n)){document.getElementById('createCoopMsg2').innerText='Coop already exists';return}if(!code)code=getCoopCodeByName(n);list.push({name:n,code:code,leader:leader,phone:phone});saveCoops(list);document.getElementById('createCoopMsg2').innerText='✅ Created: '+n+' ('+code+')';['newCoopName2','newCoopCode2','newCoopLeader2','newCoopPhone2'].forEach(id=>document.getElementById(id).value='');renderCoopSelectors();render();autoSync()}
-function getPhoto(m){return m.idPhoto||m.photo||''}
-function getCoopId(c){return getCoopCodeByName(c)}
-function getMemberId(m){return m.memberId||m.id||''}
-function getCoopIdOf(m){return m.coopId||getCoopId(m.coop||'KIGAMBO 1')}
-function fixMemberIds(){let ch=false;all.forEach(m=>{if(!m.coopId){m.coopId=getCoopId(m.coop||'KIGAMBO 1');ch=true}if(!m.memberId){if(m.id&&(m.id.indexOf('K')===0&&m.id.indexOf('-')>0)){m.memberId=m.id}else if(m.id&&m.id.indexOf('KG-')===0){let p=getCoopId(m.coop||'KIGAMBO 1');m.memberId=p+'-'+m.id.replace('KG-','').slice(-3).padStart(3,'0');m.id=m.memberId}else{m.memberId=generateMemberId(m.coop||'KIGAMBO 1');m.id=m.memberId}ch=true}if(!m.id)m.id=m.memberId});if(ch)localStorage.setItem('kigambo_members',JSON.stringify(all))}
-function generateMemberId(coop){let p=getCoopId(coop);let nums=all.filter(m=>(m.coop||'KIGAMBO 1')===coop).map(m=>{let n=parseInt((getMemberId(m)||'').split('-')[1]||'0');return isNaN(n)?0:n});let max=nums.length?Math.max.apply(null,nums):0;let next=max+1;let cand=p+'-'+String(next).padStart(3,'0');while(all.find(m=>getMemberId(m)===cand)){next++;cand=p+'-'+String(next).padStart(3,'0')}return cand}
-function updateNextId(){let coop=document.getElementById('rCoop')?document.getElementById('rCoop').value:'KIGAMBO 1';document.getElementById('nextIdLabel').innerText=generateMemberId(coop);document.getElementById('nextCoopIdLabel').innerText=getCoopId(coop)}
-function getKill(k){return localStorage.getItem('kigambo_kill_'+k)==='ON'}
-function setKillStore(k,v){localStorage.setItem('kigambo_kill_'+k,v?'ON':'OFF')}
-function isSystemKilled(){return getKill('system')}
-function isCoopKilled(c){if(c==='KIGAMBO 1')return getKill('k1');if(c==='KIGAMBO 2')return getKill('k2');return false}
-function checkKillForUser(u){if(!u)return null;if(u.phone==='developer')return null;if(isSystemKilled())return 'System disabled.';if((u.role==='coop'||u.role==='member')&&isCoopKilled(u.coop))return u.coop+' disabled.';return null}
-function todayStr(){return new Date().toISOString().slice(0,10)}
-function fmtDate(d){try{return new Date(d).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'})}catch(e){return ''}}
-function addMonths(d,m){let x=new Date(d);x.setMonth(x.getMonth()+m);return x.toISOString().slice(0,10)}
-function getMembers(){try{return JSON.parse(localStorage.getItem('kigambo_members')||'[]')}catch(e){return []}}
-function getActivity(){try{return JSON.parse(localStorage.getItem('kigambo_activity')||'[]')}catch(e){return []}}
-function getAdmins(){try{return JSON.parse(localStorage.getItem('kigambo_admins')||'[]')}catch(e){return []}}
-function getPrices(){try{return JSON.parse(localStorage.getItem('kigambo_prices')||'{"share":20000,"huller":500}')}catch(e){return{share:20000,huller:500}}}
-function getSharePrice(){return Number(getPrices().share)||20000}
-function getHullerFee(){return Number(getPrices().huller)||500}
-function togglePass(){var p=document.getElementById('adminPass');p.type=p.type==='password'?'text':'password'}
-function loadLogo(){try{let l=localStorage.getItem('kigambo_logo');['topLogo','loginLogo','dashLogo','dashLogoM'].forEach(id=>{let im=document.getElementById(id);if(im){if(l){im.src=l;im.style.display='block'}else im.style.display='none'}})}catch(e){}}
-function handleRegisterPhoto(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{tempRegisterPhoto=r.result;let im=document.getElementById('rPhotoPreview');im.src=r.result;im.style.display='block'};r.readAsDataURL(f)}
-function handleEditPhoto(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{tempEditPhoto=r.result;let im=document.getElementById('ePhotoPreview');im.src=r.result;im.style.display='block'};r.readAsDataURL(f)}
-function uploadLogo(e){if(!currentUser||currentUser.phone!=='developer'){document.getElementById('logoMsg').innerText='Not allowed';return}let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{localStorage.setItem('kigambo_logo',r.result);loadLogo();document.getElementById('logoMsg').innerText='✅ Saved';autoSync()}catch(err){document.getElementById('logoMsg').innerText='Too big'}};r.readAsDataURL(f)}
-function removeLogo(){localStorage.removeItem('kigambo_logo');loadLogo();document.getElementById('logoMsg').innerText='Removed';autoSync()}
-function savePrices(){let p={share:Number(document.getElementById('sharePriceInput').value)||20000,huller:Number(document.getElementById('hullerFeeInput').value)||500};localStorage.setItem('kigambo_prices',JSON.stringify(p));document.getElementById('priceMsg').innerText='✅ Saved';render();autoSync()}
-function setDashboard(d){if(currentUser&&currentUser.role==='coop')d=currentUser.coop;currentDash=d;document.getElementById('dashLabel').innerText=d;let sel=document.getElementById('dashCoopSelect');if(sel)sel.value=d;['tab1','tab2','tabAll'].forEach(id=>{let el=document.getElementById(id);if(el)el.classList.remove('active')});if(d==='KIGAMBO 1')document.getElementById('tab1').classList.add('active');if(d==='KIGAMBO 2')document.getElementById('tab2').classList.add('active');if(d==='ALL')document.getElementById('tabAll').classList.add('active');render()}
-function setKill(w,on){if(!currentUser||currentUser.phone!=='developer'){document.getElementById('killMsg').innerText='Not allowed';return}if(on&&!confirm('Turn ON?'))return;setKillStore(w,on);updateKillUI();document.getElementById('killMsg').innerText=on?'⛔ ON':'✅ OFF';autoSync()}
-function updateKillUI(){let s=isSystemKilled(),k1=getKill('k1'),k2=getKill('k2');document.getElementById('killSystemStatus').innerText=s?'ON':'OFF';document.getElementById('killK1Status').innerText=k1?'ON':'OFF';document.getElementById('killK2Status').innerText=k2?'ON':'OFF';document.getElementById('devKillSystem').innerText=s?'ON':'OFF';document.getElementById('devKillK1').innerText=k1?'ON':'OFF';document.getElementById('devKillK2').innerText=k2?'ON':'OFF'}
-function showKilled(r){document.getElementById('loginBox').style.display='none';document.getElementById('dashBox').classList.add('hidden');document.getElementById('killBox').classList.remove('hidden');document.getElementById('killReason').innerText=r||'Contact Developer.'}
-function doLogout(){myAdmin=null;currentUser=null;currentMember=null;document.getElementById('dashBox').classList.add('hidden');document.getElementById('killBox').classList.add('hidden');document.getElementById('loginBox').style.display='block';document.getElementById('loginPhone').value='';document.getElementById('adminPass').value='';document.getElementById('loginMsg').innerText='Logged out'}
-function toggleEdit(){let b=document.getElementById('editBox');b.classList.toggle('open');if(b.classList.contains('open')){let m=all.find(x=>x.phone===selectedPhone);if(m){document.getElementById('eName').value=m.name;document.getElementById('eEmail').value=m.email||'';document.getElementById('ePhone').value=m.phone;document.getElementById('eVillage').value=m.village||'';document.getElementById('eNin').value=m.nin||'';renderCoopSelectors();document.getElementById('eCoop').value=m.coop||'KIGAMBO 1';document.getElementById('ePass').value=m.password||'';document.getElementById('eIdLabel').innerText=getMemberId(m);document.getElementById('eCoopIdLabel').innerText=getCoopIdOf(m);tempEditPhoto='';let ph=getPhoto(m),pv=document.getElementById('ePhotoPreview');if(ph){pv.src=ph;pv.style.display='block'}else pv.style.display='none'}}}
-function saveEdit(){let m=all.find(x=>x.phone===selectedPhone);if(!m)return;let np=document.getElementById('ePhone').value.trim();if(!np){document.getElementById('editMsg').innerText='Phone needed';return}let oldId=getMemberId(m);m.name=document.getElementById('eName').value.trim()||m.name;m.email=document.getElementById('eEmail').value.trim();m.phone=np;m.village=document.getElementById('eVillage').value.trim();m.nin=document.getElementById('eNin').value.trim();m.coop=document.getElementById('eCoop').value;m.memberId=oldId;m.id=oldId;m.coopId=getCoopId(m.coop);let nPass=document.getElementById('ePass').value.trim();if(nPass)m.password=nPass;if(tempEditPhoto){m.idPhoto=tempEditPhoto;m.photo=tempEditPhoto}m.updatedAt=Date.now();selectedPhone=np;localStorage.setItem('kigambo_members',JSON.stringify(all));addActivity('✏️ Edited '+m.name+' ('+oldId+')',m.coop);document.getElementById('editMsg').innerText='✅ Saved - ID kept: '+oldId;render();openMember(np);autoSync()}
-function openPanel(id){document.querySelectorAll('.sub-panel').forEach(e=>e.classList.remove('open'));let el=document.getElementById(id);if(el)el.classList.add('open');if(id==='panel-register'){renderCoopSelectors();updateNextId()}if(id==='panel-create-coop'||id==='panel-create-coop2')renderCoopSelectors()}
-function closePanels(){document.querySelectorAll('.sub-panel').forEach(e=>e.classList.remove('open'))}
-function showSection(id,btn){if(currentUser&&currentUser.role==='member')return;closePanels();['dash','members','huller','loans','reports','settings'].forEach(s=>{let el=document.getElementById('sec-'+s);if(el)el.classList.toggle('hidden',s!==id)});if(btn){document.querySelectorAll('.bottomnav button').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}if(id==='members'){renderCoopSelectors();updateNextId()}if(id==='settings')renderCoopSelectors()}
-function forceClose(){document.getElementById('popup').classList.add('hidden')}
-function addActivity(t,coop){let a=getActivity();a.push({text:t,coop:coop||'KIGAMBO 1',date:todayStr(),by:currentUser?currentUser.name:'Admin',ts:Date.now()});localStorage.setItem('kigambo_activity',JSON.stringify(a))}function topSyncClick(){if(currentUser){syncBoth(false)}else{syncBeforeLogin()}}
-async function syncBeforeLogin(){
-  let codeEl=document.getElementById('syncCodeLogin')||document.getElementById('syncCodeInput');
-  let code=(codeEl?codeEl.value.trim():'KIGAMBO-2026')||'KIGAMBO-2026';
-  code=code.replace(/[^a-zA-Z0-9-_]/g,'-');
-  let msg=document.getElementById('loginSyncMsg');
-  if(msg)msg.innerText='⏳ Syncing '+code+'...';
-  if(!window._fb){if(msg)msg.innerText='❌ Firebase not ready, wait 2 sec and try again';return}
-  if(isSyncing){if(msg)msg.innerText='Already syncing...';return}
-  isSyncing=true;
-  try{
-    let snap=await window._fb.get(window._fb.ref(window._fb.db,'kigambo/'+code));
-    if(!snap.exists()){if(msg)msg.innerText='❌ No data for code '+code+' - check code';isSyncing=false;return}
-    let remote=snap.val();
-    let lm=getMembers(),la=getAdmins(),lac=getActivity();
-    let mm=lm; if(remote.members) mm=mergeMembers(lm,remote.members);
-    let am={}; la.forEach(a=>am[a.phone]=a); (remote.admins||[]).forEach(a=>{if(!am[a.phone])am[a.phone]=a}); let ma=Object.values(am);
-    let mac=lac; if(remote.activity) mac=mergeActivity(lac,remote.activity);
-    all=mm; fixMemberIds();
-    localStorage.setItem('kigambo_members',JSON.stringify(mm));
-    localStorage.setItem('kigambo_admins',JSON.stringify(ma));
-    localStorage.setItem('kigambo_activity',JSON.stringify(mac));
-    if(remote.coops&&Array.isArray(remote.coops)&&remote.coops.length) saveCoops(remote.coops);
-    if(remote.prices) localStorage.setItem('kigambo_prices',JSON.stringify(remote.prices));
-    if(remote.killSystem) setKillStore('system',remote.killSystem==='ON');
-    if(remote.killK1) setKillStore('k1',remote.killK1==='ON');
-    if(remote.killK2) setKillStore('k2',remote.killK2==='ON');
-    let syncInput=document.getElementById('syncCodeInput'); if(syncInput) syncInput.value=code;
-    renderCoopSelectors(); render();
-    if(msg)msg.innerText='✅ Synced before login - Members: '+mm.length+' • Admins: '+ma.length+' • Now Login';
-    alert('✅ Synced! Members: '+mm.length+' • Admins: '+ma.length+'\nNow enter your Email/Phone + Password to Login.');
-  }catch(e){ if(msg)msg.innerText='❌ '+e.message; }
-  isSyncing=false;
+let members = JSON.parse(localStorage.getItem('kigambo_members')||'[]');
+let savings = JSON.parse(localStorage.getItem('kigambo_savings')||'[]');
+let loans = JSON.parse(localStorage.getItem('kigambo_loans')||'[]');
+
+function saveAll(){
+localStorage.setItem('kigambo_members',JSON.stringify(members));
+localStorage.setItem('kigambo_savings',JSON.stringify(savings));
+localStorage.setItem('kigambo_loans',JSON.stringify(loans));
+updateStats();
 }
-function doLogin(){let login=document.getElementById('loginPhone').value.trim().toLowerCase(),pass=document.getElementById('adminPass').value.trim(),msg=document.getElementById('loginMsg');if(!login||!pass){msg.innerText='Enter Email/Phone + Password';return}if(login==='developer'){let dp=localStorage.getItem('kigambo_dev_pass')||'Kigambo@2026';if(pass===dp){showDash({name:'Developer',phone:'developer',email:'developer@kigambo.com',role:'dev',coop:'ALL'});return}else{msg.innerText='Wrong password';return}}let admins=getAdmins(),found=admins.find(a=>(a.email||'').toLowerCase()===login||(a.phone||'')===login);if(found){if((found.password||'')!==pass){msg.innerText='Wrong password.';return}let u={name:found.name,phone:found.phone,email:found.email,role:found.role||'coop',coop:found.coop||'KIGAMBO 1'};let kr=checkKillForUser(u);if(kr){showKilled('⛔ '+kr);msg.innerText='⛔ Disabled.';return}showDash(u);return}let mem=getMembers().find(m=>(m.phone||'')===login||(m.email||'').toLowerCase()===login||getMemberId(m).toLowerCase()===login);if(mem){if((mem.password||'')!==pass){msg.innerText='Wrong password.';return}let u={name:mem.name,phone:mem.phone,email:mem.email,role:'member',coop:mem.coop};let kr=checkKillForUser(u);if(kr){showKilled('⛔ '+kr);msg.innerText='⛔ Disabled.';return}showMemberDash(mem);return}msg.innerText='Account not found. Press SYNC BEFORE LOGIN first, then try again.'}
-function showMemberDash(mem){currentMember=mem;currentUser={name:mem.name,phone:mem.phone,email:mem.email,role:'member',coop:mem.coop};document.getElementById('loginBox').style.display='none';document.getElementById('killBox').classList.add('hidden');document.getElementById('dashBox').classList.remove('hidden');document.getElementById('topUser').innerText=mem.name;document.getElementById('sec-member-dash').classList.remove('hidden');document.getElementById('sec-dash').classList.add('hidden');['sec-members','sec-huller','sec-loans','sec-reports','sec-settings'].forEach(s=>document.getElementById('sec-'+s).classList.add('hidden'));document.getElementById('bottomNav').style.display='none';renderMemberDash();loadLogo()}
-function renderMemberDash(){let m=all.find(x=>x.phone===currentMember.phone)||currentMember;if(!m)return;currentMember=m;let kr=checkKillForUser({role:'member',coop:m.coop,phone:m.phone});if(kr){showKilled('⛔ '+kr);return}document.getElementById('memberNameTop').innerText=m.name;document.getElementById('mId').innerText=getMemberId(m);document.getElementById('mCoopId').innerText=getCoopIdOf(m);document.getElementById('mIdBadge').innerText=getMemberId(m);document.getElementById('mCoopIdBadge').innerText='Coop ID: '+getCoopIdOf(m);document.getElementById('mName').innerText=m.name;document.getElementById('mPhone').innerText=m.phone;document.getElementById('mCoop').innerText=m.coop||'';document.getElementById('mVillage').innerText=m.village||'';let ph=getPhoto(m),im=document.getElementById('mIdPhoto');if(ph){im.src=ph;im.style.display='block'}else im.style.display='none';document.getElementById('mSavings').innerText=(m.savings||0).toLocaleString();document.getElementById('mShares').innerText=m.shares||0;document.getElementById('mCapital').innerText=((m.shares||0)*getSharePrice()).toLocaleString();document.getElementById('mCherry').innerText=(m.coffee||0)+' Kg';document.getElementById('mClean').innerText=(m.cleanCoffee||0)+' Kg';let ld=document.getElementById('mLoanDetail');if((m.loanTotal||0)>0){let rem=(m.loanTotal||0)-(m.loanPaid||0),st=rem<=0?'✅ FINISHED':(m.loanPaid||0)>=(m.loanMiddle||0)?'🟢 MIDDLE Paid - Now Pay FINAL':'🟡 Pay MIDDLE First';ld.innerHTML='Total: <b>'+(m.loanTotal||0).toLocaleString()+'</b> • Paid: '+(m.loanPaid||0).toLocaleString()+' • Remaining: <b>'+rem.toLocaleString()+'</b><br>MIDDLE: '+(m.loanMiddle||0).toLocaleString()+' Due: '+(m.loanDueMiddle||'')+'<br>FINAL: '+(m.loanFinal||0).toLocaleString()+' Due: '+(m.loanDueFinal||'')+'<br>Status: <b>'+st+'</b>'}else ld.innerHTML='No active loan';let acts=getActivity().filter(a=>a.text.includes(m.name)).slice(-10).reverse();document.getElementById('mActivity').innerHTML=acts.map(a=>'<div style="padding:8px 2px;border-bottom:1px solid #eee;font-size:13px;">'+fmtDate(a.date)+' - '+a.text+'</div>').join('')||'No activity yet'}
-function showMemberReceipt(){let m=currentMember;if(!m)return;let box=document.getElementById('mReceiptBox');box.style.display='block';box.innerText='KIGAMBO COOP - MY RECEIPT\nDate: '+fmtDate(todayStr())+'\nMember ID: '+getMemberId(m)+'\nCoop ID: '+getCoopIdOf(m)+'\nMember: '+m.name+'\nPhone: '+m.phone+'\nCoop: '+m.coop+'\n------------------------\nSavings: '+(m.savings||0).toLocaleString()+'\nShares: '+(m.shares||0)+' (Capital '+((m.shares||0)*getSharePrice()).toLocaleString()+')\nCherry: '+(m.coffee||0)+' Kg\nClean: '+(m.cleanCoffee||0)+' Kg\nHuller Fee: '+(m.hullerFee||0).toLocaleString()+'\nLoan Total: '+(m.loanTotal||0).toLocaleString()+'\nLoan Paid: '+(m.loanPaid||0).toLocaleString()+'\nRemaining: '+((m.loanTotal||0)-(m.loanPaid||0)).toLocaleString()+'\n------------------------\nThank you!'}
-function showDash(a){myAdmin=a;currentUser=a;currentMember=null;let kr=checkKillForUser(a);if(kr){showKilled('⛔ '+kr);return}document.getElementById('loginBox').style.display='none';document.getElementById('killBox').classList.add('hidden');document.getElementById('dashBox').classList.remove('hidden');document.getElementById('sec-member-dash').classList.add('hidden');document.getElementById('sec-dash').classList.remove('hidden');document.getElementById('bottomNav').style.display='flex';document.getElementById('topUser').innerText=a.name||'Admin';document.getElementById('roleBadge').innerText=a.role==='dev'?'Developer':a.role==='main'?'Main Admin':a.coop||'KIGAMBO 1';document.getElementById('devExtra').classList.toggle('hidden',a.role!=='dev');document.getElementById('coopSwitchCard').style.display=a.role==='coop'?'none':'block';document.getElementById('btnLogo').style.display=a.role==='dev'?'block':'none';document.getElementById('btnKill').style.display=a.role==='dev'?'block':'none';document.getElementById('btnPrice').style.display=a.role==='dev'?'block':'none';document.getElementById('btnCreateAdmin').style.display=(a.role==='dev'||a.role==='main')?'block':'none';if(a.role==='dev'||a.role==='main')currentDash='ALL';else if(a.role==='coop')currentDash=a.coop;all=getMembers();fixMemberIds();let rm=document.getElementById('reportMonth');if(rm&&!rm.value)rm.value=new Date().toISOString().slice(0,7);document.getElementById('sharePriceInput').value=getSharePrice();document.getElementById('hullerFeeInput').value=getHullerFee();renderCoopSelectors();setDashboard(currentDash);showSection('dash');render();loadLogo();updateKillUI();document.getElementById('devAdminCount').innerText=getAdmins().length;document.getElementById('devMemberCount').innerText=all.length;setTimeout(()=>{syncBoth(true)},800)}
-function changeMyPassword(){let o=document.getElementById('oldPass').value.trim(),n=document.getElementById('newPass').value.trim(),c=document.getElementById('confirmPass').value.trim(),m=document.getElementById('changePassMsg');if(!o||!n||!c){m.innerText='Fill all 3';return}if(n!==c){m.innerText='Do not match';return}if(currentUser&&currentUser.phone==='developer'){if(o!==(localStorage.getItem('kigambo_dev_pass')||'Kigambo@2026')){m.innerText='Old password wrong';return}localStorage.setItem('kigambo_dev_pass',n);m.innerText='✅ Changed';autoSync();return}let admins=getAdmins(),idx=admins.findIndex(a=>(a.phone||'')===(currentUser.phone||'')||(a.email||'').toLowerCase()===(currentUser.email||'').toLowerCase());if(idx===-1){m.innerText='Account not found';return}if((admins[idx].password||'')!==o){m.innerText='Old password wrong';return}admins[idx].password=n;localStorage.setItem('kigambo_admins',JSON.stringify(admins));m.innerText='✅ Changed';autoSync()}
-function doCreateAdmin(){let name=document.getElementById('aName').value.trim(),phone=document.getElementById('aPhone').value.trim(),pass=document.getElementById('aPass').value.trim(),email=document.getElementById('aEmail').value.trim(),msg=document.getElementById('createMsg');if(!name||!phone||!pass){msg.innerText='Fill Name + Phone + Password';return}let admins=getAdmins();if(admins.find(a=>(a.phone||'')===phone)){msg.innerText='Phone already exists';return}admins.push({name:name,email:email,phone:phone,password:pass,role:document.getElementById('aRole').value,coop:document.getElementById('aCoop').value});localStorage.setItem('kigambo_admins',JSON.stringify(admins));msg.innerText='✅ Created: '+name;renderAdmins();autoSync()}
-function renderAdmins(){let admins=getAdmins();document.getElementById('adminList').innerHTML=admins.map(a=>'<div style="padding:8px 0;border-bottom:1px solid #eee;font-size:13px;">'+a.name+' - '+(a.email||'')+' / '+(a.phone||'')+' - '+(a.role||'')+'</div>').join('')||'No admins yet'}
-function visibleMembers(){let b=all;if(currentUser&&currentUser.role==='coop')b=b.filter(m=>(m.coop||'KIGAMBO 1')===currentUser.coop);if(currentDash==='ALL')return b;return b.filter(m=>(m.coop||'KIGAMBO 1')===currentDash)}
-function doRegister(){let name=document.getElementById('rName').value.trim(),phone=document.getElementById('rPhone').value.trim(),msg=document.getElementById('regMsg');if(!name||!phone){msg.innerText='Enter Name + Phone';return}if(all.find(m=>m.phone===phone)){msg.innerText='Phone already exists';return}let coop=document.getElementById('rCoop').value;if(myAdmin&&myAdmin.role==='coop')coop=myAdmin.coop;let nid=generateMemberId(coop),cid=getCoopId(coop),m={id:nid,memberId:nid,coopId:cid,name:name,email:document.getElementById('rEmail').value.trim(),phone:phone,village:document.getElementById('rVillage').value.trim(),nin:document.getElementById('rNin').value.trim(),coop:coop,savings:0,shares:0,coffee:0,cleanCoffee:0,hullerFee:0,loan:0,loanTotal:0,loanPaid:0,loanPrincipal:0,loanInterest:0,loanMiddle:0,loanFinal:0,loanDueMiddle:'',loanDueFinal:'',loanMonths:0,password:document.getElementById('rPass').value.trim(),idPhoto:tempRegisterPhoto||'',photo:tempRegisterPhoto||'',updatedAt:Date.now()};all.push(m);localStorage.setItem('kigambo_members',JSON.stringify(all));addActivity('➕ Registered '+name+' ('+nid+')',m.coop);msg.style.color='#16a34a';msg.innerText='✅ Registered '+name+' - ID: '+nid+' - Coop ID: '+cid;['rName','rEmail','rPhone','rVillage','rNin','rPass'].forEach(id=>document.getElementById(id).value='');document.getElementById('rPhoto').value='';document.getElementById('rPhotoCam').value='';document.getElementById('rPhotoPreview').style.display='none';tempRegisterPhoto='';render();updateNextId();autoSync()}
-function getSyncCode(){return (document.getElementById('syncCodeInput').value.trim()||'KIGAMBO-2026').replace(/[^a-zA-Z0-9-_]/g,'-')}
-function mergeMembers(l,r){let map={};l.forEach(m=>map[m.phone]=m);r.forEach(m=>{let o=map[m.phone];if(!o)map[m.phone]=m;else{let mg={...o,...m};if(!mg.memberId)mg.memberId=o.memberId||o.id;if(!mg.id)mg.id=mg.memberId;if(!mg.coopId)mg.coopId=o.coopId||getCoopId(o.coop||'KIGAMBO 1');if(!mg.idPhoto&&o.idPhoto)mg.idPhoto=o.idPhoto;if(!mg.photo&&o.photo)mg.photo=o.photo;if(!mg.password&&o.password)mg.password=o.password;if((m.updatedAt||0)<(o.updatedAt||0))mg={...m,...o};map[m.phone]=mg}});return Object.values(map)}
-function mergeActivity(l,r){let s=new Set(l.map(a=>a.ts+'|'+a.text)),out=[...l];r.forEach(a=>{let k=a.ts+'|'+a.text;if(!s.has(k)){out.push(a);s.add(k)}});return out.sort((a,b)=>(a.ts||0)-(b.ts||0))}
-async function syncBoth(silent){if(isSyncing)return;if(!window._fb){if(!silent)document.getElementById('syncMsg').innerText='Not ready';return}isSyncing=true;let msg=document.getElementById('syncMsg'),st=document.getElementById('syncStatus');if(!silent&&msg)msg.innerText='⏳ Syncing...';if(st)st.innerText='⏳ Syncing...';try{let code=getSyncCode(),snap=await window._fb.get(window._fb.ref(window._fb.db,'kigambo/'+code)),lm=getMembers(),la=getAdmins(),lac=getActivity(),lp=getPrices(),remote=snap.exists()?snap.val():null,mm=lm,ma=la,mac=lac;if(remote){if(remote.members)mm=mergeMembers(lm,remote.members);let am={};la.forEach(a=>am[a.phone]=a);(remote.admins||[]).forEach(a=>{if(!am[a.phone])am[a.phone]=a});ma=Object.values(am);if(remote.activity)mac=mergeActivity(lac,remote.activity);if(remote.coops){try{let rc=remote.coops;if(Array.isArray(rc)&&rc.length)saveCoops(rc)}catch(e){}}if(remote.killSystem)setKillStore('system',remote.killSystem==='ON');if(remote.killK1)setKillStore('k1',remote.killK1==='ON');if(remote.killK2)setKillStore('k2',remote.killK2==='ON');updateKillUI();let kr=checkKillForUser(currentUser);if(kr&&currentUser&&currentUser.phone!=='developer'){showKilled('⛔ '+kr);isSyncing=false;return}}all=mm;fixMemberIds();localStorage.setItem('kigambo_members',JSON.stringify(mm));localStorage.setItem('kigambo_admins',JSON.stringify(ma));localStorage.setItem('kigambo_activity',JSON.stringify(mac));let data={members:mm,admins:ma,activity:mac,coops:getCoops(),prices:lp,killSystem:getKill('system')?'ON':'OFF',killK1:getKill('k1')?'ON':'OFF',killK2:getKill('k2')?'ON':'OFF',devPass:localStorage.getItem('kigambo_dev_pass')||'Kigambo@2026',updatedAt:new Date().toISOString(),updatedBy:currentUser?currentUser.name:'Admin'};await window._fb.set(window._fb.ref(window._fb.db,'kigambo/'+code),data);renderCoopSelectors();render();if(currentUser&&currentUser.role==='member')renderMemberDash();if(!silent&&msg)msg.innerText='✅ Synced - '+mm.length;if(st)st.innerText='● Last Sync: '+new Date().toLocaleTimeString()}catch(e){if(!silent&&msg)msg.innerText='❌ '+e.message;if(st)st.innerText='❌ Sync failed'}isSyncing=false}
-function autoSync(){if(!window._fb)return;clearTimeout(window._autoT);window._autoT=setTimeout(()=>{syncBoth(true)},1200)}
-function downloadBackup(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({members:getMembers(),admins:getAdmins(),activity:getActivity(),prices:getPrices(),coops:getCoops()},null,2)],{type:'application/json'}));a.download='KIGAMBO-BACKUP-'+todayStr()+'.json';a.click()}
-function importBackup(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(d.members){all=d.members;localStorage.setItem('kigambo_members',JSON.stringify(all))}if(d.admins)localStorage.setItem('kigambo_admins',JSON.stringify(d.admins));if(d.activity)localStorage.setItem('kigambo_activity',JSON.stringify(d.activity));if(d.coops)saveCoops(d.coops);renderCoopSelectors();render();alert('✅ Imported');autoSync()}catch(err){alert('Invalid file')}};r.readAsText(f)}
-function openMember(phone){selectedPhone=phone;let m=all.find(x=>x.phone===phone);if(!m)return;document.getElementById('editBox').classList.remove('open');document.getElementById('pName').innerText=m.name;document.getElementById('pId').innerText=getMemberId(m);document.getElementById('pCoopId').innerText=getCoopIdOf(m);document.getElementById('pIdBadge').innerText=getMemberId(m);document.getElementById('pCoopIdBadge').innerText='Coop ID: '+getCoopIdOf(m);let ph=getPhoto(m),pim=document.getElementById('pIdPhoto');if(ph){pim.src=ph;pim.style.display='block'}else pim.style.display='none';document.getElementById('pPhone').innerText=m.phone;document.getElementById('pEmail').innerText=m.email||'';document.getElementById('pVillage').innerText=m.village||'';document.getElementById('pNin').innerText=m.nin||'';document.getElementById('pCoop').innerText=m.coop||'';document.getElementById('pPass').innerText=m.password?'••••'+(m.password||'').slice(-2):'No password';document.getElementById('pSavings').innerText=(m.savings||0).toLocaleString();document.getElementById('pShares').innerText=m.shares||0;document.getElementById('pCapital').innerText=((m.shares||0)*getSharePrice()).toLocaleString();document.getElementById('pCoffee').innerText=(m.coffee||0)+' Kg';document.getElementById('pClean').innerText=(m.cleanCoffee||0)+' Kg';document.getElementById('pFee').innerText=(m.hullerFee||0).toLocaleString();document.getElementById('pLoan').innerText=(m.loanTotal||m.loan||0).toLocaleString();document.getElementById('pLoanPaid').innerText=(m.loanPaid||0).toLocaleString();document.getElementById('pLoanRemain').innerText=((m.loanTotal||m.loan||0)-(m.loanPaid||0)).toLocaleString();let ld=document.getElementById('loanDetail');if((m.loanTotal||0)>0){let rem=(m.loanTotal||0)-(m.loanPaid||0),st=rem<=0?'✅ FINISHED':(m.loanPaid||0)>=(m.loanMiddle||0)?'🟢 MIDDLE Paid - Now Pay FINAL':'🟡 Pay MIDDLE First';ld.innerHTML='<b>💳 Loan 50/50</b><br>Principal: '+(m.loanPrincipal||0).toLocaleString()+' • Interest: '+(m.loanInterest||0).toLocaleString()+' • Months: '+(m.loanMonths||0)+'<br>MIDDLE: <b>'+(m.loanMiddle||0).toLocaleString()+'</b> Due: '+(m.loanDueMiddle||'')+'<br>FINAL: <b>'+(m.loanFinal||0).toLocaleString()+'</b> Due: '+(m.loanDueFinal||'')+'<br>Status: <b>'+st+'</b>'}else ld.innerHTML='No active loan';document.getElementById('receiptBox').style.display='none';document.getElementById('popup').classList.remove('hidden');document.getElementById('popupMsg').innerText=''}
-function editAction(type){let amt=Number(document.getElementById('editAmt').value)||0,clean=Number(document.getElementById('editClean').value)||0,m=all.find(x=>x.phone===selectedPhone);if(!m)return;let msg=document.getElementById('popupMsg');if(type!=='huller'&&amt<=0){msg.innerText='Enter Amount / Kg';return}if(type==='huller'&&clean<=0){msg.innerText='Enter Clean Kg';return}if(type==='savings'){m.savings=(m.savings||0)+amt;addActivity('💰 Savings +'+amt.toLocaleString()+' - '+m.name+' ('+getMemberId(m)+')',m.coop)}if(type==='shares'){m.shares=(m.shares||0)+amt;addActivity('📈 Shares +'+amt+' - '+m.name+' ('+getMemberId(m)+')',m.coop)}if(type==='coffee'){m.coffee=(m.coffee||0)+amt;addActivity('🍒 Cherry +'+amt+' Kg - '+m.name+' ('+getMemberId(m)+')',m.coop)}if(type==='huller'){let fee=clean*getHullerFee();m.cleanCoffee=(m.cleanCoffee||0)+clean;m.hullerFee=(m.hullerFee||0)+fee;addActivity('🏭 Huller '+clean+' Kg Clean, Fee '+fee.toLocaleString()+' - '+m.name+' ('+getMemberId(m)+')',m.coop)}if(type==='loan'){let rate=Number(document.getElementById('editInterest').value)||10,months=Number(document.getElementById('editMonths').value)||6,interest=Math.round(amt*rate*months/100),total=amt+interest;m.loanPrincipal=(m.loanPrincipal||0)+amt;m.loanInterest=(m.loanInterest||0)+interest;m.loanTotal=(m.loanTotal||0)+total;m.loan=m.loanTotal;m.loanMonths=months;m.loanMiddle=Math.round(total/2);m.loanFinal=total-m.loanMiddle;m.loanDueMiddle=addMonths(todayStr(),Math.ceil(months/2));m.loanDueFinal=addMonths(todayStr(),months);addActivity('💳 Loan '+amt.toLocaleString()+' + Interest '+interest.toLocaleString()+' = Total '+total.toLocaleString()+' - '+m.name+' ('+getMemberId(m)+')',m.coop)}if(type==='repay'){m.loanPaid=(m.loanPaid||0)+amt;addActivity('💵 Repay Loan '+amt.toLocaleString()+' - '+m.name+' ('+getMemberId(m)+')',m.coop)}m.updatedAt=Date.now();localStorage.setItem('kigambo_members',JSON.stringify(all));openMember(selectedPhone);render();msg.style.color='#16a34a';msg.innerText='✅ Saved';document.getElementById('editAmt').value='';document.getElementById('editClean').value='';autoSync()}
-function showReceipt(){let m=all.find(x=>x.phone===selectedPhone);if(!m)return;let box=document.getElementById('receiptBox');box.style.display='block';box.innerText='KIGAMBO COOP - RECEIPT\nDate: '+fmtDate(todayStr())+'\nMember ID: '+getMemberId(m)+'\nCoop ID: '+getCoopIdOf(m)+'\nMember: '+m.name+'\nPhone: '+m.phone+'\nCoop: '+m.coop+'\n------------------------\nSavings: '+(m.savings||0).toLocaleString()+'\nShares: '+(m.shares||0)+' (Capital '+((m.shares||0)*getSharePrice()).toLocaleString()+')\nCherry: '+(m.coffee||0)+' Kg\nClean: '+(m.cleanCoffee||0)+' Kg\nHuller Fee: '+(m.hullerFee||0).toLocaleString()+'\nLoan Total: '+(m.loanTotal||0).toLocaleString()+'\nLoan Paid: '+(m.loanPaid||0).toLocaleString()+'\nRemaining: '+((m.loanTotal||0)-(m.loanPaid||0)).toLocaleString()+'\n------------------------\nThank you!'}
-function deleteMember(){if(!confirm('Delete?'))return;all=all.filter(m=>m.phone!==selectedPhone);localStorage.setItem('kigambo_members',JSON.stringify(all));forceClose();render();autoSync()}
-function exportCSV(){if(!all.length)return alert('No members');let h='MemberID,CoopID,Name,Phone,Email,Village,NIN,Coop,Savings,Shares,Capital,Cherry,Clean,HullerFee,LoanTotal,LoanPaid,Remaining\n',rows=all.map(m=>[getMemberId(m),getCoopIdOf(m),m.name,m.phone,m.email,m.village,m.nin,m.coop,m.savings,m.shares,(m.shares||0)*getSharePrice(),m.coffee,m.cleanCoffee,m.hullerFee,m.loanTotal,m.loanPaid,(m.loanTotal||0)-(m.loanPaid||0)].join(',')).join('\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([h+rows],{type:'text/csv'}));a.download='KIGAMBO-'+todayStr()+'.csv';a.click()}
-function generateMonthlyReport(){let month=document.getElementById('reportMonth').value;if(!month){document.getElementById('monthlyReportDiv').innerText='Pick month';return}let acts=getActivity().filter(a=>(a.date||'').startsWith(month)),vis=visibleMembers(),sav=vis.reduce((s,m)=>s+(Number(m.savings)||0),0),sh=vis.reduce((s,m)=>s+(Number(m.shares)||0),0),cherry=vis.reduce((s,m)=>s+(Number(m.coffee)||0),0);document.getElementById('monthlyReportDiv').innerHTML='<b>Report '+month+' - '+currentDash+'</b><br>Members: '+vis.length+' • Savings: '+sav.toLocaleString()+' • Shares: '+sh+' • Cherry: '+cherry+' Kg<br>Activities: '+acts.length+'<br><br>'+acts.map(a=>fmtDate(a.date)+' - '+a.text).join('<br>')}
-function render(){if(currentUser&&currentUser.role==='member'){renderMemberDash();return}let kr=checkKillForUser(currentUser);if(kr&&currentUser&&currentUser.phone!=='developer'){showKilled('⛔ '+kr);return}let vis=visibleMembers(),q=(document.getElementById('search')?document.getElementById('search').value:'').toLowerCase();document.getElementById('tMembers').innerText=vis.length;let sav=vis.reduce((s,m)=>s+(Number(m.savings)||0),0);document.getElementById('tSavings').innerText=sav.toLocaleString();let sh=vis.reduce((s,m)=>s+(Number(m.shares)||0),0);document.getElementById('tShares').innerText=sh;document.getElementById('tCapital').innerText=(sh*getSharePrice()).toLocaleString();let cherry=vis.reduce((s,m)=>s+(Number(m.coffee)||0),0);document.getElementById('tCherry').innerText=cherry+' Kg';let clean=vis.reduce((s,m)=>s+(Number(m.cleanCoffee)||0),0);document.getElementById('hClean').innerText=clean;let loanT=vis.reduce((s,m)=>s+(Number(m.loanTotal||m.loan)||0),0);document.getElementById('tLoansTotal').innerText=loanT.toLocaleString();let loanP=vis.reduce((s,m)=>s+(Number(m.loanPaid)||0),0);document.getElementById('tLoansPaid').innerText=loanP.toLocaleString();document.getElementById('tLoansRemain').innerText=(loanT-loanP).toLocaleString();let allVis=all;if(currentUser&&currentUser.role==='coop')allVis=all.filter(m=>(m.coop||'KIGAMBO 1')===currentUser.coop);let listHtml=allVis.filter(m=>(m.name+' '+m.phone+' '+getMemberId(m)+' '+getCoopIdOf(m)).toLowerCase().includes(q)).map(m=>{let ph=getPhoto(m);return '<div class="member" onclick="openMember(\''+m.phone+'\')"><span style="display:flex;gap:10px;align-items:center;">'+(ph?'<img src="'+ph+'" style="width:36px;height:36px;border-radius:50%;object-fit:cover;">':'<span style="width:36px;height:36px;border-radius:50%;background:#e2e8f0;display:flex;align-items:center;justify-content:center;">👤</span>')+'<span><b>'+m.name+'</b><br><small>'+getMemberId(m)+' • '+getCoopIdOf(m)+' • '+m.phone+' • '+m.coop+'</small></span></span><span>💰 '+(m.savings||0).toLocaleString()+'<br><small>📈 '+(m.shares||0)+' shares</small></span></div>'}).join('');document.getElementById('list').innerHTML=listHtml||'No members yet';let hHtml=vis.filter(m=>(m.coffee||0)>0||(m.cleanCoffee||0)>0).map(m=>'<div style="padding:8px 0;border-bottom:1px solid #eee;font-size:13px;cursor:pointer;" onclick="openMember(\''+m.phone+'\')">'+getMemberId(m)+' - '+m.name+' - 🍒 '+(m.coffee||0)+' Kg • ☕ '+(m.cleanCoffee||0)+' Kg • Fee '+(m.hullerFee||0).toLocaleString()+'</div>').join('');document.getElementById('hullerList').innerHTML=hHtml||'No coffee yet';document.getElementById('hullerList2').innerHTML=hHtml||'No coffee yet';let lHtml=vis.filter(m=>(m.loanTotal||m.loan||0)>0).map(m=>{let rem=(m.loanTotal||0)-(m.loanPaid||0);return '<div style="padding:10px 0;border-bottom:1px solid #eee;font-size:13px;cursor:pointer;" onclick="openMember(\''+m.phone+'\')"><b>'+getMemberId(m)+' - '+m.name+'</b><br>Total '+(m.loanTotal||0).toLocaleString()+' • Paid '+(m.loanPaid||0).toLocaleString()+' • Remain '+rem.toLocaleString()+'<br><small>MIDDLE '+(m.loanMiddle||0).toLocaleString()+' Due '+(m.loanDueMiddle||'')+' • FINAL '+(m.loanFinal||0).toLocaleString()+' Due '+(m.loanDueFinal||'')+'</small></div>'}).join('');document.getElementById('loanList').innerHTML=lHtml||'No loans yet';document.getElementById('loanList2').innerHTML=lHtml||'No loans yet';let acts=getActivity(),fd=document.getElementById('filterDate')?document.getElementById('filterDate').value:'',filtered=acts.filter(a=>!fd||a.date===fd).slice().reverse(),byDate={};filtered.forEach(a=>{(byDate[a.date]=byDate[a.date]||[]).push(a)});let ah='';Object.keys(byDate).sort().reverse().forEach(d=>{ah+='<div class="dateHead">📅 '+fmtDate(d)+' • '+byDate[d].length+'</div>'+byDate[d].map(a=>'<div style="padding:8px 2px;border-bottom:1px solid #eee;font-size:13px;">'+a.text+'<br><small>'+(a.by||'')+'</small></div>').join('')});document.getElementById('activityLog').innerHTML=ah||'No activity yet';renderAdmins();updateKillUI()}
-loadLogo();renderCoopSelectors();showSection('dash');all=getMembers();fixMemberIds();if(isSystemKilled()){document.getElementById('loginBox').style.display='none';document.getElementById('killBox').classList.remove('hidden')}render();updateKillUI();updateNextId();
+
+function showSection(id,btn){
+document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+if(btn){document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}
+}
+
+function fmt(n){return Number(n||0).toLocaleString('en-UG');}
+
+function updateStats(){
+document.getElementById('totalMembers').textContent=members.length;
+let sTotal=savings.reduce((a,b)=>a+Number(b.amount||0),0);
+let lTotal=loans.reduce((a,b)=>a+Number(b.amount||0),0);
+document.getElementById('totalSavings').textContent=fmt(sTotal)+' UGX';
+document.getElementById('totalLoans').textContent=fmt(lTotal)+' UGX';
+document.getElementById('cashBalance').textContent=fmt(sTotal-lTotal)+' UGX';
+let rep=document.getElementById('reportBox');
+if(rep){rep.innerHTML='Members: <b>'+members.length+'</b><br>Total Savings: <b>'+fmt(sTotal)+' UGX</b><br>Total Loans: <b>'+fmt(lTotal)+' UGX</b><br>Balance: <b>'+fmt(sTotal-lTotal)+' UGX</b>';}
+}
+
+function addMember(){
+let name=document.getElementById('mName').value.trim();
+let phone=document.getElementById('mPhone').value.trim();
+let village=document.getElementById('mVillage').value;
+let idno=document.getElementById('mIdNo').value.trim();
+if(!name||!phone){alert('Please enter Name and Phone');return;}
+members.push({name:name,phone:phone,village:village,idno:idno,date:new Date().toLocaleDateString()});
+document.getElementById('mName').value='';document.getElementById('mPhone').value='';document.getElementById('mIdNo').value='';
+saveAll();renderMembers();renderDropdowns();alert('Member saved!');
+}
+
+function renderMembers(){
+let q=(document.getElementById('searchMember').value||'').toLowerCase();
+let tb=document.getElementById('memberList');tb.innerHTML='';
+members.filter(m=>(m.name+' '+m.phone).toLowerCase().includes(q)).forEach(m=>{
+tb.innerHTML+='<tr><td>'+m.name+'</td><td>'+m.phone+'</td><td>'+(m.village||'')+'</td></tr>';
+});
+}
+
+function renderDropdowns(){
+let s=document.getElementById('sMember');let l=document.getElementById('lMember');
+s.innerHTML='';l.innerHTML='';
+members.forEach((m,i)=>{
+s.innerHTML+='<option value="'+i+'">'+m.name+' - '+m.phone+'</option>';
+l.innerHTML+='<option value="'+i+'">'+m.name+' - '+m.phone+'</option>';
+});
+}
+  function addSavings(){
+if(members.length==0){alert('Add a member first');return;}
+let idx=document.getElementById('sMember').value;
+let amt=Number(document.getElementById('sAmount').value);
+let type=document.getElementById('sType').value;
+if(!amt||amt<=0){alert('Enter valid amount');return;}
+savings.push({member:members[idx].name,amount:amt,type:type,date:new Date().toLocaleDateString()});
+document.getElementById('sAmount').value='';
+saveAll();renderSavings();alert('Savings saved!');
+}
+
+function renderSavings(){
+let tb=document.getElementById('savingsList');tb.innerHTML='';
+savings.slice().reverse().forEach(s=>{
+tb.innerHTML+='<tr><td>'+s.member+'</td><td>'+fmt(s.amount)+'</td><td>'+s.type+'</td><td>'+s.date+'</td></tr>';
+});
+}
+
+function addLoan(){
+if(members.length==0){alert('Add a member first');return;}
+let idx=document.getElementById('lMember').value;
+let amt=Number(document.getElementById('lAmount').value);
+let intr=Number(document.getElementById('lInterest').value||10);
+if(!amt||amt<=0){alert('Enter valid amount');return;}
+let toPay=Math.round(amt+(amt*intr/100));
+loans.push({member:members[idx].name,amount:amt,interest:intr,toPay:toPay,status:'Active',date:new Date().toLocaleDateString()});
+document.getElementById('lAmount').value='';
+saveAll();renderLoans();alert('Loan given! To pay: '+fmt(toPay)+' UGX');
+}
+
+function renderLoans(){
+let tb=document.getElementById('loanList');tb.innerHTML='';
+loans.slice().reverse().forEach((l,i)=>{
+let realIdx=loans.length-1-i;
+tb.innerHTML+='<tr><td>'+l.member+'</td><td>'+fmt(l.amount)+'</td><td>'+fmt(l.toPay)+'</td><td><button onclick="payLoan('+realIdx+')" style="padding:4px 8px;border:none;background:#0a7a2e;color:white;border-radius:5px">'+l.status+'</button></td></tr>';
+});
+}
+
+function payLoan(i){
+if(loans[i].status=='Paid'){alert('Already paid');return;}
+loans[i].status='Paid';saveAll();renderLoans();alert('Loan marked as Paid');
+}
+
+function renderReports(){updateStats();}
+
+function exportData(){
+let data={members:members,savings:savings,loans:loans,exported:new Date().toString()};
+let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='kigambo-backup.json';a.click();
+alert('Backup downloaded!');
+}
+
+function clearAll(){
+if(!confirm('Delete ALL data? This cannot be undone.'))return;
+members=[];savings=[];loans=[];saveAll();renderMembers();renderSavings();renderLoans();renderDropdowns();
+  }
+  function topSyncClick(){
+let btn=document.getElementById('syncBtn');
+btn.textContent='SYNCING...';btn.disabled=true;
+document.getElementById('syncStatus').textContent='Syncing... please wait';
+setTimeout(function(){
+saveAll();
+renderMembers();renderSavings();renderLoans();renderDropdowns();updateStats();
+let now=new Date().toLocaleString();
+document.getElementById('syncStatus').textContent='Synced • Last Sync: '+now;
+localStorage.setItem('kigambo_lastSync',now);
+btn.textContent='↻ SYNC';btn.disabled=false;
+alert('SYNC Done! Data saved on this phone. Total Members: '+members.length);
+},800);
+}
+
+// Init on load
+renderMembers();renderSavings();renderLoans();renderDropdowns();updateStats();
+let last=localStorage.getItem('kigambo_lastSync');
+if(last){document.getElementById('syncStatus').textContent='Ready • Last Sync: '+last;}
 </script>
 </body>
-</html>
+  </html>
