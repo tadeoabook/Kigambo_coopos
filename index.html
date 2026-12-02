@@ -72,7 +72,8 @@ label{font-size:13px;font-weight:700;color:#facc15;display:block;margin-top:12px
 <button class="btn" onclick="doLogin()">Login →</button>
 <p id="loginMsg" style="color:#f87171;font-size:13px;min-height:18px;"></p>
 <p style="font-size:12px;color:#d1fae5;">Members: Use Phone / Email / Member ID (K1-001) + Member Password</p>
-</div></div><div id="dashBox" class="hidden"><div class="wrap"><div id="sec-member-dash" class="hidden">
+</div></div>
+<div id="dashBox" class="hidden"><div class="wrap"><div id="sec-member-dash" class="hidden">
 <div style="text-align:center;"><img id="dashLogoM" src="" class="logo-big" onerror="this.style.display='none'"><h2>KIGAMBO COOP</h2><p><span id="memberNameTop"></span></p><p><span class="id-badge" id="mIdBadge"></span> <span class="id-badge" id="mCoopIdBadge" style="background:#2563eb;color:#fff;"></span></p></div>
 <div class="card" style="text-align:center;"><img id="mIdPhoto" src="" class="id-photo" onerror="this.style.display='none'"><div class="row"><span>Member ID</span><span id="mId"></span></div><div class="row"><span>Coop ID</span><span id="mCoopId"></span></div><div class="row"><span>Name</span><span id="mName"></span></div><div class="row"><span>Phone</span><span id="mPhone"></span></div><div class="row"><span>Coop</span><span id="mCoop"></span></div><div class="row"><span>Village</span><span id="mVillage"></span></div></div>
 <div class="grid4"><div class="box m-green"><small>💰 My Savings</small><div id="mSavings">0</div></div><div class="box m-orange"><small>📈 My Shares</small><div id="mShares">0</div><small>Capital: <span id="mCapital">0</span></small></div><div class="box m-red"><small>🍒 My Cherry</small><div id="mCherry">0 Kg</div></div><div class="box m-blue"><small>☕ My Clean</small><div id="mClean">0 Kg</div></div></div>
@@ -116,7 +117,8 @@ label{font-size:13px;font-weight:700;color:#facc15;display:block;margin-top:12px
 </div>
 <div id="sec-huller" class="hidden"><div class="card"><b>🏭 Huller Details</b><div id="hullerList2"></div></div></div>
 <div id="sec-loans" class="hidden"><div class="card"><b>💳 All Loans</b><div id="loanList2">No loans yet</div></div></div>
-<div id="sec-reports" class="hidden"><div class="card"><b>📊 Monthly Report</b><input id="reportMonth" type="month"><button class="btn btn2" onclick="generateMonthlyReport()">Show Report 📊</button><button class="btn btn3" onclick="window.print()">🖨️ Print / PDF</button><div id="monthlyReportDiv">Pick a month</div></div></div><div id="sec-settings" class="hidden">
+<div id="sec-reports" class="hidden"><div class="card"><b>📊 Monthly Report</b><input id="reportMonth" type="month"><button class="btn btn2" onclick="generateMonthlyReport()">Show Report 📊</button><button class="btn btn3" onclick="window.print()">🖨️ Print / PDF</button><div id="monthlyReportDiv">Pick a month</div></div></div>
+<div id="sec-settings" class="hidden">
 <div class="card"><b>⚙️ Settings</b>
 <button class="btn" onclick="openPanel('panel-create-coop2')">🏦 Create Coop</button>
 <button class="btn btn-gold" onclick="openPanel('panel-sync')">🔥 Sync</button>
@@ -160,7 +162,8 @@ label{font-size:13px;font-weight:700;color:#facc15;display:block;margin-top:12px
 <button class="btn" onclick="editAction('savings')">💰 Add Savings</button><button class="btn btn-gold" onclick="editAction('shares')">📈 Add Shares</button><button class="btn btn2" onclick="editAction('coffee')">🍒 Add Coffee Cherry</button><button class="btn btn-brown" onclick="editAction('huller')">🏭 Process in Huller</button><button class="btn btn-orange" onclick="editAction('loan')">💳 Give Loan</button><button class="btn btn-pink" onclick="editAction('repay')">💵 Repay Loan</button><button class="btn btn-teal" onclick="showReceipt()">🧾 Show Receipt</button>
 <div id="receiptBox" style="display:none;background:#f8fafc;color:#000;padding:12px;border-radius:10px;margin-top:10px;font-size:13px;white-space:pre-wrap;"></div>
 <button class="btn btn-red" onclick="deleteMember()">🗑️ Delete Member</button><button class="btn btn3" onclick="forceClose()">Close</button>
-</div></div><script type="module">
+</div></div>
+<script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getDatabase,ref,set,get} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 const c={apiKey:"AIzaSyDQqWO5diFL03O1GdBa1L_LXI8gK-eSgaQ",authDomain:"kigambo-coopos.firebaseapp.com",databaseURL:"https://kigambo-coopos-default-rtdb.firebaseio.com",projectId:"kigambo-coopos",storageBucket:"kigambo-coopos.firebasestorage.app",messagingSenderId:"711731991766",appId:"1:711731991766:web:2bafe8d4fe922cadc3e577"};
@@ -213,7 +216,8 @@ function openPanel(id){document.querySelectorAll('.sub-panel').forEach(e=>e.clas
 function closePanels(){document.querySelectorAll('.sub-panel').forEach(e=>e.classList.remove('open'))}
 function showSection(id,btn){if(currentUser&&currentUser.role==='member')return;closePanels();['dash','members','huller','loans','reports','settings'].forEach(s=>{let el=document.getElementById('sec-'+s);if(el)el.classList.toggle('hidden',s!==id)});if(btn){document.querySelectorAll('.bottomnav button').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}if(id==='members'){renderCoopSelectors();updateNextId()}if(id==='settings')renderCoopSelectors()}
 function forceClose(){document.getElementById('popup').classList.add('hidden')}
-function addActivity(t,coop){let a=getActivity();a.push({text:t,coop:coop||'KIGAMBO 1',date:todayStr(),by:currentUser?currentUser.name:'Admin',ts:Date.now()});localStorage.setItem('kigambo_activity',JSON.stringify(a))}function topSyncClick(){if(currentUser){syncBoth(false)}else{syncBeforeLogin()}}
+function addActivity(t,coop){let a=getActivity();a.push({text:t,coop:coop||'KIGAMBO 1',date:todayStr(),by:currentUser?currentUser.name:'Admin',ts:Date.now()});localStorage.setItem('kigambo_activity',JSON.stringify(a))}
+  function topSyncClick(){if(currentUser){syncBoth(false)}else{syncBeforeLogin()}}
 async function syncBeforeLogin(){
   let codeEl=document.getElementById('syncCodeLogin')||document.getElementById('syncCodeInput');
   let code=(codeEl?codeEl.value.trim():'KIGAMBO-2026')||'KIGAMBO-2026';
