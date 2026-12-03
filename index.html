@@ -189,7 +189,7 @@ function getKill(k){return localStorage.getItem('kigambo_kill_'+k)==='ON'}
 function setKillStore(k,v){localStorage.setItem('kigambo_kill_'+k,v?'ON':'OFF')}
 function isSystemKilled(){return getKill('system')}
 function isCoopKilled(c){if(c==='KIGAMBO 1')return getKill('k1');if(c==='KIGAMBO 2')return getKill('k2');return false}
-function checkKillForUser(u){if(!u)return null;if(u.phone==='tadeoabooki@gmail.com)return null;if(isSystemKilled())return 'System disabled.';if((u.role==='coop'||u.role==='member')&&isCoopKilled(u.coop))return u.coop+' disabled.';return null}
+function checkKillForUser(u){if(!u)return null;if(u.phone==='developer'||u.phone==='tadeoabooki@gmail.com'||u.email==='tadeoabooki@gmail.com')return null;if(isSystemKilled())return 'System disabled.';if((u.role==='coop'||u.role==='member')&&isCoopKilled(u.coop))return u.coop+' disabled.';return null}
 function todayStr(){return new Date().toISOString().slice(0,10)}
 function fmtDate(d){try{return new Date(d).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'})}catch(e){return ''}}
 function addMonths(d,m){let x=new Date(d);x.setMonth(x.getMonth()+m);return x.toISOString().slice(0,10)}
