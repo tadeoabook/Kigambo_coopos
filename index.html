@@ -144,7 +144,6 @@ label{font-size:13px;font-weight:700;color:#facc15;display:block;margin-top:12px
 <label>Member Password</label><input id="ePass" type="password" placeholder="Member Password">
 <label>📸 ID Photo</label>
 <button class="btn btn-teal" onclick="document.getElementById('ePhoto').click()">🖼️ CHOOSE FROM GALLERY</button>
-<button class="btn" onclick="document.getElementById('ePhotoCam').click()">📷 TAKE PHOTO</button>
 <input type="file" id="ePhoto" accept="image/*" onchange="handleEditPhoto(event)" style="display:none">
 <input type="file" id="ePhotoCam" accept="image/*" capture="camera" onchange="handleEditPhoto(event)" style="display:none">
 <img id="ePhotoPreview" src="" class="id-photo" style="display:none;">
@@ -154,9 +153,9 @@ label{font-size:13px;font-weight:700;color:#facc15;display:block;margin-top:12px
 <label>Clean Kg (Huller only)</label><input id="editClean" type="number" placeholder="Clean Kg e.g. 19" oninput="hullerPreview()">
 <label>Interest %</label><input id="editInterest" type="number" value="10"><label>Total Months</label><input id="editMonths" type="number" value="6">
 <p id="popupMsg" style="font-size:13px;text-align:center;"></p>
-  <button class="btn btn-red" onclick="fixClean()">↩️ Fix / Remove Clean</button>
 <button class="btn" onclick="editAction('savings')">💰 Add Savings</button><button class="btn" onclick="editAction('shares')">📈 Add Shares</button><button class="btn" onclick="editAction('coffee')">🍒 Add Coffee Cherry</button><button class="btn" onclick="editAction('huller')">🏭 Process in Huller</button><button class="btn" onclick="editAction('loan')">💳 Give Loan</button><button class="btn" onclick="editAction('repay')">💵 Repay Loan</button><button class="btn btn-teal" onclick="showReceipt()">🧾 Show Receipt</button>
 <div id="receiptBox" style="display:none;background:#f8fafc;color:#000;padding:12px;border-radius:10px;margin-top:10px;font-size:13px;white-space:pre-wrap;"></div>
+  <button class="btn btn-red" onclick="fixClean()">↩️ Fix / Remove Clean</button>
 <button class="btn btn-red" onclick="deleteMember()">🗑️ Delete Member</button><button class="btn" onclick="forceClose()">Close</button>
 </div></div>
 <script type="module">
@@ -236,6 +235,27 @@ function openMember(phone){selectedPhone=phone;let m=all.find(x=>x.phone===phone
 function hullerPreview(){let m=all.find(x=>x.phone===selectedPhone);if(!m)return;let cherry=Number(document.getElementById('editAmt').value)||0;let clean=Number(document.getElementById('editClean').value)||0;let avail=Number(m.coffee||0);let warn=document.getElementById('hullerWarn'),prev=document.getElementById('hullerPreview');prev.innerText='Available Cherry: '+avail+' Kg • Cherry: '+cherry+' Kg • Clean: '+clean+' Kg';let bad=cherry<=0||clean<0||clean>cherry||cherry>avail;warn.style.display=bad?'block':'none';if(cherry>avail)warn.innerText='⚠️ Cherry '+cherry+' Kg more than available '+avail+' Kg!';else if(cherry<=0)warn.innerText='⚠️ Cherry cannot be 0 - Add Cherry first!';else if(clean>cherry)warn.innerText='⚠️ Clean cannot be more than Cherry!';else warn.innerText='⚠️ Check Cherry / Clean';}
 function editAction(type){let amt=Number(document.getElementById('editAmt').value)||0;let clean=Number(document.getElementById('editClean').value)||0;let m=all.find(x=>x.phone===selectedPhone);if(!m)return;let msg=document.getElementById('popupMsg');if(type!=='huller'&&amt<=0){msg.innerText='Enter Amount / Kg';return}if(type==='savings'){m.savings=(m.savings||0)+amt;addActivity('💰 Savings +'+amt.toLocaleString()+' - '+m.name+' ('+getMemberId(m)+')',m.coop)}if(type==='shares'){m.shares=(m.shares||0)+amt;addActivity('📈 Shares +'+amt+' - '+m.name+' ('+getMemberId(m)+')',m.coop)}if(type==='coffee'){m.coffee=(m.coffee||0)+amt;addActivity('🍒 Cherry +'+amt+' Kg - '+m.name+' ('+getMemberId(m)+')',m.coop)}if(type==='huller'){let avail=Number(m.coffee||0);if(amt<=0){msg.innerText='⛔ BLOCKED: Cherry Kg is 0. Add Cherry first. Cannot get Clean from 0 Kg Cherry.';return}if(clean<=0){msg.innerText='Enter Clean Kg';return}if(clean>amt){msg.innerText='⛔ BLOCKED: Clean '+clean+' Kg cannot be more than Cherry '+amt+' Kg';return}if(amt>avail){msg.innerText='⛔ BLOCKED: Cherry '+amt+' Kg more than available '+avail+' Kg for '+m.name;return}let fee=clean*getHullerFee();m.coffee=avail-amt;m.cleanCoffee=(m.cleanCoffee||0)+clean;m.hullerFee=(m.hullerFee||0)+fee;addActivity('🏭 Huller '+amt+' Kg Cherry → '+clean+' Kg Clean, Fee '+fee.toLocaleString()+' - '+m.name+' ('+getMemberId(m)+')',m.coop);}
 if(type==='loan'){let rate=Number(document.getElementById('editInterest').value)||10,months=Number(document.getElementById('editMonths').value)||6,interest=Math.round(amt*rate*months/100),total=amt+interest;m.loanPrincipal=(m.loanPrincipal||0)+amt;m.loanInterest=(m.loanInterest||0)+interest;m.loanTotal=(m.loanTotal||0)+total;m.loan=m.loanTotal;m.loanMonths=months;m.loanMiddle=Math.round(total/2);m.loanFinal=total-m.loanMiddle;m.loanDueMiddle=addMonths(todayStr(),Math.ceil(months/2));m.loanDueFinal=addMonths(todayStr(),months);addActivity('💳 Loan '+amt.toLocaleString()+' + Interest '+interest.toLocaleString()+' = Total '+total.toLocaleString()+' - '+m.name+' ('+getMemberId(m)+')',m.coop)}if(type==='repay'){m.loanPaid=(m.loanPaid||0)+amt;addActivity('💵 Repay Loan '+amt.toLocaleString()+' - '+m.name+' ('+getMemberId(m)+')',m.coop)}m.updatedAt=Date.now();localStorage.setItem('kigambo_members',JSON.stringify(all));openMember(selectedPhone);render();msg.style.color='#16a34a';msg.innerText='✅ Saved';document.getElementById('editAmt').value='';document.getElementById('editClean').value='';autoSync();}
+  function fixClean(){
+let m=all.find(x=>x.phone===selectedPhone);if(!m)return;
+let remove=prompt('This member now has:\nClean: '+(m.cleanCoffee||0)+' Kg\nFee: '+(m.hullerFee||0).toLocaleString()+'\n\nHow much Clean Kg was a MISTAKE and you want to REMOVE?\nType e.g. 45 to remove all 45, or 10 to remove only 10:');
+if(remove===null)return;remove=Number(remove);
+if(!remove||remove<=0){alert('Enter a number > 0');return}
+if(remove>(m.cleanCoffee||0)){alert('Cannot remove '+remove+' Kg, member only has '+(m.cleanCoffee||0)+' Kg Clean');return}
+let feePerKg=getHullerFee();
+let feeToRemove=remove*feePerKg;
+if(!confirm('Remove '+remove+' Kg Clean?\nFee will reduce by '+feeToRemove.toLocaleString()+'\n\nOK?'))return;
+m.cleanCoffee=(m.cleanCoffee||0)-remove;
+m.hullerFee=Math.max(0,(m.hullerFee||0)-feeToRemove);
+// Return the Cherry that was hulled, so you can hull again correctly
+let cherryBack=prompt('How much Cherry Kg should return?\nIf you hulled 100 Cherry to get this Clean, type 100.\nIf you just want to delete Clean only, type 0:','0');
+cherryBack=Number(cherryBack||0);
+if(cherryBack>0)m.coffee=(m.coffee||0)+cherryBack;
+m.updatedAt=Date.now();
+localStorage.setItem('kigambo_members',JSON.stringify(all));
+addActivity('↩️ Fixed Clean -'+remove+' Kg, Fee -'+feeToRemove.toLocaleString()+' - '+m.name+' ('+getMemberId(m)+')',m.coop);
+openMember(selectedPhone);render();autoSync();
+alert('✅ Fixed: Clean removed '+remove+' Kg');
+  }
 function showReceipt(){let m=all.find(x=>x.phone===selectedPhone);if(!m)return;let box=document.getElementById('receiptBox');box.style.display='block';box.innerText='KIGAMBO COOP - RECEIPT\nDate: '+fmtDate(todayStr())+'\nMember ID: '+getMemberId(m)+'\nCoop ID: '+getCoopIdOf(m)+'\nMember: '+m.name+'\nPhone: '+m.phone+'\nCoop: '+m.coop+'\n------------------------\nSavings: '+(m.savings||0).toLocaleString()+'\nShares: '+(m.shares||0)+' (Capital '+((m.shares||0)*getSharePrice()).toLocaleString()+')\nCherry: '+(m.coffee||0)+' Kg\nClean: '+(m.cleanCoffee||0)+' Kg\nHuller Fee: '+(m.hullerFee||0).toLocaleString()+'\nLoan Total: '+(m.loanTotal||0).toLocaleString()+'\nLoan Paid: '+(m.loanPaid||0).toLocaleString()+'\nRemaining: '+((m.loanTotal||0)-(m.loanPaid||0)).toLocaleString()+'\n------------------------\nThank you!'}
 function deleteMember(){let m=all.find(x=>x.phone===selectedPhone);if(!m)return;let check=prompt('To DELETE '+m.name+' ('+getMemberId(m)+')\nType DELETE to confirm:');if(check!=='DELETE'){alert('Cancelled - Member NOT deleted');return}all=all.filter(x=>x.phone!==selectedPhone);localStorage.setItem('kigambo_members',JSON.stringify(all));forceClose();render();autoSync();alert('✅ Deleted '+m.name);}
 function deleteActivity(ts){let acts=getActivity();let found=acts.find(a=>a.ts===ts);if(!found)return;if(!confirm('Delete this activity?\n\n'+found.text+'\n\nNote: This only deletes the LOG, it does NOT reverse the money.'))return;let newActs=acts.filter(a=>a.ts!==ts);localStorage.setItem('kigambo_activity',JSON.stringify(newActs));render();autoSync();alert('✅ Activity deleted');}
