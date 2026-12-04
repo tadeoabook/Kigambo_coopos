@@ -154,6 +154,7 @@ label{font-size:13px;font-weight:700;color:#facc15;display:block;margin-top:12px
 <label>Clean Kg (Huller only)</label><input id="editClean" type="number" placeholder="Clean Kg e.g. 19" oninput="hullerPreview()">
 <label>Interest %</label><input id="editInterest" type="number" value="10"><label>Total Months</label><input id="editMonths" type="number" value="6">
 <p id="popupMsg" style="font-size:13px;text-align:center;"></p>
+  <button class="btn btn-red" onclick="fixClean()">↩️ Fix / Remove Clean</button>
 <button class="btn" onclick="editAction('savings')">💰 Add Savings</button><button class="btn" onclick="editAction('shares')">📈 Add Shares</button><button class="btn" onclick="editAction('coffee')">🍒 Add Coffee Cherry</button><button class="btn" onclick="editAction('huller')">🏭 Process in Huller</button><button class="btn" onclick="editAction('loan')">💳 Give Loan</button><button class="btn" onclick="editAction('repay')">💵 Repay Loan</button><button class="btn btn-teal" onclick="showReceipt()">🧾 Show Receipt</button>
 <div id="receiptBox" style="display:none;background:#f8fafc;color:#000;padding:12px;border-radius:10px;margin-top:10px;font-size:13px;white-space:pre-wrap;"></div>
 <button class="btn btn-red" onclick="deleteMember()">🗑️ Delete Member</button><button class="btn" onclick="forceClose()">Close</button>
