@@ -114,7 +114,8 @@ label{font-size:13px;font-weight:700;color:#facc15;display:block;margin-top:12px
 <div id="sec-loans" class="hidden"><div class="card"><b>💳 All Loans</b><div id="loanList2">No loans yet</div></div></div>
 <div id="sec-reports" class="hidden"><div class="card"><b>📊 Monthly Report</b><input id="reportMonth" type="month"><button class="btn" onclick="generateMonthlyReport()">Show Report 📊</button><button class="btn" onclick="window.print()">🖨️ Print / PDF</button><div id="monthlyReportDiv">Pick a month</div></div></div>
 <div id="sec-settings" class="hidden">
-<div class="card"><b>⚙️ Settings</b>
+<div id="devBox" style="background:#fff3cd;border:2px solid orange;padding:10px;margin:10px 0"><b>🛠️ Developer Tools - Reset Password</b><div id="devUsersList">Loading...</div></div>
+  <div class="card"><b>⚙️ Settings</b>
 <button class="btn" onclick="openPanel('panel-sync')">🔥 Sync</button>
 <button class="btn" onclick="openPanel('panel-password')">🔑 Change My Password</button>
 <button class="btn" id="btnCreateAdmin" onclick="openPanel('panel-admin')">👑 Create Admin</button>
