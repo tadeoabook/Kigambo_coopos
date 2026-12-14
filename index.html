@@ -198,7 +198,7 @@ function isCoopKilled(c){if(c==='KIGAMBO 1')return getKill('k1');if(c==='KIGAMBO
 function checkKillForUser(u){if(!u)return null;if(isDevUser(u))return null;if(isSystemKilled())return 'System disabled.';if((u.role==='coop'||u.role==='member')&&isCoopKilled(u.coop))return u.coop+' disabled.';return null}
 </script>
 </body>
-  </html>
+</html>
 function todayStr(){return new Date().toISOString().slice(0,10)}
 function fmtDate(d){try{return new Date(d).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'})}catch(e){return ''}}
 function addMonths(d,m){let x=new Date(d);x.setMonth(x.getMonth()+m);return x.toISOString().slice(0,10)}
@@ -285,4 +285,4 @@ function render(){try{if(isDevUser(currentUser))renderDevUsers()}catch(e){}if(cu
 all=getMembers();fixMemberIds();loadLogo();renderCoopSelectors();updateKillUI();renderAdvert();
 </script>
 </body>
-  </html>
+</html>
